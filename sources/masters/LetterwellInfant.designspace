@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="700" default="400">
+      <labels>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="LetterwellInfant-Regular.ufo" familyname="Letterwell Infant" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="LetterwellInfant-Bold.ufo" familyname="Letterwell Infant" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Letterwell Infant" stylename="Regular" postscriptfontname="LetterwellInfant-Regular" stylemapfamilyname="Letterwell Infant" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance familyname="Letterwell Infant" stylename="Medium" postscriptfontname="LetterwellInfant-Medium" stylemapfamilyname="Letterwell Infant Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance familyname="Letterwell Infant" stylename="SemiBold" postscriptfontname="LetterwellInfant-SemiBold" stylemapfamilyname="Letterwell Infant SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance familyname="Letterwell Infant" stylename="Bold" postscriptfontname="LetterwellInfant-Bold" stylemapfamilyname="Letterwell Infant" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

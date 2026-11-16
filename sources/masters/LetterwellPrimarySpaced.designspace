@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="700" default="400">
+      <labels>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="LetterwellPrimarySpaced-Regular.ufo" familyname="Letterwell Primary Spaced" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="LetterwellPrimarySpaced-Bold.ufo" familyname="Letterwell Primary Spaced" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Letterwell Primary Spaced" stylename="Regular" postscriptfontname="LetterwellPrimarySpaced-Regular" stylemapfamilyname="Letterwell Primary Spaced" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance familyname="Letterwell Primary Spaced" stylename="Bold" postscriptfontname="LetterwellPrimarySpaced-Bold" stylemapfamilyname="Letterwell Primary Spaced" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

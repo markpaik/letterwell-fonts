@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="grave" format="2">
+  <advance width="225"/>
+  <unicode hex="0060"/>
+  <outline>
+    <contour>
+      <point x="140.33" y="549.09" type="line" smooth="yes"/>
+      <point x="145.06" y="545.78"/>
+      <point x="150.36" y="544.0"/>
+      <point x="156.47" y="544.0" type="curve" smooth="yes"/>
+      <point x="171.67" y="544.0"/>
+      <point x="184.59" y="556.93"/>
+      <point x="184.59" y="572.12" type="curve" smooth="yes"/>
+      <point x="184.59" y="577.45"/>
+      <point x="183.26" y="582.0"/>
+      <point x="180.74" y="586.31" type="curve" smooth="yes"/>
+      <point x="132.0" y="669.64" type="line" smooth="yes"/>
+      <point x="128.68" y="675.31"/>
+      <point x="124.23" y="680.24"/>
+      <point x="119.25" y="684.01" type="curve" smooth="yes"/>
+      <point x="110.73" y="690.46"/>
+      <point x="100.72" y="694.0"/>
+      <point x="89.53" y="694.0" type="curve" smooth="yes"/>
+      <point x="69.43" y="694.0"/>
+      <point x="51.21" y="680.54"/>
+      <point x="44.19" y="663.94" type="curve" smooth="yes"/>
+      <point x="41.25" y="656.99"/>
+      <point x="40.33" y="653.38"/>
+      <point x="40.33" y="644.8" type="curve" smooth="yes"/>
+      <point x="40.33" y="630.55"/>
+      <point x="48.15" y="613.72"/>
+      <point x="61.29" y="604.51" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

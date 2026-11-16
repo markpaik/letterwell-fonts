@@ -1,0 +1,29 @@
+name: Build and check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Build the fonts
+        run: python sources/build.py
+      - name: Check the fixed rules in the static fonts
+        run: python tools/check_rules.py
+      - name: Check the fixed rules in the variable fonts at 400, 500, 600, 700
+        run: |
+          python tools/instances.py build/instances
+          python tools/check_rules.py build/instances
+      - name: Check that the masters interpolate
+        run: |
+          for d in sources/masters/*.designspace; do
+            python -m fontTools.varLib.interpolatable "$d"
+          done

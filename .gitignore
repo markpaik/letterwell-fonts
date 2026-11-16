@@ -1,0 +1,13 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Scratch and review output (not part of the release)
+review/
+specimens/
+build/
+*.hinted
+*.log

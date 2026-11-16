@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gravecomb" format="2">
+  <unicode hex="0300"/>
+  <anchor x="0" y="480" name="_top"/>
+  <anchor x="0" y="657" name="top"/>
+  <outline>
+    <contour>
+      <point x="17.33" y="549.09" type="line" smooth="yes"/>
+      <point x="22.06" y="545.78"/>
+      <point x="27.36" y="544.0"/>
+      <point x="33.47" y="544.0" type="curve" smooth="yes"/>
+      <point x="48.67" y="544.0"/>
+      <point x="61.59" y="556.93"/>
+      <point x="61.59" y="572.12" type="curve" smooth="yes"/>
+      <point x="61.59" y="577.45"/>
+      <point x="60.26" y="582.0"/>
+      <point x="57.74" y="586.31" type="curve" smooth="yes"/>
+      <point x="9.0" y="669.64" type="line" smooth="yes"/>
+      <point x="5.68" y="675.31"/>
+      <point x="1.23" y="680.24"/>
+      <point x="-3.75" y="684.01" type="curve" smooth="yes"/>
+      <point x="-12.27" y="690.46"/>
+      <point x="-22.28" y="694.0"/>
+      <point x="-33.47" y="694.0" type="curve" smooth="yes"/>
+      <point x="-53.57" y="694.0"/>
+      <point x="-71.79" y="680.54"/>
+      <point x="-78.81" y="663.94" type="curve" smooth="yes"/>
+      <point x="-81.75" y="656.99"/>
+      <point x="-82.67" y="653.38"/>
+      <point x="-82.67" y="644.8" type="curve" smooth="yes"/>
+      <point x="-82.67" y="630.55"/>
+      <point x="-74.85" y="613.72"/>
+      <point x="-61.71" y="604.51" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

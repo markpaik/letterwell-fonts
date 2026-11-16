@@ -1,0 +1,27 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@TOPMARKS = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0308 uni030C uni0307 uni030A uni030B];
+@BOTMARKS = [uni0327 uni0326 uni0328];
+lookup DOTLESS { sub i by dotlessi; sub j by uni0237; sub iogonek by iogonek.dotless; } DOTLESS;
+feature ccmp {
+  sub [i j iogonek]' lookup DOTLESS @TOPMARKS;
+  sub [i j iogonek]' lookup DOTLESS @BOTMARKS @TOPMARKS;
+} ccmp;
+feature ss01 {
+  featureNames { name "Book-style a"; };
+  sub a by a.ss01;
+  sub aacute by aacute.ss01;
+  sub agrave by agrave.ss01;
+  sub acircumflex by acircumflex.ss01;
+  sub amacron by amacron.ss01;
+  sub uni01CE by uni01CE.ss01;
+  sub abreve by abreve.ss01;
+  sub atilde by atilde.ss01;
+  sub adieresis by adieresis.ss01;
+  sub aring by aring.ss01;
+  sub aogonek by aogonek.ss01;
+} ss01;
+feature kern {
+  # Automatic Code
+} kern;
