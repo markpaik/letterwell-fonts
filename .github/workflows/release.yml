@@ -1,0 +1,158 @@
+name: Release
+
+# Builds the fonts, checks them, and packages them:
+#   Letterwell-<version>-macOS.pkg    (macos-latest, pkgbuild and productbuild)
+#   Letterwell-<version>-Windows.exe  (windows-latest, Inno Setup)
+#   Letterwell-<version>.zip          (ubuntu-latest)
+# On a v* tag, it attaches all three to the GitHub Release for that tag.
+# A manual run with a tag does the same for that tag. A manual run without a
+# tag only builds the three files and keeps them as workflow artifacts.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release, for example v1.000. Leave empty to build without releasing."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG || github.ref }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Build the fonts
+        run: make fonts
+      - name: Check the fonts
+        run: make check
+      - name: Report any difference from the committed fonts
+        run: git status --short fonts/
+      - name: Read the version and match it to the tag
+        id: version
+        run: |
+          v=$(python -I tools/dist.py version)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Font version: $v"
+          if [ -n "$TAG" ] && [ "$TAG" != "v$v" ]; then
+            echo "::error::Tag $TAG does not match the font version $v (expected v$v)."
+            exit 1
+          fi
+      - name: Fetch the companion fonts, stage the files, and build the ZIP
+        run: make dist-zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stage
+          path: build/dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zip
+          path: dist/Letterwell-${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
+
+  macos:
+    needs: build
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG || github.ref }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stage
+          path: build/dist/
+      - name: Build the pkg
+        run: PYTHON=python sh installer/macos/build_pkg.sh
+      - name: Check that the pkg lists every font
+        run: |
+          pkgutil --payload-files "dist/Letterwell-$VERSION-macOS.pkg"
+          n=$(pkgutil --payload-files "dist/Letterwell-$VERSION-macOS.pkg" | grep -c '\.ttf$')
+          if [ "$n" -ne 14 ]; then echo "::error::expected 14 fonts in the pkg, found $n"; exit 1; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pkg
+          path: dist/Letterwell-${{ env.VERSION }}-macOS.pkg
+          if-no-files-found: error
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG || github.ref }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stage
+          path: build/dist/
+      - name: Install Inno Setup
+        run: choco install innosetup --version=6.7.1 --no-progress -y
+      - name: Build the exe
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSION" installer\windows\letterwell.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: exe
+          path: dist/Letterwell-${{ env.VERSION }}-Windows.exe
+          if-no-files-found: error
+
+  release:
+    needs: [build, macos, windows]
+    if: ${{ github.event_name == 'push' || inputs.tag != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: zip
+          path: dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pkg
+          path: dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: exe
+          path: dist/
+      - name: Attach the files to the release
+        run: |
+          ls -l dist/
+          files="dist/Letterwell-$VERSION-macOS.pkg dist/Letterwell-$VERSION-Windows.exe dist/Letterwell-$VERSION.zip"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" $files --clobber
+          else
+            gh release create "$TAG" $files --verify-tag --title "Letterwell $VERSION" \
+              --notes "Install: download the pkg for a Mac, the exe for Windows, or the ZIP for Linux and manual installs. The installers are unsigned. The README explains the warnings and how to open them."
+          fi

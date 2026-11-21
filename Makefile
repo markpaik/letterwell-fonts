@@ -6,10 +6,14 @@
 #                   the masters with fontTools' interpolation check
 #   make images     redraw the README and documentation images
 #   make gf-stage   stage the two Google Fonts families in build/gf/
+#   make dist       fetch the full companion fonts, then write the manual-install
+#                   ZIP in dist/ and, on a Mac, the macOS pkg. It packages the
+#                   fonts already in fonts/ and does not rebuild them. The
+#                   Windows installer is built by .github/workflows/release.yml.
 PYTHON ?= python3
 DESIGNSPACES = $(wildcard sources/masters/*.designspace)
 
-.PHONY: all fonts css check images gf-stage clean
+.PHONY: all fonts css check images gf-stage companions dist-stage dist-zip dist-pkg dist clean
 
 all: fonts css
 
@@ -30,6 +34,21 @@ images:
 
 gf-stage:
 	$(PYTHON) tools/gf_stage.py build/gf
+
+companions:
+	$(PYTHON) -I tools/fetch_companions.py build/companions
+
+dist-stage: companions
+	$(PYTHON) -I tools/dist.py stage build/companions
+
+dist-zip: dist-stage
+	$(PYTHON) -I tools/dist.py zip
+
+dist-pkg: dist-stage
+	PYTHON=$(PYTHON) sh installer/macos/build_pkg.sh
+
+dist: dist-zip
+	@if [ "$$(uname)" = Darwin ]; then $(MAKE) dist-pkg; else echo "skipping the macOS pkg (needs macOS)"; fi
 
 clean:
 	rm -rf build specimens

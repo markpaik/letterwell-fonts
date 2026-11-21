@@ -1,0 +1,58 @@
+Letterwell fonts: how to install
+================================
+
+This folder holds:
+
+  static/       Letterwell Regular and Bold files. They work in every app.
+  variable/     Letterwell variable fonts, with every weight from 400 to 700.
+  companions/   Full fonts for Chinese, Japanese, and Arabic, each in its own
+                folder with its own license. They are the unchanged files
+                from their makers.
+
+Install the files in static/ and the companion fonts. Install a variable font
+instead of the static files only if your app has a weight setting. Do not
+install both for the same family, or the app may show each style twice.
+
+The installers on the release page do the same steps for you:
+https://github.com/markpaik/letterwell-fonts/releases/latest
+
+
+Mac
+---
+1. Open the static folder and select every .ttf file.
+2. Double-click the selection. Font Book opens.
+3. Click Install.
+4. Do the same for the .ttf files in each companions folder.
+5. Quit and reopen Word, PowerPoint, or any other app that was open.
+
+
+Windows
+-------
+1. Open the static folder and select every .ttf file.
+2. Right-click the selection and choose "Install for all users". If you do
+   not see that choice, choose "Install".
+3. Do the same for the .ttf files in each companions folder.
+4. Quit and reopen Word, PowerPoint, or any other app that was open.
+
+
+Linux
+-----
+1. Copy the .ttf files from static/ and companions/ to ~/.local/share/fonts/
+   (for one user) or /usr/local/share/fonts/ (for every user).
+2. Run: fc-cache -f
+3. Quit and reopen your apps.
+
+
+ChromeOS, iPad, iPhone, and Android
+-----------------------------------
+These devices do not install desktop fonts from files. Use Letterwell through
+web pages instead. A page that loads the Letterwell stylesheet shows the fonts
+on any device. See "Use on the web" in the README:
+https://github.com/markpaik/letterwell-fonts#use-on-the-web
+
+
+Licenses
+--------
+Letterwell is licensed under the SIL Open Font License 1.1 (OFL.txt). Each
+companion font is licensed under the SIL Open Font License 1.1 by its own
+authors. Its license is the OFL.txt file in its own folder.

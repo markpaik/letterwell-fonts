@@ -11,3 +11,6 @@ specimens/
 build/
 *.hinted
 *.log
+
+# Release packages (make dist)
+dist/

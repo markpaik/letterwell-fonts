@@ -1,0 +1,147 @@
+# Deploy Letterwell to managed computers
+
+This guide is for IT teams that push fonts to many computers. It covers Microsoft Intune for Windows and Jamf Pro for macOS. Both installers come from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest).
+
+| Platform | File | Installs to | Needs |
+| --- | --- | --- | --- |
+| Windows | `Letterwell-<version>-Windows.exe` | `C:\Windows\Fonts`, for all users | Administrator or SYSTEM |
+| macOS | `Letterwell-<version>-macOS.pkg` | `/Library/Fonts`, for all users | root |
+
+Each installer adds 14 fonts: the 10 static Letterwell files and 4 companion fonts.
+
+| File | Font name |
+| --- | --- |
+| `LetterwellInfant-Regular.ttf` | Letterwell Infant Regular |
+| `LetterwellInfant-Bold.ttf` | Letterwell Infant Bold |
+| `LetterwellPrimary-Regular.ttf` | Letterwell Primary Regular |
+| `LetterwellPrimary-Bold.ttf` | Letterwell Primary Bold |
+| `LetterwellInfantSpaced-Regular.ttf` | Letterwell Infant Spaced Regular |
+| `LetterwellInfantSpaced-Bold.ttf` | Letterwell Infant Spaced Bold |
+| `LetterwellPrimarySpaced-Regular.ttf` | Letterwell Primary Spaced Regular |
+| `LetterwellPrimarySpaced-Bold.ttf` | Letterwell Primary Spaced Bold |
+| `LetterwellInfantEven-Regular.ttf` | Letterwell Infant Even Regular |
+| `LetterwellPrimaryEven-Regular.ttf` | Letterwell Primary Even Regular |
+| `LXGWWenKaiGB-Medium.ttf` | LXGW WenKai GB Medium |
+| `KleeOne-SemiBold.ttf` | Klee One SemiBold |
+| `NotoNaskhArabic-Regular.ttf` | Noto Naskh Arabic Regular |
+| `NotoNaskhArabic-Bold.ttf` | Noto Naskh Arabic Bold |
+
+The companion fonts are the unchanged upstream files, each under its own SIL Open Font License. The installers do not add the variable fonts. If you already deploy Letterwell variable fonts, remove them first, or apps may show each style twice.
+
+## The installers are unsigned
+
+Neither installer carries a code signature. Before you upload one, compare its SHA-256 with the value you expect:
+
+```
+shasum -a 256 Letterwell-1.000-macOS.pkg                       # macOS
+Get-FileHash .\Letterwell-1.000-Windows.exe -Algorithm SHA256  # Windows PowerShell
+```
+
+An installer that Intune or Jamf runs does not show the SmartScreen or Gatekeeper warnings that a person sees. A policy that allows only signed code (for example AppLocker, Windows Defender Application Control, or a Santa rule set) blocks the installers. Add an exception by file hash, or install the fonts from the ZIP with your own script.
+
+## Windows: Intune Win32 app
+
+### Silent commands
+
+Install:
+
+```
+Letterwell-1.000-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+```
+
+Install and write a log:
+
+```
+Letterwell-1.000-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG="C:\Windows\Temp\Letterwell-install.log"
+```
+
+Uninstall:
+
+```
+"C:\Program Files\Letterwell Fonts\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+The uninstaller removes the 14 font files and their entries under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts`. A new version installs over an old one, so you do not need to uninstall before an upgrade. If an app holds a font open during an upgrade, Windows replaces that file at the next restart.
+
+### Steps
+
+1. Put `Letterwell-<version>-Windows.exe` alone in a folder, for example `C:\Packages\Letterwell`.
+2. Wrap it with the Microsoft Win32 Content Prep Tool:
+   ```
+   IntuneWinAppUtil.exe -c C:\Packages\Letterwell -s Letterwell-1.000-Windows.exe -o C:\Packages\Output
+   ```
+3. In the Intune admin center, go to Apps, then Windows, then Add. Choose **Windows app (Win32)** and upload the `.intunewin` file.
+4. On the Program page:
+   - Install command: `Letterwell-1.000-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-`
+   - Uninstall command: `"C:\Program Files\Letterwell Fonts\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
+   - Install behavior: **System**
+   - Device restart behavior: **No specific action**
+   - Return codes: keep the defaults. The installer returns 0 when it succeeds.
+5. On the Requirements page, set the operating system architecture to x64 and arm64 (and x86 if you still have 32-bit devices). The fonts work on all three.
+6. On the Detection rules page, choose **Manually configure detection rules** and add one rule:
+   - Rule type: **Registry**
+   - Key path: `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{ECC2B899-6206-41B5-AFD4-0C4BA447CFB6}_is1`
+   - Value name: `DisplayVersion`
+   - Detection method: **String comparison**, **Equals**, `1.000` (the version you deploy)
+   - Associated with a 32-bit app on 64-bit clients: **No**
+
+   A simpler rule also works: rule type **File**, path `C:\Windows\Fonts`, file `LetterwellInfant-Regular.ttf`, method **File or folder exists**. That rule does not tell versions apart, so it cannot drive an upgrade.
+7. Assign the app to device groups as **Required**, or as **Available** for users to install from Company Portal.
+
+The registry key above stays the same in every release, so the same detection rule works for each upgrade when you change the version.
+
+## macOS: Jamf Pro policy
+
+### Silent commands
+
+Install:
+
+```
+sudo installer -pkg Letterwell-1.000-macOS.pkg -target /
+```
+
+Check what the pkg installs before you deploy it:
+
+```
+pkgutil --payload-files Letterwell-1.000-macOS.pkg
+```
+
+Check an installed Mac:
+
+```
+pkgutil --pkg-info io.github.markpaik.letterwell-fonts
+```
+
+Uninstall (run as root):
+
+```
+cd /Library/Fonts && rm -f LetterwellInfant-Regular.ttf LetterwellInfant-Bold.ttf \
+  LetterwellPrimary-Regular.ttf LetterwellPrimary-Bold.ttf \
+  LetterwellInfantSpaced-Regular.ttf LetterwellInfantSpaced-Bold.ttf \
+  LetterwellPrimarySpaced-Regular.ttf LetterwellPrimarySpaced-Bold.ttf \
+  LetterwellInfantEven-Regular.ttf LetterwellPrimaryEven-Regular.ttf \
+  LXGWWenKaiGB-Medium.ttf KleeOne-SemiBold.ttf \
+  NotoNaskhArabic-Regular.ttf NotoNaskhArabic-Bold.ttf
+pkgutil --forget io.github.markpaik.letterwell-fonts
+```
+
+If another tool installed Klee One, LXGW WenKai GB, or Noto Naskh Arabic on your Macs, leave out those files.
+
+### Steps
+
+1. In Jamf Pro, go to Settings, then Computer management, then Packages. Click New and upload `Letterwell-<version>-macOS.pkg`.
+2. Go to Computers, then Policies, then New.
+3. On the General payload, name the policy (for example "Letterwell fonts 1.000"). Set the trigger to **Recurring Check-in**, and set the execution frequency to **Once per computer**. To offer it in Self Service instead, leave the trigger off and turn on Self Service.
+4. On the Packages payload, add the pkg and set the action to **Install**.
+5. On the Maintenance payload, you can leave Update Inventory on. Fonts need no restart.
+6. Scope the policy to the computers or smart group you want, then save.
+
+A Jamf policy runs the pkg with the `installer` command as root, so the missing signature does not stop it. A package sent through a PreStage enrollment, or as an MDM InstallEnterpriseApplication command, must be signed, so use a policy for this pkg.
+
+For an upgrade, upload the new pkg and point the policy at it, or make a new policy. The new pkg replaces the font files in place.
+
+To make an uninstall policy, use a Files and Processes payload or a script with the uninstall commands above.
+
+## Chromebooks, iPads, and phones
+
+Google Admin and Apple MDM cannot push desktop font files to ChromeOS, iPadOS, or phones. These devices use Letterwell through web pages that load the stylesheet. See "Use on the web" in the [README](../README.md#use-on-the-web).

@@ -6,6 +6,92 @@ Letterwell is a free, open-source serif typeface for reading material in prekind
 
 Letterwell is licensed under the [SIL Open Font License 1.1](OFL.txt). You can use it in classroom materials, books, apps, and websites, and you can share and change it under that license.
 
+## Install
+
+Pick your device. Every download is on one page: **[github.com/markpaik/letterwell-fonts/releases/latest](https://github.com/markpaik/letterwell-fonts/releases/latest)**.
+
+| Device | What to download | Steps |
+| --- | --- | --- |
+| Mac | `Letterwell-<version>-macOS.pkg` from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest) | [Mac](#mac) |
+| Windows PC | `Letterwell-<version>-Windows.exe` from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest) | [Windows](#windows) |
+| Linux | `Letterwell-<version>.zip` from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest) | [Linux](#linux) |
+| Chromebook, iPad, iPhone, Android | Nothing. Use Letterwell through web pages. | [Chromebooks, iPads, and phones](#chromebooks-ipads-and-phones) |
+
+The Mac and Windows installers add the Letterwell Regular and Bold files and three companion fonts for Chinese, Japanese, and Arabic. The ZIP holds the same files, the variable fonts, and an `INSTALL.txt` with steps for every device. IT teams can push the installers to many computers with [documentation/deploy-it.md](documentation/deploy-it.md).
+
+## Use on the web
+
+Web pages and HTML files show Letterwell on any device, including Chromebooks, iPads, and phones. Add this one line to the `<head>` of the page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markpaik/letterwell-fonts@v1.000/fonts/css/letterwell.css">
+```
+
+The stylesheet loads the fonts from the same place, so you copy no font files. This page is complete:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markpaik/letterwell-fonts@v1.000/fonts/css/letterwell.css">
+</head>
+<body>
+  <div class="letterwell" style="--letterwell: 'Letterwell Primary'; font-size: 32px">
+    <p>Sam has a big red map.</p>
+    <p lang="zh-Hans">你好，老师！</p>
+  </div>
+</body>
+</html>
+```
+
+Put `class="letterwell"` on the element that holds the text. Latin letters, Japanese kana, and Arabic work with `font-family: "Letterwell Infant"` alone, but Chinese characters and Japanese kanji show in Letterwell's companion fonts only inside an element with the `letterwell` class. The `--letterwell` property picks the family. [Using the fonts](#using-the-fonts) explains the other families, the weights, the class rule, and how to host the files yourself.
+
+## Install on a computer
+
+The installers are free and unsigned. Signing an installer needs a paid certificate, so your computer warns you before it opens one. The steps below get past the warning.
+
+### Mac
+
+1. Download `Letterwell-<version>-macOS.pkg` from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest).
+2. Double-click the file. If it opens, skip to step 4.
+3. If the Mac says it cannot check the file for malicious software, click Done or OK. Then open it one of two ways:
+   - On macOS 14 (Sonoma) and earlier: right-click the file in Finder, choose Open, and click Open again.
+   - On macOS 15 (Sequoia) and later, or if right-click does not work: open System Settings, then Privacy & Security. Scroll down to the message about the Letterwell file and click Open Anyway. Enter your password.
+4. Follow the installer. It asks for an administrator password and installs the fonts for every user on the Mac.
+5. Quit and reopen Word, PowerPoint, Pages, or any other app that was open.
+
+No administrator password? Download the ZIP, open the `static` folder, select the `.ttf` files, double-click them, and click Install in Font Book. Font Book installs them for your account only.
+
+### Windows
+
+1. Download `Letterwell-<version>-Windows.exe` from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest).
+2. Double-click the file.
+3. If a blue box says "Windows protected your PC", click More info, then click Run anyway.
+4. Click Yes when Windows asks to allow changes. This needs an administrator account.
+5. Accept the license and click Install.
+6. Quit and reopen Word, PowerPoint, or any other app that was open.
+
+To remove the fonts, open Settings, then Apps, find Letterwell Fonts, and click Uninstall.
+
+No administrator account? Download the ZIP, open the `static` folder, select the `.ttf` files, right-click, and choose Install. Windows installs them for your account only.
+
+### Linux
+
+Download the ZIP. Copy the `.ttf` files from `static/` and `companions/` to `~/.local/share/fonts/`, then run `fc-cache -f`.
+
+### Chromebooks, iPads, and phones
+
+Chromebooks, iPads, iPhones, and Android phones cannot install desktop font files. Use Letterwell through web pages instead: a page or HTML file that loads the stylesheet in [Use on the web](#use-on-the-web) shows Letterwell on these devices. Google Docs and Google Slides show only fonts from the Google Fonts library, so Letterwell does not appear there on any device yet.
+
+### Static or variable
+
+The installers add the static Regular and Bold files from `fonts/ttf/`. They work in every app. The ZIP also has the variable fonts (for example `LetterwellInfant[wght].ttf`), with every weight from 400 to 700. Install a variable font instead of the static files only if your app has a weight setting or lists Medium and SemiBold. Do not install both for the same family, or the app may show each style twice.
+
+### Chinese, Japanese, and Arabic in documents
+
+Letterwell draws Latin letters only. The installers and the ZIP include the full companion fonts, unchanged and under their own names: LXGW WenKai GB Medium for Chinese, Klee One SemiBold for Japanese, and Noto Naskh Arabic for Arabic. In Word or PowerPoint, set Chinese, Japanese, or Arabic text in its companion font by name.
+
 ## What it is
 
 Letterwell comes in six families. Pick Infant or Primary by grade, then pick a spacing.
@@ -158,23 +244,11 @@ Letterwell draws Latin letters only. On web pages, three open-source companion f
 
 Each license file is next to the fonts in `fonts/webfonts/companions/`.
 
-## Install and use
+## Using the fonts
 
-### Download
+### Host the web fonts yourself
 
-On GitHub, click Code, then Download ZIP. The ZIP holds the whole repository, with the fonts in `fonts/`. A release ZIP with only the font files will follow.
-
-### Word, PowerPoint, and other desktop apps
-
-Install the files in `fonts/ttf/` that you need. On a Mac, double-click each file and click Install Font. On Windows, right-click each file and choose Install. The families then appear in the font menu of Word, PowerPoint, and other desktop apps.
-
-`fonts/ttf/` holds static Regular and Bold files for every family except Even, which has Regular only. They work in every app. The variable fonts are in `fonts/variable/` (for example `LetterwellInfant[wght].ttf`). Install a variable font instead of the static files if your app has a weight setting or lists Medium and SemiBold. Do not install both for the same family, or the app may show each style twice.
-
-The installed fonts cover Latin letters only. For Chinese, Japanese, or Arabic in documents, install the companion fonts from their own sources: LXGW WenKai GB from github.com/lxgw/LxgwWenkaiGB, and Klee One and Noto Naskh Arabic from fonts.google.com.
-
-### Web pages
-
-Copy `fonts/css/` and `fonts/webfonts/` to your site together. The stylesheet finds the fonts at `../webfonts/`, so keep the two folders side by side. This page is complete; save it next to the `fonts/` folder and open it in a browser:
+The jsDelivr link in [Use on the web](#use-on-the-web) needs no files. To serve the fonts from your own site instead, copy `fonts/css/` and `fonts/webfonts/` to your site together. The stylesheet finds the fonts at `../webfonts/`, so keep the two folders side by side. This page is complete. Save it next to the `fonts/` folder and open it in a browser:
 
 ```html
 <!doctype html>
@@ -250,6 +324,8 @@ The build also copies the web fonts to `demo/fonts/` and writes the character li
 
 You can also compile a designspace on its own: `fontmake -m sources/masters/LetterwellInfant.designspace -o variable`.
 
+`make dist` packages the fonts already in `fonts/`. It downloads the full companion fonts with `tools/fetch_companions.py` (pinned versions, checked by SHA-256, never committed), writes `dist/Letterwell-<version>.zip` with `tools/dist.py`, and on a Mac writes `dist/Letterwell-<version>-macOS.pkg` with `installer/macos/build_pkg.sh`. The Windows installer comes from `installer/windows/letterwell.iss` and needs Inno Setup. `.github/workflows/release.yml` builds all three on a `v*` tag and attaches them to the GitHub Release.
+
 Other tools:
 
 - `tools/companions.py` subsets the companion fonts and writes `fonts/css/letterwell.css` and the font block in the demo page. Run `python -I tools/companions.py --css-only` to rewrite only the stylesheet. Its docstring describes a full rebuild from the source fonts.
@@ -262,7 +338,8 @@ Three constants in `sources/build.py` set the Spaced families: `SPACED_TRACK` (u
 
 - Letterwell is generated by code from stroke definitions. A professional type designer has not reviewed it. The joins in 5, 6, and 9, the exit strokes in Primary, the wider Bold capitals, and the letters added for GF Latin Core (such as ß, ð, the ogonek, and the comma accents) would benefit most from that review.
 - The variable fonts interpolate in a straight line from 400 to 700, with no avar table. Their outlines keep overlapping strokes; the static files have the overlaps removed.
-- The companion fonts for Chinese, Japanese, and Arabic work on web pages only. Their Bold stays lighter than Letterwell Bold, because each companion already uses its heaviest weight.
+- On web pages, the companion fonts for Chinese, Japanese, and Arabic are scaled and set to Letterwell's line height. In desktop apps they are the plain upstream fonts, so they keep their own size and line height. On the web, their Bold stays lighter than Letterwell Bold, because each companion already uses its heaviest weight.
+- The installers are unsigned, so macOS and Windows warn before they open them. See [Install on a computer](#install-on-a-computer).
 - Letterwell does not cover Korean, Vietnamese, Greek, or Cyrillic.
 - Web testing so far covers Chrome on macOS. The companion fonts use `ascent-override` and `descent-override`; Safari support for these needs a test on an iPad before classroom use.
 - In Regular, the marks on ï, ĭ, and ī are a little wider than the i. Kerning keeps the next letter clear.
@@ -271,7 +348,7 @@ Three constants in `sources/build.py` set the Spaced families: `SPACED_TRACK` (u
 
 Letterwell is copyright 2026 The Letterwell Project Authors (https://github.com/markpaik/letterwell-fonts) and licensed under the SIL Open Font License 1.1. The license is in [OFL.txt](OFL.txt), with copies in `fonts/ttf/` and `fonts/webfonts/`.
 
-The companion fonts are by their own authors and licensed under the SIL Open Font License 1.1: LXGW WenKai GB by LXGW, Klee One by Fontworks, and Noto Naskh Arabic by the Noto Project Authors. Their license files are in `fonts/webfonts/companions/`.
+The companion fonts are by their own authors and licensed under the SIL Open Font License 1.1: LXGW WenKai GB by LXGW, Klee One by Fontworks, and Noto Naskh Arabic by the Noto Project Authors. Their license files are in `fonts/webfonts/companions/`, and each full font in the installers and the ZIP has its license file in its own folder.
 
 References:
 
