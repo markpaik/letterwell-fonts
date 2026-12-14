@@ -7,7 +7,7 @@ This guide is for IT teams that push fonts to many computers. It covers Microsof
 | Windows | `Letterwell-<version>-Windows.exe` | `C:\Windows\Fonts`, for all users | Administrator or SYSTEM |
 | macOS | `Letterwell-<version>-macOS.pkg` | `/Library/Fonts`, for all users | root |
 
-Each installer adds 20 fonts: the 16 static Letterwell files and 4 companion fonts. Letterwell Primary Book and Letterwell Reader are previews that await a type designer's review.
+Each installer adds 20 fonts: the 16 static Letterwell files and 4 companion fonts.
 
 | File | Font name |
 | --- | --- |
