@@ -2,7 +2,7 @@
 
   python3 -I tools/dist.py version
       Print the font version (head.fontRevision of the Infant Regular static
-      file), for example 1.100.
+      file), for example 1.200.
 
   python3 -I tools/dist.py stage [COMPANIONS_DIR]
       Write build/dist/Letterwell-<version>/ with the static TTFs, the variable
@@ -28,6 +28,11 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build", "dist")
 DIST = os.path.join(ROOT, "dist")
+
+# The Letterwell families: the file name stem of each.
+FAMILIES = ["LetterwellInfant", "LetterwellPrimary", "LetterwellPrimaryBook", "LetterwellReader",
+            "LetterwellInfantSpaced", "LetterwellPrimarySpaced", "LetterwellPrimaryBookSpaced",
+            "LetterwellReaderSpaced"]
 
 # Companion folders, in the order the license text lists them.
 COMPANIONS = ["LXGW WenKai GB", "Klee One", "Noto Naskh Arabic"]
@@ -68,8 +73,13 @@ def stage(companions):
 
     static = sorted(glob.glob(os.path.join(ROOT, "fonts", "ttf", "*.ttf")))
     variable = sorted(glob.glob(os.path.join(ROOT, "fonts", "variable", "*.ttf")))
-    if len(static) != 8 or len(variable) != 4:
-        sys.exit(f"expected 8 static and 4 variable TTFs, found {len(static)} and {len(variable)}")
+    # Eight families (Infant, Primary, Primary Book, Reader, and the Spaced
+    # family of each): a static Regular and Bold and one variable font each.
+    missing = [n for fam in FAMILIES for n in (f"ttf/{fam}-Regular.ttf", f"ttf/{fam}-Bold.ttf", f"variable/{fam}[wght].ttf")
+               if not os.path.exists(os.path.join(ROOT, "fonts", n))]
+    if missing or len(static) != 2 * len(FAMILIES) or len(variable) != len(FAMILIES):
+        sys.exit(f"expected {2 * len(FAMILIES)} static and {len(FAMILIES)} variable TTFs, found {len(static)} and "
+                 f"{len(variable)}; missing: {missing}")
     for p in static:
         copy(p, os.path.join(out, "static"))
     for p in variable:

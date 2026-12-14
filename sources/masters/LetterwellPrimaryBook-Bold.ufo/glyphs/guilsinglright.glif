@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="guilsinglright" format="2">
+  <advance width="256"/>
+  <unicode hex="203A"/>
+  <outline>
+    <contour>
+      <point x="40.92" y="301.78" type="line"/>
+      <point x="146.52" y="200.98" type="line"/>
+      <point x="202.68" y="259.82" type="line"/>
+      <point x="97.08" y="360.62" type="line"/>
+    </contour>
+    <contour>
+      <point x="97.08" y="100.18" type="line"/>
+      <point x="202.68" y="200.98" type="line"/>
+      <point x="146.52" y="259.82" type="line"/>
+      <point x="40.92" y="159.02" type="line"/>
+    </contour>
+    <contour>
+      <point x="215.27" y="230.4" type="curve" smooth="yes"/>
+      <point x="215.27" y="252.86"/>
+      <point x="197.06" y="271.07"/>
+      <point x="174.6" y="271.07" type="curve" smooth="yes"/>
+      <point x="152.14" y="271.07"/>
+      <point x="133.93" y="252.86"/>
+      <point x="133.93" y="230.4" type="curve" smooth="yes"/>
+      <point x="133.93" y="207.94"/>
+      <point x="152.14" y="189.73"/>
+      <point x="174.6" y="189.73" type="curve" smooth="yes"/>
+      <point x="197.06" y="189.73"/>
+      <point x="215.27" y="207.94"/>
+    </contour>
+  </outline>
+</glyph>

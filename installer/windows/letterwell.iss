@@ -3,7 +3,7 @@
 ;
 ; Build (Inno Setup 6.3 or later), from the repository root:
 ;   python -I tools/dist.py stage build/companions
-;   iscc /DAppVersion=1.100 installer\windows\letterwell.iss
+;   iscc /DAppVersion=1.200 installer\windows\letterwell.iss
 ;
 ; StageDir defaults to build\dist\Letterwell-<AppVersion>, the folder that
 ; tools/dist.py writes. The release workflow builds this on windows-latest.
@@ -18,7 +18,7 @@
 ; Silent uninstall:  "%ProgramFiles%\Letterwell Fonts\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 
 #ifndef AppVersion
-  #error Pass the version: iscc /DAppVersion=1.100 installer\windows\letterwell.iss
+  #error Pass the version: iscc /DAppVersion=1.200 installer\windows\letterwell.iss
 #endif
 #ifndef StageDir
   #define StageDir "..\..\build\dist\Letterwell-" + AppVersion
@@ -69,14 +69,22 @@ FinishedLabel=The Letterwell fonts are installed. Open Word, PowerPoint, or any 
 ; restartreplace: if an app holds a font file open during an upgrade, Windows
 ; replaces the file at the next restart.
 [Files]
-Source: "{#StageDir}\static\LetterwellInfant-Regular.ttf";          DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Regular";          Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellInfant-Bold.ttf";             DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Bold";             Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellPrimary-Regular.ttf";         DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Regular";         Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellPrimary-Bold.ttf";            DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Bold";            Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellInfantSpaced-Regular.ttf";    DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Spaced Regular";   Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellInfantSpaced-Bold.ttf";       DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Spaced Bold";      Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellPrimarySpaced-Regular.ttf";   DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Spaced Regular";  Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellPrimarySpaced-Bold.ttf";      DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Spaced Bold";     Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellInfant-Regular.ttf";            DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Regular";              Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellInfant-Bold.ttf";               DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Bold";                 Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimary-Regular.ttf";           DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Regular";             Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimary-Bold.ttf";              DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Bold";                Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimaryBook-Regular.ttf";       DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Book Regular";        Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimaryBook-Bold.ttf";          DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Book Bold";           Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellReader-Regular.ttf";            DestDir: "{autofonts}"; FontInstall: "Letterwell Reader Regular";              Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellReader-Bold.ttf";               DestDir: "{autofonts}"; FontInstall: "Letterwell Reader Bold";                 Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellInfantSpaced-Regular.ttf";      DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Spaced Regular";       Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellInfantSpaced-Bold.ttf";         DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Spaced Bold";          Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimarySpaced-Regular.ttf";     DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Spaced Regular";      Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimarySpaced-Bold.ttf";        DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Spaced Bold";         Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimaryBookSpaced-Regular.ttf"; DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Book Spaced Regular"; Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellPrimaryBookSpaced-Bold.ttf";    DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Book Spaced Bold";    Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellReaderSpaced-Regular.ttf";      DestDir: "{autofonts}"; FontInstall: "Letterwell Reader Spaced Regular";       Flags: ignoreversion restartreplace
+Source: "{#StageDir}\static\LetterwellReaderSpaced-Bold.ttf";         DestDir: "{autofonts}"; FontInstall: "Letterwell Reader Spaced Bold";          Flags: ignoreversion restartreplace
 Source: "{#StageDir}\companions\LXGW WenKai GB\LXGWWenKaiGB-Medium.ttf";        DestDir: "{autofonts}"; FontInstall: "LXGW WenKai GB Medium";     Flags: ignoreversion restartreplace
 Source: "{#StageDir}\companions\Klee One\KleeOne-SemiBold.ttf";                 DestDir: "{autofonts}"; FontInstall: "Klee One SemiBold";         Flags: ignoreversion restartreplace
 Source: "{#StageDir}\companions\Noto Naskh Arabic\NotoNaskhArabic-Regular.ttf"; DestDir: "{autofonts}"; FontInstall: "Noto Naskh Arabic Regular"; Flags: ignoreversion restartreplace

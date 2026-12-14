@@ -14,14 +14,28 @@ Groups:
           p q: the outer curve of o (the counter of a bowl is wider toward
           its stem, so the six pairs "a on o" to "q on o" leave the counters
           out); the bowls of a d g q: one counter, and the bowls of b p: one
-          counter; the lower terminal of c and of e: one place, one cut
-  turn    the exit strokes of a d h i m n u (Primary) and the foot of t: one
-          shape. Infant has no exit strokes, so it has no pair in this group.
+          counter; the lower terminal of c and of e: one place, one cut; the
+          e in ae: the e itself, from the shared stem to its right end
+  turn    the exit strokes of a d h i m n u (Primary, Primary Book) and the
+          foot of t: one shape. The two-story a has the same exit stroke.
+          Infant and Reader have no exit strokes, so they have no pair in
+          this group.
           The tail of q is not in the group: q keeps its own, longer tail.
   stem    the x-height serif of i j m n p r u, the ascender serif of b d h k,
-          the foot serif of h i k m n p r, the dot of i and j
+          the foot serif of h i k m n p r, the dot of i and j; in Infant and
+          Reader the stem and foot serif of the two-story a on those of the
+          single-story a
   figure  the bowl of 6 and the bowl of 9 turned upside down
   cap     O, Q, C and G: one round
+
+Every family is checked in the same way. "a" and "g" in the pairs above are
+the single-story forms: the default glyphs in Infant and Primary, the glyph
+a.ss03 in Primary Book, and the glyphs a.ss03 and g.ss03 in Reader (the
+forms table of build.SETS says which glyph holds which form). The two-story
+a is the glyph a.ss01 in Infant and Primary and the default a in Primary
+Book and Reader. The two-story g shares no part with another letter. Its
+own rules (closed loop, open counters, full-weight link and ear) are in
+tools/check_rules.py.
 Pairs marked "by design" are not shared and do not count: l keeps larger
 serifs than the other ascenders, the foot serif of r is longer on the right
 than the foot serif of n, and 0 is narrower than O.
@@ -128,7 +142,7 @@ class Font:
         self.gs = f.getGlyphSet()
         self.cmap = f.getBestCmap()
         base = os.path.basename(path)
-        self.set_name = "Infant" if "Infant" in base else "Primary"
+        self.set_name = B.set_of(base)
         if wght is None:
             wght = f["OS/2"].usWeightClass
         self.t = (wght - 400) / 300.0
@@ -261,6 +275,10 @@ def pairs_for(F):
     out = []
 
     mid = 0 < F.t < 1      # an instance between the two masters
+    # The glyphs that hold the single-story a and g and the two-story a in
+    # this family (build.SETS): the default glyph or an alternate.
+    a1, g1, a2 = B.form_glyph(P, "a"), B.form_glyph(P, "g"), B.form_glyph(P, "a.book")
+    one = {"a": a1, "g": g1}       # letter -> glyph of its single-story form
 
     def add(group, label, A, B_, region, design=False, limit=TOL):
         out.append(dict(group=group, label=label, A=A, B=B_, region=region, design=design, limit=limit))
@@ -357,12 +375,21 @@ def pairs_for(F):
         add("round", "%s on o" % ch, outer(move(ps, -(crossings(ps, 240)[-1] - o_w))), ob_out,
             lambda x, y: x >= sv + 1 and band(x, y))
     for ch in "dqag":
-        add("round", "%s on o" % ch, outer(at(ch, 240)), ob_out, lambda x, y: x <= rw - sv - 1 and band(x, y))
-    add("round", "q on a (bowl, stem top, junction)", at("q", 240), at("a", 240), lambda x, y: y >= 150)
-    add("round", "g on q (bowl, stem top, junction)", at("g", 240), at("q", 240), lambda x, y: -40 <= y)
-    add("round", "d on a (bowl, stem, foot)", at("d", 240), at("a", 240), lambda x, y: y <= 420)
+        add("round", "%s on o" % ch, outer(at(one.get(ch, ch), 240)), ob_out,
+            lambda x, y: x <= rw - sv - 1 and band(x, y))
+    add("round", "q on a (bowl, stem top, junction)", at("q", 240), at(a1, 240), lambda x, y: y >= 150)
+    add("round", "g on q (bowl, stem top, junction)", at(g1, 240), at("q", 240), lambda x, y: -40 <= y)
+    add("round", "d on a (bowl, stem, foot)", at("d", 240), at(a1, 240), lambda x, y: y <= 420)
     add("round", "p on b (bowl, stem)", at("p", 240), at("b", 240),
         lambda x, y: (x >= sv + 1 and band(x, y)) or 60 <= y <= 380)
+
+    # The e in ae: the e itself, right of the stem it shares with the a.
+    # Origin at the right edge of the e, above its bar.
+    e_r = at("e", 300, -1)
+    e_left = min(p[0] for c in e_r for p in c)
+    for gn in [g_ for g_, form in P.forms.items() if form in ("ae", "ae.book")]:
+        add("round", "e in %s on e" % ("ae" if gn == "ae" else gn), at(gn, 300, -1), e_r,
+            lambda x, y: x >= e_left + sv + B.AE_INSET + 1)
 
     # ---- turn: origin at the right edge of the stem that turns
     t_ = at("t", 240, 1)
@@ -371,7 +398,9 @@ def pairs_for(F):
         for ch in "nhm":
             add("turn", "%s exit on i" % ch, at(ch, 240, -1), i_, lambda x, y: y <= 150 and x >= -sv - 1)
         for ch in "adu":       # the bowl or the cup lies on the left of the turn
-            add("turn", "%s exit on i" % ch, at(ch, 240, -1), i_, lambda x, y: y <= 150 and x >= -sv / 2)
+            add("turn", "%s exit on i" % ch, at(one.get(ch, ch), 240, -1), i_, lambda x, y: y <= 150 and x >= -sv / 2)
+        # The two-story a: its stem is clear of the bowl at 320, above the bowl.
+        add("turn", "a (two-story) exit on i", at(a2, 320, -1), i_, lambda x, y: y <= 150 and x >= -sv / 2)
         add("turn", "t foot on i exit", t_, i_, lambda x, y: y <= 150)
 
     # ---- stems and serifs: origin at the left edge of the stem
@@ -403,6 +432,11 @@ def pairs_for(F):
             continue
         add("stem", "foot serif: %s on n" % name, moved, n0, foot)
     add("stem", "dot: j on i", at("j", 300), i0, lambda x, y: y >= xh + 20)
+    if not P.exit:
+        # The two-story a stands on the stem and the foot serif of the
+        # single-story a. Origin at the right edge of the stem.
+        add("stem", "foot serif: a (two-story) on a", at(a2, 320, -1), at(a1, 240, -1),
+            lambda x, y: y <= 90 and x >= -sv / 2)
 
     # ---- figures: the bowl of 9, turned upside down, on the bowl of 6
     C = P.cap

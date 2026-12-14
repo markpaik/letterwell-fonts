@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Variable fonts for Letterwell Infant and Letterwell Primary (wght 400 to 700).
+"""Variable fonts for every Letterwell set in build.SETS (wght 400 to 700):
+Infant, Primary, Primary Book, and Reader, each with its Spaced family.
 
 sources/build.py draws the glyphs. Every stroke stays its own contour, so
 the wght 400 master (t = 0) and the wght 700 master (t = 1) come from the
@@ -12,8 +13,9 @@ same code and have the same contours. This module
      share of the outline length between the same two corners,
   3. writes the masters as UFO sources with a designspace (sources/masters/),
   4. compiles them with fontmake to fonts/variable/<Name>[wght].ttf and WOFF2,
-     with named instances Regular 400, Medium 500, SemiBold 600, Bold 700 and
-     a STAT table,
+     with a STAT table and the named instances Regular 400, Medium 500,
+     SemiBold 600, Bold 700 (Regular and Bold only where a longer name does
+     not fit, see instances_for()),
   5. cuts the static Regular and Bold files from the variable fonts.
 
 The Spaced families are the same masters with SPACED_TRACK more advance on
@@ -474,7 +476,9 @@ def kerning_of(m, lay, track=0, scale=1.0):
     return kern, groups
 
 
-def features_text(spaced):
+def features_text(spaced, P):
+    """Feature text of a family. P: the parameters of one of its masters,
+    after build_glyphs (the stylistic sets of the set, P.subs)."""
     top = [B.comb_name(c) for c in B.TOP_MARKS]
     bot = [B.comb_name(c) for c in B.BOTTOM_MARKS]
     L = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", "",
@@ -484,11 +488,8 @@ def features_text(spaced):
          "feature ccmp {",
          "  sub [i j iogonek]' lookup DOTLESS @TOPMARKS;",
          "  sub [i j iogonek]' lookup DOTLESS @BOTMARKS @TOPMARKS;",
-         "} ccmp;",
-         "feature ss01 {",
-         '  featureNames { name "Book-style a"; };']
-    L += ["  sub %s by %s;" % (a, b) for a, b in B.SS01]
-    L.append("} ss01;")
+         "} ccmp;"]
+    L += B.stylistic_sets_fea(P)
     # Kerning, mark and mkmk come from the UFO kerning and anchors (ufo2ft).
     L += ["feature kern {", "  # Automatic Code"]
     if spaced:
@@ -713,20 +714,23 @@ def write_designspace(path, family, ps_family, ufos):
 
 
 INSTANCES = [(400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")]
-NAME_LIMIT = 31     # family name plus style name, the limit of Microsoft Office on Windows
+NAME_LIMIT = 31     # longest font name in a font menu: the limit of Microsoft Office on Windows
 
 
 def instances_for(family):
-    """The named styles of a family. Family name plus style name must stay
-    within NAME_LIMIT characters. "Letterwell Primary Spaced SemiBold" and
-    "Letterwell Primary Spaced Medium" do not, so both Spaced families name
-    only Regular and Bold. Every weight from 400 to 700 still works through
-    the axis."""
-    styles = [(w, s) for w, s in INSTANCES if "Spaced" not in family or s in ("Regular", "Bold")]
-    for w, s in styles:
-        if len("%s %s" % (family, s)) > NAME_LIMIT and s != "Regular":
-            raise SystemExit("name too long: %s %s" % (family, s))
-    return styles
+    """The named styles of a family. A font menu lists Regular and Bold
+    under the family name, and Medium and SemiBold under the family name plus
+    the style name ("Letterwell Infant SemiBold"). Each of those menu names
+    must stay within NAME_LIMIT characters. A family names Medium and
+    SemiBold only if both fit: "Letterwell Primary Spaced SemiBold",
+    "Letterwell Infant Spaced SemiBold", "Letterwell Reader Spaced SemiBold",
+    and "Letterwell Primary Book SemiBold" do not, so the Spaced families
+    and Primary Book name only Regular and Bold. Every weight from 400 to
+    700 still works through the axis."""
+    if len(family) > NAME_LIMIT:
+        raise SystemExit("family name too long: %s (%d characters)" % (family, len(family)))
+    middle = all(len("%s %s" % (family, s)) <= NAME_LIMIT for _, s in INSTANCES if s not in ("Regular", "Bold"))
+    return [(w, s) for w, s in INSTANCES if middle or s in ("Regular", "Bold")]
 
 
 # --------------------------------------------------------------------------
@@ -805,7 +809,7 @@ def build_family_sources(set_name, log=print):
             style = "Regular" if t == 0 else "Bold"
             fn = "%s-%s.ufo" % (ps, style)
             write_ufo(os.path.join(MASTERS, fn), family, style, WEIGHTS[t], m, o, widths, anchors, kern,
-                      groups, features_text(spaced), metrics)
+                      groups, features_text(spaced, m["P"]), metrics)
             ufos.append((fn, WEIGHTS[t], style))
         dsp = os.path.join(MASTERS, ps + ".designspace")
         write_designspace(dsp, family, ps, ufos)
@@ -1299,7 +1303,7 @@ STATIC_SMOOTH_OK = 1.5      # static files: a join that turns this much or less 
 STATIC_MERGE = 4.0          # static files: points nearer than this are merged (drop_short)
 
 
-def build_all(sets=("Infant", "Primary"), log=print):
+def build_all(sets=tuple(B.SETS), log=print):
     """Masters, variable fonts, and static instances for the given sets.
     Returns a report dict."""
     import shutil
@@ -1338,11 +1342,11 @@ def build_all(sets=("Infant", "Primary"), log=print):
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["all"]:
-    print(build_all(sys.argv[2:] or ("Infant", "Primary")))
+    print(build_all(sys.argv[2:] or tuple(B.SETS)))
     sys.exit(0)
 
 if __name__ == "__main__" and sys.argv[1:2] == ["sources"]:
-    for s_ in sys.argv[2:] or ["Infant", "Primary"]:
+    for s_ in sys.argv[2:] or list(B.SETS):
         res, rep = build_family_sources(s_)
         print(rep)
         for dsp, fam, ps in res:
@@ -1352,7 +1356,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["sources"]:
 
 if __name__ == "__main__":
     import time
-    for s in sys.argv[1:] or ["Infant", "Primary"]:
+    for s in sys.argv[1:] or list(B.SETS):
         t0 = time.time()
         m0, m1 = build_master(s, 0.0), build_master(s, 1.0)
         a, b, fails = compat_report(m0, m1)

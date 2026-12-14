@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to release, for example v1.100. Leave empty to build without releasing."
+        description: "Existing tag to release, for example v1.200. Leave empty to build without releasing."
         required: false
         default: ""
 
@@ -90,7 +90,8 @@ jobs:
         run: |
           pkgutil --payload-files "dist/Letterwell-$VERSION-macOS.pkg"
           n=$(pkgutil --payload-files "dist/Letterwell-$VERSION-macOS.pkg" | grep -c '\.ttf$')
-          if [ "$n" -ne 12 ]; then echo "::error::expected 12 fonts in the pkg, found $n"; exit 1; fi
+          # 16 static Letterwell fonts (eight families, Regular and Bold) and 4 companion fonts.
+          if [ "$n" -ne 20 ]; then echo "::error::expected 20 fonts in the pkg, found $n"; exit 1; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pkg

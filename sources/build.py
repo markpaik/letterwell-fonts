@@ -4,28 +4,41 @@
 Every letter is drawn from the strokes children learn in traditional vertical
 manuscript: circles, arcs, and straight lines. Each stroke has a center line
 and a pen width. Short slab serifs go on stem ends. One set of stroke
-definitions produces every family:
+definitions produces every family. The SETS table holds what differs:
 
   Letterwell Infant          PreK-K. Open spacing, soft rounded serifs.
   Letterwell Primary         Grades 1-2. Exit strokes that lead toward cursive,
                              at every weight.
-  Letterwell Infant Spaced   The Infant outlines with wider spacing: SPACED_TRACK
-  Letterwell Primary Spaced  units more advance on every spacing glyph, split
+  Letterwell Primary Book    Primary with the two-story a of printed books as
+                             the default a. A preview.
+  Letterwell Reader          Grades 3-5. The Primary strokes and serifs, the
+                             two-story a and g, foot serifs in place of exit
+                             strokes, tighter spacing. A preview.
+  ... Spaced                 Each family has a Spaced family: the same
+                             outlines with wider spacing, SPACED_TRACK units
+                             more advance on every spacing glyph, split
                              evenly between the two sidebearings, and spaces
                              SPACED_WORD times as wide (apply_track()). Kerning
                              is measured again at the wider spacing.
 
-In Primary and Primary Spaced, the ogonek letters (a i u and
-the book-style a with ogonek) have no exit stroke: the ogonek hangs from a
-plain stem foot (ogonek_base()).
+In the families with exit strokes (Primary, Primary Book, and their Spaced
+families), the ogonek letters (a i u, in either form of a) have no exit
+stroke: the ogonek hangs from a plain stem foot (ogonek_base()).
 
 Rules that hold in every family and weight:
   * I has full crossbars. l has a top serif and a full foot serif. 1 has a
     flag and a full base. No alternate removes them.
-  * Every glyph maps to its standard Unicode code point. The single-story a
-    is U+0061. Alternate shapes come only through OpenType features, so
-    screen readers and text-to-speech read the same text. No Private Use Area.
+  * Every glyph maps to its standard Unicode code point. U+0061 is the glyph
+    a and U+0067 is the glyph g, whichever form the family draws there.
+    Alternate shapes come only through OpenType stylistic sets, so screen
+    readers and text-to-speech read the same text. No Private Use Area.
   * q has a tail. b, d, p, q are drawn separately, never as mirror copies.
+
+Stylistic sets (the features entry of SETS):
+  ss01  Book-style a          Infant, Primary: the two-story a.
+  ss02  Book-style g          Primary Book: the two-story g.
+  ss03  Single-story a        Primary Book: the a that children write.
+  ss03  Single-story a and g  Reader: the a and g that children write.
 
 Character set: the Google Fonts "GF Latin Core" set (which covers printable
 ASCII, the classroom punctuation, Spanish, French, and most European Latin
@@ -77,7 +90,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # outline is the list of its parts. Overlapping contours are allowed in a
 # variable font. The 400 and 700 masters then run the same code and give the
 # same contours.
-VERSION = "1.100"
+VERSION = "1.200"
 FAMILY = "Letterwell"
 REPO_URL = "https://github.com/markpaik/letterwell-fonts"
 COPYRIGHT = f"Copyright 2026 The {FAMILY} Project Authors ({REPO_URL})"
@@ -1116,6 +1129,71 @@ def wt(P, reg, bold):
     return reg + (bold - reg) * P.t
 
 
+# The sets. Every value that differs between the sets is written out for each
+# set, so no set takes a value from another set by default. params() reads
+# nothing else by set name.
+#   sv sh sb    stem, horizontal stroke, and bar thickness at Regular
+#   st sl       serif thickness and serif length at Regular
+#   sr fil      serif corner radius and the fillet between serif and stem
+#   co cn       counter of o and counter of n at Regular
+#   S           side bearing unit of the punctuation and the signs
+#   sbn         white between the stem of n and the advance edge (Tracy)
+#   space       word space
+#   figw        tabular figure advance at Regular and at Bold
+#   exit        True: a d h i m n u end in exit strokes. False: foot serifs.
+#   t_rise      height of t above the x-height
+#   forms       font glyph name -> drawing (DRAWINGS), for the glyphs whose
+#               drawing differs by set. U+0061 is always the glyph "a",
+#               U+0067 the glyph "g", and U+00E6 the glyph "ae". A name with
+#               a suffix is an alternate that only a stylistic set reaches.
+#   features    the stylistic sets: (tag, name, letters). Each letter and
+#               every accented form of it is swapped for its glyph with the
+#               tag as suffix.
+# Letterwell Primary Book is Letterwell Primary with the two-story a as the
+# default a (and in ae). Letterwell Reader, for grades 3 to 5, has the Primary
+# strokes and serifs, the two-story a and g, foot serifs in place of exit
+# strokes, tighter spacing, a shorter t, and narrower figures.
+SETS = {
+    "Infant": dict(
+        sv=86, sh=74, sb=72, st=42, sl=44, sr=12, fil=22, co=290, cn=226,
+        S=84, sbn=84, space=320, figw=(540, 620), exit=False, t_rise=190,
+        forms={"a": "a", "a.ss01": "a.book", "g": "g", "ae": "ae"},
+        features=[("ss01", "Book-style a", ["a"])]),
+    "Primary": dict(
+        sv=80, sh=66, sb=66, st=38, sl=46, sr=5, fil=16, co=282, cn=220,
+        S=68, sbn=73, space=310, figw=(520, 620), exit=True, t_rise=190,
+        forms={"a": "a", "a.ss01": "a.book", "g": "g", "ae": "ae"},
+        features=[("ss01", "Book-style a", ["a"])]),
+    "Primary Book": dict(
+        sv=80, sh=66, sb=66, st=38, sl=46, sr=5, fil=16, co=282, cn=220,
+        S=68, sbn=73, space=310, figw=(520, 620), exit=True, t_rise=190,
+        forms={"a": "a.book", "a.ss03": "a", "g": "g", "g.ss02": "g.book",
+               "ae": "ae.book", "ae.ss03": "ae"},
+        features=[("ss02", "Book-style g", ["g"]),
+                  ("ss03", "Single-story a", ["a", "ae"])]),
+    "Reader": dict(
+        sv=80, sh=66, sb=66, st=38, sl=46, sr=5, fil=16, co=282, cn=220,
+        S=60, sbn=64, space=280, figw=(500, 600), exit=False, t_rise=150,
+        forms={"a": "a.book", "a.ss03": "a", "g": "g.book", "g.ss03": "g",
+               "ae": "ae.book", "ae.ss03": "ae"},
+        features=[("ss03", "Single-story a and g", ["a", "g", "ae"])]),
+}
+# The book-style g (ss02) is not added to Infant and Primary: a new glyph and
+# a new feature would change their glyph order, GSUB, and GPOS, and both
+# families stay as released in 1.100. To add it, give them the forms entry
+# "g.ss02": "g.book" and the feature ("ss02", "Book-style g", ["g"]).
+
+
+def set_of(file_name):
+    """The set of a font file, from its name: LetterwellPrimaryBookSpaced-Bold.ttf
+    is "Primary Book". The longest set name that fits wins."""
+    stem = os.path.basename(file_name)
+    hits = [s for s in SETS if stem.startswith(FAMILY + s.replace(" ", ""))]
+    if not hits:
+        raise SystemExit("no set for " + file_name)
+    return max(hits, key=len)
+
+
 def params(set_name, weight):
     """weight: "Regular", "Bold", or (variable build) a number t from 0 to 1."""
     if isinstance(weight, str):
@@ -1124,12 +1202,9 @@ def params(set_name, weight):
         t, weight = float(weight), ("Bold" if weight >= 1 else "Regular")
     P = SimpleNamespace(set_name=set_name, weight=weight, t=t,
                         xh=480, cap=700, asc=760, desc=-240, o=12)
-    if set_name == "Infant":
-        d = dict(sv=86, sh=74, sb=72, st=42, sl=44, sr=12, fil=22, co=290,
-                 cn=226, S=84, exit=False, figw=540, space=320)
-    else:
-        d = dict(sv=80, sh=66, sb=66, st=38, sl=46, sr=5, fil=16, co=282,
-                 cn=220, S=68, exit=True, figw=520, space=310)
+    SET = SETS[set_name]
+    d = {k: SET[k] for k in ("sv", "sh", "sb", "st", "sl", "sr", "fil", "co", "cn", "S", "exit", "space")}
+    d["figw"], figw_bold = SET["figw"]
     sv_regular, sh_regular, figw_regular = d["sv"], d["sh"], d["figw"]
     # Every weight from one formula: each Bold factor scales in from 1 at
     # t = 0. Primary keeps its exit strokes at every weight.
@@ -1145,17 +1220,18 @@ def params(set_name, weight):
     ow0, ow1 = 2 * d["sv"] + d["co"], 2 * round(d["sv"] * 1.52) + round(d["co"] * 0.86)
     d.update(sv=w(d["sv"], 1.52), sh=w(d["sh"], 1.42), sb=d["sb"] * k(1.45),
              st=d["st"] * k(1.28), sl=d["sl"] * k(1.15), fil=d["fil"] * k(1.2), co=w(d["co"], 0.86),
-             cn=w(d["cn"], 0.84), figw=d["figw"] + (620 - d["figw"]) * t)
+             cn=w(d["cn"], 0.84), figw=d["figw"] + (figw_bold - d["figw"]) * t)
     P.svr, P.shr = sv_regular, sh_regular
     P.svb = round(sv_regular * 1.52)     # the Bold stem (see su())
-    P.figw0, P.figw1 = figw_regular, 620
+    P.figw0, P.figw1 = figw_regular, figw_bold
     P.plain_foot = False     # see ogonek_base()
     P.cap_grow = (d["sv"] - P.svr) * CAP_BOLD_GROW
     for k, v in d.items():
         setattr(P, k, v)
     # Measured spacing (Tracy method by area). sbn is the white between the n stem
-    # and the advance edge. Infant is about 15 percent looser than Primary.
-    P.sbn = 84 if set_name == "Infant" else 73
+    # and the advance edge. Infant is about 15 percent looser than Primary,
+    # and Reader about 12 percent tighter.
+    P.sbn = SET["sbn"]
     P.cap_k = 1.22       # H stem white relative to n
     P.round_k = 0.74     # o white at its extremes, relative to the n stem white
     P.depth = 0.20       # depth limit of the white area, fraction of the band height
@@ -1169,6 +1245,7 @@ def params(set_name, weight):
     # counter of a bowl is wider toward its stem (BOWL_JOIN, see bowl()).
     # The width is a whole unit at both masters, so the stem of a d g q
     # stands on whole units as the stem of n does.
+    P.rw0, P.rw1 = round(ow0 * ROUND_W), round(ow1 * ROUND_W)   # the round at the two masters
     P.rw = round(ow0 * ROUND_W) + (round(ow1 * ROUND_W) - round(ow0 * ROUND_W)) * t
     P.bw = P.rw                       # bowl width for a b d g p q: the o
     P.nw = 2 * P.sv + P.cn            # outer width of n
@@ -1176,7 +1253,9 @@ def params(set_name, weight):
     P.dot_r = P.sv * 0.62
     P.dot_gap = P.sv * 0.95
     P.mark_gap = 64
-    P.t_rise = 190
+    P.t_rise = SET["t_rise"]
+    P.forms = dict(SET["forms"])
+    P.features = [(tag, label, list(letters)) for tag, label, letters in SET["features"]]
     P.side = {"s": P.S, "r": P.S * 0.64, "o": P.S * 0.5, "x": P.S * 0.5,
               "d": P.S * 0.25, "p": P.S * 0.6, "z": 0}
     return P
@@ -1448,14 +1527,52 @@ def leg_foot(g, P, xa, ya, xe, w, ytop, ext, e0=0.0):
     g.add(union([leg, rrect(x0, 0, x1, P.st, P.sr)]))
 
 
-GLYPHS = {}
+GLYPHS = {}     # glyph name -> (code point, drawing function), in glyph order: the glyphs of every set
+DRAWINGS = {}   # drawing name -> function: every glyph above under its own name, and the forms that
+                # a set gives a glyph name of its own (the forms entry of SETS)
+ALTERNATES_AFTER = "z"   # glyph order: the alternates of a set (a.ss01, g.ss02, ...) follow this glyph
 
 
 def glyph(name, uni=None):
     def deco(fn):
         GLYPHS[name] = (uni, fn)
+        DRAWINGS[name] = fn
         return fn
     return deco
+
+
+def drawing(name):
+    """A form with no glyph name of its own: a set names the glyph that
+    takes it (forms in SETS)."""
+    def deco(fn):
+        DRAWINGS[name] = fn
+        return fn
+    return deco
+
+
+def glyph_table(P):
+    """Glyph name -> (code point, drawing function) for the set of P, in
+    glyph order. A glyph that the set lists in its forms takes the drawing
+    named there, and the alternates of the set stand after ALTERNATES_AFTER.
+    Every code point keeps its glyph name in every set: U+0061 is "a" and
+    U+0067 is "g", whichever form the set draws there."""
+    out = {}
+    for name, (uni, fn) in GLYPHS.items():
+        out[name] = (uni, DRAWINGS[P.forms.get(name, name)])
+        if name == ALTERNATES_AFTER:
+            for alt, src in P.forms.items():
+                if alt not in GLYPHS:
+                    out[alt] = (None, DRAWINGS[src])
+    return out
+
+
+def form_glyph(P, drawing_name):
+    """The glyph of the set of P that takes a drawing ("a.book" is the glyph
+    a.ss01 in Infant and the glyph a in Reader), or None."""
+    for name, src in P.forms.items():
+        if src == drawing_name:
+            return name
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -1934,9 +2051,11 @@ def _z(g, P):
     _z_shape(g, P, P.xh, P.ow * 0.86)
 
 
-# Book-style a (ss01). Same code point; the default stays single-story.
+# Book-style a: the two-story a. The glyph a.ss01 in Infant and Primary, where
+# the default a stays single-story, and the default a of Primary Book and
+# Reader (forms in SETS). Same code point in every set.
 
-@glyph("a.ss01")
+@drawing("a.book")
 def _a_book(g, P):
     sv, sh = P.sv, P.sh
     w = P.bw * 0.9
@@ -1953,16 +2072,79 @@ def _a_book(g, P):
     # counter runs BOWL_JOIN of the stem into the stem (see bowl()). The
     # bowl gets thinner where it enters the stem, and the counter meets the
     # stem edge at two corners, so the ink beside the counter is less than
-    # the stem. Infant: the stem ends flat on the baseline, so the heavier
-    # weights lose the overshoot under this small bowl. Its outer curve
-    # then meets the stem above the foot at a plain corner and does not
-    # pass under the stem.
+    # the stem. Infant and Reader (foot serifs): the stem ends flat on the
+    # baseline, so the heavier weights lose the overshoot under this small
+    # bowl. Its outer curve then meets the stem above the foot at a plain
+    # corner and does not pass under the stem.
     g.bowl(0, w, -P.o if P.exit else -wt(P, P.o, 0), yb, join="r")
     if P.exit:
         g.flick(xs, cyh)
     else:
         g.stem(xs, 0, cyh, bot=None if P.plain_foot else "R")
     g.rref, g.rs, g.ax = w, "s", w / 2 - sv * 0.2
+
+
+# Book-style g: the two-story g. The default g of Reader and the glyph g.ss02
+# of Primary Book (forms in SETS). Same code point in every set.
+
+@drawing("g.book")
+def _g_book(g, P):
+    """The two-story g: an upper bowl, a closed lower loop, a link, an ear.
+
+    The bowl and the loop are rings drawn with the pen of o (P.sv on the
+    sides, P.sh at top and bottom), so the stroke has one thickness all the
+    way round and both counters are plain ovals. The loop is closed. The two
+    rings stand on one center line.
+
+    The link is half an ellipse with the same pen. It leaves the lowest
+    point of the bowl, swings left, and comes back into the highest point of
+    the loop, so its two ends lie exactly on the two rings and the right side
+    of the link runs into both rings on a tangent. On the left the link is
+    set back from the bowl and from the loop, and it meets each of them at a
+    plain corner. The white bay between bowl and loop opens to the right.
+
+    The ear is a level bar of the thickness of the bars of t and f (P.sb),
+    with its top on the x-height and a square end. Its underside meets the
+    bowl at a plain corner."""
+    sv, sh = P.sv, P.sh
+    lin = lambda a, b: a + (b - a) * P.t
+    # Whole units at both masters. The loop is wider than the bowl by a
+    # whole number of units on each side, so the two rings share a center.
+    # The bowl width is an even number, so the center line stands on a
+    # whole unit and the link ends on the same points as the rings.
+    bw0, bw1 = 2 * round(P.rw0 * G_BOWL_W / 2), 2 * round(P.rw1 * G_BOWL_W / 2)
+    out0, out1 = round(P.rw0 * G_LOOP_OUT[0]), round(P.rw1 * G_LOOP_OUT[1])
+    bw, out = lin(bw0, bw1), lin(out0, out1)
+    lw = bw + 2 * out
+    cx = lw / 2
+    yb = wt(P, *G_BOWL_BOTTOM)     # lowest ink of the bowl
+    yl = wt(P, *G_LOOP_TOP)        # highest ink of the loop
+    top = P.xh + P.o
+    _, bcy, brx, bry = g.bowl(out, out + bw, yb, top)
+    g.bowl(0, lw, P.desc, yl)
+    # The link: its center line runs from the bottom of the bowl's center
+    # line to the top of the loop's.
+    bay = wt(P, *G_BAY)
+    g.add(arc(cx, (yb + yl) / 2, sv / 2 + bay, (yb - yl + sh) / 2, 90, 270, sv, sh, ends=(False, False)))
+    # The ear. Its left end is hidden in the bowl: it lies between the
+    # counter at the height of the ear's underside and the outer curve at
+    # the height of its top.
+    y1, y0 = P.xh, P.xh - P.sb
+    xi = (brx - sv / 2) * math.sqrt(max(0.0, 1 - ((y0 - bcy) / (bry - sh / 2)) ** 2)) if abs(y0 - bcy) < bry - sh / 2 else 0.0
+    xo = (brx + sv / 2) * math.sqrt(1 - ((y1 - bcy) / (bry + sh / 2)) ** 2)
+    if xi >= xo:
+        raise SystemExit("g: no room for the ear's hidden end")
+    xe = out + bw + wt(P, *G_EAR) * sv
+    g.add(rect(cx + (xi + xo) / 2, y0, xe, y1))
+    g.ax = cx
+
+
+G_BOWL_W = 0.84           # g: outer width of the upper bowl, share of the o (P.rw)
+G_LOOP_OUT = (0.07, 0.05)  # g: the loop reaches this far past the bowl on each side, share of the o, Regular and Bold
+G_BOWL_BOTTOM = (172, 166)   # g: lowest ink of the upper bowl, Regular and Bold
+G_LOOP_TOP = (44, 62)     # g: highest ink of the loop, Regular and Bold
+G_BAY = (30, 18)          # g: the bay between bowl and loop runs this far left of the center line
+G_EAR = (0.45, 0.32)      # g: the ear ends this far right of the bowl, in stems
 
 
 # --------------------------------------------------------------------------
@@ -3409,8 +3591,9 @@ SPACING_MARKS = [("grave", 0x60, "grave"), ("dieresis", 0xA8, "dieresis"), ("mac
 # --------------------------------------------------------------------------
 
 def _draw(name, P):
+    """The glyph of that name in the set of P, drawn alone."""
     s = Glyph(P)
-    GLYPHS[name][1](s, P)
+    DRAWINGS[P.forms.get(name, name)](s, P)
     return s
 
 
@@ -3467,6 +3650,31 @@ def _ae(g, P):
 
 AE_INSET = 2        # ae oe: the e starts this far inside the shared stroke's left edge
 AE_STEM_TOP = 12    # ae: stem top above the x-height (the bowl overshoot)
+
+
+@drawing("ae.book")
+def _ae_book(g, P):
+    # The ae of the sets whose default a is the two-story a (Primary Book,
+    # Reader): the hook and the bowl of that a (_a_book) and the e share one
+    # straight stem. The stem ends on the baseline with no exit stroke and
+    # no foot serif, because the e joins it there. The hook leaves the top
+    # of the stem to the left and the e leaves it to the right, and the two
+    # meet over the stem in a plain corner. The e starts AE_INSET inside the
+    # stem's left edge, as in the ae of the single-story a. The stem ends
+    # flat on the baseline, so the heavier weights lose the overshoot under
+    # the small bowl, as the two-story a with a foot serif does (_a_book):
+    # the bowl then meets the stem above its foot at a plain corner.
+    sv, sh = P.sv, P.sh
+    w = P.bw * 0.9
+    xs = w - sv / 2
+    rh = (w - sv) / 2 * 0.95
+    ryh = rh * 0.78
+    cyh = P.xh + P.o - sh / 2 - ryh
+    g.add(arc(xs - rh, cyh, rh, ryh, 0, 152 - (P.aperture - 4), sv, sh))
+    g.bowl(0, w, -wt(P, P.o, 0), P.xh * 0.6, join="r")
+    g.add(rect(w - sv, 0, w, cyh))
+    e = _draw("e", P)
+    g.add(xform(e.path(), (1, 0, 0, 1, w - sv + AE_INSET, 0)))
 
 
 @glyph("OE", 0x152)
@@ -4147,9 +4355,6 @@ def composite_specs():
     return out
 
 
-SS01 = [("a", "a.ss01")]
-
-
 def anchor_x(g):
     if g.ax is not None:
         return g.ax
@@ -4552,7 +4757,7 @@ def build_glyphs(P):
     glyphs = {}
     CHAR_NAME.clear()
     CHAR_NAME.update({chr(u): n for n, (u, _) in GLYPHS.items() if u})
-    for name, (uni, fn) in GLYPHS.items():
+    for name, (uni, fn) in glyph_table(P).items():
         g = Glyph(P)
         g.name = name
         g.band = band_of(name)
@@ -4562,13 +4767,24 @@ def build_glyphs(P):
     for name, cp, base_ch, marks in composite_specs():
         glyphs[name] = make_composite(glyphs, name, base_ch, marks, P)
         comps.append((name, cp))
-    # ss01 forms of every a with marks
-    CHAR_NAME["a"], keep = "a.ss01", CHAR_NAME["a"]
-    for name, cp, base_ch, marks in composite_specs():
-        if base_ch == "a":
-            glyphs[name + ".ss01"] = make_composite(glyphs, name + ".ss01", "a", marks, P)
-            SS01.append((name, name + ".ss01")) if (name, name + ".ss01") not in SS01 else None
-    CHAR_NAME["a"] = keep
+    # The stylistic sets of this set (P.features): each letter and every
+    # accented form of it is swapped for the glyph with the tag as suffix
+    # (a by a.ss01, aacute by aacute.ss01). P.subs keeps the substitutions
+    # for the feature text.
+    P.subs = {}
+    for tag, label, letters in P.features:
+        subs = P.subs[tag] = []
+        for letter in letters:
+            alt = "%s.%s" % (letter, tag)
+            subs.append((letter, alt))
+            if len(letter) != 1:
+                continue           # a ligature letter (ae) has no accented forms
+            CHAR_NAME[letter], keep = alt, CHAR_NAME[letter]
+            for name, cp, base_ch, marks in composite_specs():
+                if base_ch == letter:
+                    glyphs["%s.%s" % (name, tag)] = make_composite(glyphs, "%s.%s" % (name, tag), letter, marks, P)
+                    subs.append((name, "%s.%s" % (name, tag)))
+            CHAR_NAME[letter] = keep
     # i with ogonek before a mark above: the dot goes, as on i (soft dotted).
     glyphs["iogonek.dotless"] = make_composite(glyphs, "iogonek.dotless", "\u0131", [0x328], P)
     for cp, nm in ALL_MARKS.items():
@@ -4679,7 +4895,8 @@ def kern_feature(P, glyphs, lay, refs, cmap_names, track=0, scale=1.0):
     for name, g in glyphs.items():
         base = getattr(g, "base", None) or name
         key = base.split(".")[0]
-        if name not in cmap_names and not name.endswith(".ss01"):
+        # The alternates of the stylistic sets go in the class of their letter.
+        if name not in cmap_names and name.rsplit(".", 1)[-1] not in P.subs:
             continue
         members.setdefault(key, []).append(name)
     rows_cache = {}
@@ -4958,6 +5175,18 @@ def kern_feature(P, glyphs, lay, refs, cmap_names, track=0, scale=1.0):
     return "\n".join(L), rules, guard + pairs
 
 
+def stylistic_sets_fea(P):
+    """Feature text of the stylistic sets of the set of P (after
+    build_glyphs(P), which fills P.subs)."""
+    L = []
+    for tag, label, letters in P.features:
+        L.append("feature %s {" % tag)
+        L.append('  featureNames { name "%s"; };' % label)
+        L += ["  sub %s by %s;" % (a, b) for a, b in P.subs[tag]]
+        L.append("} %s;" % tag)
+    return L
+
+
 def make_fea(P, glyphs, lay, anchors, marks, bases, kern):
     top = [comb_name(c) for c in TOP_MARKS]
     bot = [comb_name(c) for c in BOTTOM_MARKS]
@@ -4992,11 +5221,7 @@ def make_fea(P, glyphs, lay, anchors, marks, bases, kern):
     L.append("} mkmk;")
     if kern:
         L.append(kern)
-    L.append("feature ss01 {")
-    L.append('  featureNames { name "Book-style a"; };')
-    for a, b in SS01:
-        L.append(f"  sub {a} by {b};")
-    L.append("} ss01;")
+    L += stylistic_sets_fea(P)
     L.append("table GDEF {")
     L.append(f"  GlyphClassDef [{' '.join(bases)}], , [{' '.join(marks)}], ;")
     L.append("} GDEF;")
@@ -5392,13 +5617,10 @@ def autohint(path):
     return True
 
 
-# Variable families (sources/variable.py): Infant and Primary, wght 400 to 700,
-# each with a Spaced family. Their static Regular and Bold files are
-# instances of the variable fonts.
-VARIABLE_SETS = ["Infant", "Primary"]
-# Spaced families (proportional outlines, wider spacing): (set, static weight).
-SPACED_FAMILIES = [("Infant", "Regular"), ("Infant", "Bold"),
-                   ("Primary", "Regular"), ("Primary", "Bold")]
+# Variable families (sources/variable.py): every set in SETS, wght 400 to 700,
+# each with a Spaced family (the same outlines, wider spacing). Their static
+# Regular and Bold files are instances of the variable fonts.
+VARIABLE_SETS = list(SETS)
 
 def write_charset(ttf, html):
     """Write every encoded character of the font into the demo page, between the
@@ -5439,8 +5661,8 @@ def write_charset(ttf, html):
 
 if __name__ == "__main__":
     out = os.path.join(ROOT, "fonts")
-    # Infant, Primary, and their Spaced families: variable fonts and their
-    # static Regular and Bold instances.
+    # Every set and its Spaced family: variable fonts and their static
+    # Regular and Bold instances.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import variable
     report = variable.build_all(VARIABLE_SETS)

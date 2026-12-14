@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="numbersign" format="2">
+  <advance width="628"/>
+  <unicode hex="0023"/>
+  <outline>
+    <contour>
+      <point x="150.58" y="0.0" type="line"/>
+      <point x="237.18" y="0.0" type="line"/>
+      <point x="302.7" y="630.0" type="line"/>
+      <point x="216.1" y="630.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="347.14" y="0.0" type="line"/>
+      <point x="433.74" y="0.0" type="line"/>
+      <point x="499.26" y="630.0" type="line"/>
+      <point x="412.66" y="630.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="41.0" y="166.94" type="line"/>
+      <point x="587.0" y="166.94" type="line"/>
+      <point x="587.0" y="253.06" type="line"/>
+      <point x="41.0" y="253.06" type="line"/>
+    </contour>
+    <contour>
+      <point x="41.0" y="376.94" type="line"/>
+      <point x="587.0" y="376.94" type="line"/>
+      <point x="587.0" y="463.06" type="line"/>
+      <point x="41.0" y="463.06" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="grave" format="2">
+  <advance width="215"/>
+  <unicode hex="0060"/>
+  <outline>
+    <contour>
+      <point x="146.06" y="548.81" type="line" smooth="yes"/>
+      <point x="151.01" y="544.54"/>
+      <point x="157.75" y="542.99"/>
+      <point x="164.07" y="544.66" type="curve" smooth="yes"/>
+      <point x="170.39" y="546.33"/>
+      <point x="175.47" y="551.02"/>
+      <point x="177.66" y="557.18" type="curve" smooth="yes"/>
+      <point x="179.85" y="563.34"/>
+      <point x="178.85" y="570.18"/>
+      <point x="175.0" y="575.46" type="curve" smooth="yes"/>
+      <point x="99.0" y="679.76" type="line" smooth="yes"/>
+      <point x="91.15" y="690.53"/>
+      <point x="77.82" y="695.84"/>
+      <point x="64.71" y="693.42" type="curve" smooth="yes"/>
+      <point x="51.6" y="691.01"/>
+      <point x="41.04" y="681.28"/>
+      <point x="37.56" y="668.42" type="curve" smooth="yes"/>
+      <point x="34.07" y="655.55"/>
+      <point x="38.27" y="641.83"/>
+      <point x="48.36" y="633.12" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

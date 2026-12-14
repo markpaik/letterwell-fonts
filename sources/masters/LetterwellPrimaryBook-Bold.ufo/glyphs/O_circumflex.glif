@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ocircumflex" format="2">
+  <advance width="862"/>
+  <unicode hex="00D4"/>
+  <anchor x="431" y="0" name="bottom"/>
+  <anchor x="431" y="843" name="top"/>
+  <outline>
+    <contour>
+      <point x="795.8" y="350.0" type="curve" smooth="yes"/>
+      <point x="795.8" y="549.93"/>
+      <point x="632.43" y="712.0"/>
+      <point x="430.9" y="712.0" type="curve" smooth="yes"/>
+      <point x="229.37" y="712.0"/>
+      <point x="66.0" y="549.93"/>
+      <point x="66.0" y="350.0" type="curve" smooth="yes"/>
+      <point x="66.0" y="150.07"/>
+      <point x="229.37" y="-12.0"/>
+      <point x="430.9" y="-12.0" type="curve" smooth="yes"/>
+      <point x="632.43" y="-12.0"/>
+      <point x="795.8" y="150.07"/>
+    </contour>
+    <contour>
+      <point x="673.8" y="350.0" type="curve" smooth="yes"/>
+      <point x="673.8" y="201.99"/>
+      <point x="565.05" y="82.0"/>
+      <point x="430.9" y="82.0" type="curve" smooth="yes"/>
+      <point x="296.75" y="82.0"/>
+      <point x="188.0" y="201.99"/>
+      <point x="188.0" y="350.0" type="curve" smooth="yes"/>
+      <point x="188.0" y="498.01"/>
+      <point x="296.75" y="618.0"/>
+      <point x="430.9" y="618.0" type="curve" smooth="yes"/>
+      <point x="565.05" y="618.0"/>
+      <point x="673.8" y="498.01"/>
+    </contour>
+    <contour>
+      <point x="285.73" y="774.76" type="line"/>
+      <point x="285.73" y="751.2" type="line"/>
+      <point x="372.35" y="751.2" type="line"/>
+      <point x="516.99" y="880.02" type="line"/>
+      <point x="403.92" y="880.02" type="line"/>
+    </contour>
+    <contour>
+      <point x="489.45" y="751.2" type="line"/>
+      <point x="576.07" y="751.2" type="line"/>
+      <point x="576.07" y="774.76" type="line"/>
+      <point x="457.88" y="880.02" type="line"/>
+      <point x="344.81" y="880.02" type="line"/>
+    </contour>
+  </outline>
+</glyph>

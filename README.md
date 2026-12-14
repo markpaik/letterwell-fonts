@@ -1,8 +1,8 @@
 # Letterwell
 
-Letterwell is a free, open-source serif typeface for reading material in prekindergarten through grade 2. Its letters follow the print handwriting that young children practice: circles, arcs, and straight lines, with short slab serifs on the stem ends. A child who reads a page set in Letterwell sees the same a, g, t, and y that they write, and the letters that children most often mix up are drawn so they look different from each other.
+Letterwell is a free, open-source serif typeface for reading material in prekindergarten through grade 5. Its letters follow the print handwriting that young children practice: circles, arcs, and straight lines, with short slab serifs on the stem ends. In Letterwell Infant and Letterwell Primary, a child sees the same a, g, t, and y that they write. Letterwell Primary Book and Letterwell Reader then bring in the two-story a and g of printed books, one letter at a time. In every family, the letters that children most often mix up are drawn so they look different from each other.
 
-![The four Letterwell families, each setting "Sam has a big red map. I l 1 b d p q 6 + 3 = 9" on handwriting guide lines.](documentation/images/specimen.png)
+![Letterwell Infant, Primary, Primary Book, and Reader, each setting "Sam has a big red map. I l 1 b d p q 6 + 3 = 9" on handwriting guide lines.](documentation/images/specimen.png)
 
 Letterwell is licensed under the [SIL Open Font License 1.1](OFL.txt). You can use it in classroom materials, books, apps, and websites, and you can share and change it under that license.
 
@@ -17,14 +17,14 @@ Pick your device. Every download is on one page: **[github.com/markpaik/letterwe
 | Linux | `Letterwell-<version>.zip` from the [latest release](https://github.com/markpaik/letterwell-fonts/releases/latest) | [Linux](#linux) |
 | Chromebook, iPad, iPhone, Android | Nothing. Use Letterwell through web pages. | [Chromebooks, iPads, and phones](#chromebooks-ipads-and-phones) |
 
-The Mac and Windows installers add the Letterwell Regular and Bold files and three companion fonts for Chinese, Japanese, and Arabic. The ZIP holds the same files, the variable fonts, and an `INSTALL.txt` with steps for every device. IT teams can push the installers to many computers with [documentation/deploy-it.md](documentation/deploy-it.md).
+The Mac and Windows installers add the Regular and Bold files of the eight Letterwell families and three companion fonts for Chinese, Japanese, and Arabic. The ZIP holds the same files, the variable fonts, and an `INSTALL.txt` with steps for every device. IT teams can push the installers to many computers with [documentation/deploy-it.md](documentation/deploy-it.md).
 
 ## Use on the web
 
 Web pages and HTML files show Letterwell on any device, including Chromebooks, iPads, and phones. Add this one line to the `<head>` of the page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markpaik/letterwell-fonts@v1.100/fonts/css/letterwell.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markpaik/letterwell-fonts@v1.200/fonts/css/letterwell.css">
 ```
 
 The stylesheet loads the fonts from the same place, so you copy no font files. This page is complete:
@@ -34,7 +34,7 @@ The stylesheet loads the fonts from the same place, so you copy no font files. T
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markpaik/letterwell-fonts@v1.100/fonts/css/letterwell.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markpaik/letterwell-fonts@v1.200/fonts/css/letterwell.css">
 </head>
 <body>
   <div class="letterwell" style="--letterwell: 'Letterwell Primary'; font-size: 32px">
@@ -94,26 +94,46 @@ Letterwell draws Latin letters only. The installers and the ZIP include the full
 
 ## What it is
 
-Letterwell comes in four families. Pick Infant or Primary by grade, then pick a spacing.
+Letterwell comes in four families, and each one has a Spaced family with more room between letters. Pick a family by grade, then pick a spacing.
 
-| Family | Who it is for | Weights |
-| --- | --- | --- |
-| Letterwell Infant | PreK and kindergarten. Open spacing and soft, rounded serifs. | Variable, 400 to 700 |
-| Letterwell Primary | Grades 1 and 2. Small exit strokes that lead toward cursive, at every weight. | Variable, 400 to 700 |
-| Letterwell Infant Spaced | PreK and kindergarten readers who need more room between letters. | Variable, 400 to 700 |
-| Letterwell Primary Spaced | Grades 1 and 2 readers who need more room between letters. | Variable, 400 to 700 |
+| Family | Who it is for | a and g | Where to get it |
+| --- | --- | --- | --- |
+| Letterwell Infant | PreK and kindergarten. Open spacing and soft, rounded serifs. | Single-story a and g, as children write them | This repository. Submitted to Google Fonts. |
+| Letterwell Primary | Grades 1 and 2. Small exit strokes that lead toward cursive, at every weight. | Single-story a and g | This repository. Submitted to Google Fonts. |
+| Letterwell Primary Book | Grades 1 and 2. Primary with the a of printed books. | Two-story a, single-story g | This repository only. A preview. |
+| Letterwell Reader | Grades 3 to 5. Foot serifs, tighter spacing, and the a and g of printed books. | Two-story a and g | This repository only. A preview. |
+| Letterwell Infant Spaced, Primary Spaced, Primary Book Spaced, and Reader Spaced | Readers who need more room between letters and words. | The a and g of the base family | This repository only. |
 
-The four families have a weight axis from 400 (Regular) to 700 (Bold). Infant and Primary have the named styles Regular, Medium (500), SemiBold (600), and Bold (700). The Spaced families name only Regular and Bold, because "Letterwell Primary Spaced SemiBold" is longer than the 31 characters that Microsoft Office on Windows allows for a font name. Any weight from 400 to 700 works in every family. Every family also comes as static Regular and Bold files for apps that do not handle variable fonts.
+Every family has a weight axis from 400 (Regular) to 700 (Bold), and any weight from 400 to 700 works in every family. Every family also comes as static Regular and Bold files for apps that do not handle variable fonts. Infant, Primary, and Reader have the named styles Regular, Medium (500), SemiBold (600), and Bold (700). Primary Book and the four Spaced families name only Regular and Bold. Microsoft Office on Windows allows 31 characters for a font name, and "Letterwell Primary Book SemiBold" has 32.
 
-The Infant and Primary families are being submitted to Google Fonts. The Spaced families are available from this repository.
+Letterwell Primary Book and Letterwell Reader are previews. They are built from the Primary strokes, and a professional type designer has not reviewed them. They are not part of the Google Fonts submission.
 
 ![The words "little bud and pod" in Letterwell Infant and Infant Spaced.](documentation/images/families.png)
+
+## Gradual release
+
+A school can move from the letters children write to the letters of printed books in four steps. Each step changes a few things, and the two-story a and the two-story g arrive in separate steps.
+
+| Step | Family | Grades | What changes |
+| --- | --- | --- | --- |
+| 1 | Letterwell Infant | PreK and kindergarten | The start. The a and g are the ones children write. Stems end in foot serifs, and the spacing is open. |
+| 2 | Letterwell Primary | 1 and 2 | The letters a, d, h, i, m, n, and u end in exit strokes that lead toward cursive. The serifs are squarer, and the spacing is closer. |
+| 3 | Letterwell Primary Book | 1 and 2 | The a becomes the two-story a of printed books. Every other letter is the Primary letter. |
+| 4 | Letterwell Reader | 3 to 5 | The g becomes the two-story g. Foot serifs replace the exit strokes, the spacing is tighter, the t is shorter, and the figures are narrower. |
+
+![The words "a big gray dog" in Letterwell Infant, Primary, Primary Book, and Reader. The a becomes two-story in Primary Book, and the g becomes two-story in Reader.](documentation/images/gradual_release.png)
+
+Teachers choose a step by picking a family from the font menu. The font menu works in Word, in PowerPoint, and in other desktop apps. On a web page, the `--letterwell` property or `font-family` picks the family (see [Using the fonts](#using-the-fonts)). No step needs a stylistic set, which PowerPoint and many other apps have no setting for.
+
+The stored text is the same at every step. To move a worksheet from Primary to Primary Book, select the text and pick the other family.
+
+Letterwell Primary Book and Letterwell Reader are previews that await a type designer's review. They are available only from this repository: in the installers, in the ZIP, and through the stylesheet.
 
 ## Design decisions
 
 ### Serifs
 
-Letterwell puts short slab serifs on the ends of stems. The serifs give I, l, and 1 the parts that tell them apart, and they mark the ends of strokes on the baseline and the top line. Infant has soft serifs with rounded corners. Primary has squarer serifs, and its a, d, h, i, m, n, and u end in exit strokes instead of foot serifs. The round ends of c, e, s, C, G, and S have no added serifs. They are plain cuts across the stroke, like the ends of r, f, and t.
+Letterwell puts short slab serifs on the ends of stems. The serifs give I, l, and 1 the parts that tell them apart, and they mark the ends of strokes on the baseline and the top line. Infant has soft serifs with rounded corners. Primary, Primary Book, and Reader have squarer serifs. In Primary and Primary Book, a, d, h, i, m, n, and u end in exit strokes instead of foot serifs. Reader has foot serifs on those letters, as Infant does. The round ends of c, e, s, C, G, and S have no added serifs. They are plain cuts across the stroke, like the ends of r, f, and t.
 
 ### One arch, one round, one turn
 
@@ -121,17 +141,33 @@ In Regular and Bold, letters that share a part share it exactly. When one letter
 
 - **The arch.** h, m, n, and r have the same arch. The m is two n arches on three stems, and the arm of r is the n arch cut short. The cup of u is the same arch turned over.
 - **The round.** o, c, e, and the bowls of a, b, d, g, p, and q are one oval. The lower ends of c and e stop at the same place with the same cut.
-- **The turn.** The exit strokes of Primary and the foot of t are one shape. The tail of q is drawn the same way and is longer, so it is not part of this group.
+- **The turn.** The exit strokes of Primary and Primary Book and the foot of t are one shape. The two-story a of Primary Book ends in the same exit stroke. The tail of q is drawn the same way and is longer, so it is not part of this group.
 
-Where an arch or a bowl meets a stem, the join is a plain corner. The curve is a whole stroke that starts inside the stem, and the build adds nothing in the corner to blend the two. A stroke in these letters keeps one thickness to its end, with one exception. The bowls of a, b, d, g, p, and q get thinner where they enter the stem, as in 1.000, so the counter meets the stem at two corners. The outer curve of each bowl is still the oval of o. The one-thickness rule covers the letters and the figures, and the accents and punctuation marks keep the taper they had in 1.000.
+`tools/overlay_check.py` lays each pair of letters on each other and measures the largest distance between the two outlines in the part they share. It checks the static files and the variable fonts of all eight families at wght 400, 500, 600, and 700. In the static files and at 400 (Regular) and 700 (Bold), the limit is 1 font unit (one thousandth of the type size), which is the most that rounding to whole units leaves. `make check` and the build on GitHub run it.
 
-`tools/overlay_check.py` lays each pair of letters on each other and measures the largest distance between the two outlines in the part they share. It checks the static files and the variable fonts at wght 400, 500, 600, and 700. In the static files and at 400 (Regular) and 700 (Bold), the limit is 1 font unit (one thousandth of the type size), which is the most that rounding to whole units leaves. `make check` and the build on GitHub run it.
+In Primary Book and Reader, the single-story a and g are alternates, and the check measures them there as it measures the default letters of Infant and Primary. It also checks that the two-story a ends in the exit stroke of i (Primary and Primary Book) or stands on the foot serif of the single-story a (Infant and Reader), and that the e in æ is the e. The two-story g shares no part with another letter.
 
 Between Regular and Bold, four letters match less closely. The ends of c and e stop at a different angle in Regular than in Bold, and a variable font moves each end point in a straight line between its two places. At Medium and SemiBold the ends of c and e leave the oval of o by up to 4.2 units, and the ends of C and G leave the O by up to 1.5 units. At those weights the check allows 4.5 units for c and e and 2 units for C and G. Every other pair keeps the limit of 1 unit at every weight.
 
-### Single-story a and g
+### Crisp joins and the bowl exception
 
-Children learn to write a as a circle with a stem, and g as a circle with a hooked tail. Most text typefaces draw both letters with two stories, so a child has to learn a second shape for each letter before they can read it. Letterwell draws a and g the way children write them. The book-style a is available as an alternate (see [The book-style a](#the-book-style-a-ss01)).
+Where an arch or a bowl meets a stem, the join is a plain corner. The curve is a whole stroke that starts inside the stem, and the build adds nothing in the corner to blend the two. A stroke in these letters keeps one thickness to its end, with one exception. The bowls of a, b, d, g, p, and q get thinner where they enter the stem, as in 1.000, so the counter meets the stem at two corners. The outer curve of each bowl is still the oval of o. The one-thickness rule covers the letters and the figures, and the accents and punctuation marks keep the taper they had in 1.000.
+
+![n h m r u and a b d g p q in Letterwell Primary Bold. Each arch meets its stem at a plain corner, and each bowl gets thinner where it enters its stem.](documentation/images/joins.png)
+
+### The opening of e and c
+
+The lower end of e runs 8 degrees further round than it did in 1.000, so the opening under the crossbar is smaller. In Primary Regular the opening is 72 units high, against 91 in 1.000. The c ends at the same place with the same cut, and its upper end comes round 6 degrees further. Both letters open wider in Bold, so their counters stay clear. Each end is a plain cut, square to the stroke.
+
+### The a and the g
+
+Children learn to write a as a circle with a stem, and g as a circle with a hooked tail. Most text typefaces draw both letters with two stories, so a child has to learn a second shape for each letter before they can read it. Letterwell Infant and Letterwell Primary draw a and g the way children write them.
+
+Letterwell Primary Book and Letterwell Reader bring in the two-story shapes. The two-story a has a hook over a small bowl. In Primary Book it ends in the exit stroke of the other Primary letters, and in Reader it stands on a foot serif. The æ follows the a of its family.
+
+The two-story g of Reader has an upper bowl, a closed lower loop, a link between them, and an ear. The bowl and the loop are drawn with the pen of o, so the stroke keeps one thickness all the way round and both counters stay open in Bold. The link is as thick as a stem. It leaves the bottom of the bowl, swings left, and runs into the top of the loop, and it meets each of them at a plain corner on the left. The ear is a level bar as thick as the crossbar of t, with its top on the x-height and a square end.
+
+Each family can show the other shape through a stylistic set (see [Stylistic sets](#stylistic-sets)).
 
 ### Fixed rules for I, l, 1, and q
 
@@ -142,29 +178,29 @@ These rules hold in every family and weight, and no alternate removes them:
 - The figure 1 has a flag and a full base.
 - Lowercase q has a tail.
 
-`tools/check_rules.py` measures each rule in every font, and the build on GitHub runs it on every change.
+`tools/check_rules.py` measures each rule in every font of every family, and the build on GitHub runs it on every change.
 
 ### b, d, p, and q from their own stroke order
 
 In many typefaces, b, d, p, and q are one bowl and one stem, flipped or turned. A child who is not yet sure which way a letter faces then has nothing else to go on. Letterwell draws each of the four from its own strokes, the way a child writes them. The four share one bowl, the o, and each has its own stem. The top serif of both b and d points left, so d is not a mirror image of b. The q ends in a tail that turns right, so it is not a turned b or a mirrored p. The check script confirms that no one of the four is a mirror or turned copy of another.
 
-### Exit strokes in Primary
+### Exit strokes in Primary and Primary Book
 
-In Letterwell Primary and Primary Spaced, the letters a, d, h, i, m, n, and u end in a small exit stroke. The stem turns right at the baseline and lifts a little, the way a pencil does before it joins the next letter in cursive. The exit strokes let Primary work as a bridge from print to joined handwriting. Every weight from Regular to Bold has the same exit stroke. The stroke keeps its thickness through the turn and ends in a square cut. The letters with an ogonek (ą, į, ų) have no exit stroke: the ogonek hangs from a plain stem foot.
+In Letterwell Primary and Letterwell Primary Book, and in their Spaced families, the letters a, d, h, i, m, n, and u end in a small exit stroke. The stem turns right at the baseline and lifts a little, the way a pencil does before it joins the next letter in cursive. The exit strokes let Primary work as a bridge from print to joined handwriting. Every weight from Regular to Bold has the same exit stroke. The stroke keeps its thickness through the turn and ends in a square cut. The two-story a of Primary Book has the same exit stroke. The letters with an ogonek (ą, į, ų) have no exit stroke: the ogonek hangs from a plain stem foot.
 
 ![a d h i m n u in Letterwell Infant with foot serifs, and in Letterwell Primary with exit strokes.](documentation/images/primary_exits.png)
 
 ### Figures and math signs for early math
 
-The ten figures share one width at every weight, so numbers in a column line up, and they are never kerned. The 0 is a narrow oval so it does not read as the letter O, and the 4 is open. The plus, minus, equals, times, divide, less-than, and greater-than signs share their own width and sit at the middle of the figures, so `10 − 4 = 6` sets evenly. The minus sign is a real minus (U+2212), the same width as the plus sign.
+The ten figures share one width at every weight, so numbers in a column line up, and they are never kerned. The 0 is a narrow oval so it does not read as the letter O, and the 4 is open. The plus, minus, equals, times, divide, less-than, and greater-than signs share their own width and sit at the middle of the figures, so `10 − 4 = 6` sets evenly. The minus sign is a real minus (U+2212), the same width as the plus sign. The figures of Reader are a little narrower: 500 units wide in Regular, against 520 in Primary.
 
 ![10 − 4 = 6 and 3 × 2 > 5 set in Letterwell Infant.](documentation/images/math.png)
 
 ### Spaced
 
-Letterwell Infant Spaced and Letterwell Primary Spaced are the option for readers who need more space between letters and words. They also add that space in apps that have no letter-spacing setting.
+The four Spaced families are the option for readers who need more space between letters and words. They also add that space in apps that have no letter-spacing setting.
 
-The Spaced families keep the Infant and Primary letter shapes and add the same extra space between every pair of letters (120 units per letter, 0.12 of the type size) and word spaces 1.45 times as wide. Zorzi and colleagues (2012, *Proceedings of the National Academy of Sciences*) found that children with dyslexia read faster and more accurately when the space between letters was increased, and they linked the gain to less crowding between neighboring letters. Their spaced text added 2.5 points between letters at a 14-point type size, about 0.18 of the type size, put three spaces between words, and doubled the space between lines. The Spaced families add less extra space than the study tested. They give some of that extra space without a letter-spacing setting. To match the study, add about 0.06 em of letter spacing on top.
+The Spaced families keep the letter shapes of their base families and add the same extra space between every pair of letters (120 units per letter, 0.12 of the type size) and word spaces 1.45 times as wide. Zorzi and colleagues (2012, *Proceedings of the National Academy of Sciences*) found that children with dyslexia read faster and more accurately when the space between letters was increased, and they linked the gain to less crowding between neighboring letters. Their spaced text added 2.5 points between letters at a 14-point type size, about 0.18 of the type size, put three spaces between words, and doubled the space between lines. The Spaced families add less extra space than the study tested. They give some of that extra space without a letter-spacing setting. To match the study, add about 0.06 em of letter spacing on top.
 
 ### What the research says about infant letterforms
 
@@ -200,7 +236,7 @@ In DejaVu Sans, the 0 is only a little narrower than the O. In Letterwell, the 0
 
 ### a o e
 
-Letterwell draws the single-story a, the a that children write. DejaVu Sans draws the two-story a. This is a trade-off: the two-story a differs more from o, and the single-story a is only an o with a stem. If o and a get mixed up, turn on the book-style a (see [The book-style a](#the-book-style-a-ss01)).
+Letterwell draws the single-story a, the a that children write. DejaVu Sans draws the two-story a. This is a trade-off: the two-story a differs more from o, and the single-story a is only an o with a stem. If o and a get mixed up, turn on the book-style a (see [Stylistic sets](#stylistic-sets)) or use Letterwell Primary Book.
 
 ![a o e in Letterwell Infant, in Letterwell Infant with the book-style a, and in DejaVu Sans.](documentation/images/confuse_aoe.png)
 
@@ -236,7 +272,7 @@ A reversed letter changes the word: bad becomes dab, pig becomes dig. No typefac
 
 ## Text-to-speech and accessibility
 
-Every character in Letterwell keeps its standard Unicode code point, and the fonts use no private code points. The single-story a is the ordinary letter a (U+0061), and the long and short vowel marks are standard Unicode letters (ā, ă, and so on). Alternate shapes come only through OpenType features, which change how a letter looks and never change the stored text. Screen readers, text-to-speech, search, and copy and paste all work on the real text.
+Every character in Letterwell keeps its standard Unicode code point, and the fonts use no private code points. In every family, the a is the ordinary letter a (U+0061) and the g is the ordinary letter g (U+0067), whichever shape the family draws. The long and short vowel marks are standard Unicode letters (ā, ă, and so on). Alternate shapes come only through OpenType stylistic sets, which change how a letter looks and never change the stored text. Screen readers, text-to-speech, search, and copy and paste all work on the real text.
 
 ## Languages
 
@@ -290,7 +326,7 @@ The jsDelivr link in [Use on the web](#use-on-the-web) needs no files. To serve 
 
 How the parts work:
 
-- The `--letterwell` property picks the family: `'Letterwell Infant'` (the default), `'Letterwell Primary'`, `'Letterwell Infant Spaced'`, or `'Letterwell Primary Spaced'`.
+- The `--letterwell` property picks the family: `'Letterwell Infant'` (the default), `'Letterwell Primary'`, `'Letterwell Primary Book'`, or `'Letterwell Reader'`. Add ` Spaced` to a name for its Spaced family, for example `'Letterwell Reader Spaced'`.
 - `font-weight` picks the weight: any value from 400 to 700, for example `400`, `500`, `600`, or `700` (or `<b>`). Every family is a variable font, so one file covers every weight.
 - Latin letters, kana, and Arabic work with `font-family: "Letterwell Infant"` alone. Chinese characters and kanji need the `letterwell` class, described next.
 
@@ -300,19 +336,30 @@ Chinese characters and Japanese kanji share code points, so the font cannot tell
 
 To set the font stack yourself instead, use `"Letterwell Infant", "Letterwell Han Companion", serif` for Chinese and `"Letterwell Infant", "Letterwell Kanji Companion", "Letterwell Han Companion", serif` for Japanese.
 
-A page in English loads the stylesheet (178 KB, or 53 KB when the server compresses it) and one variable font file of 30 to 33 KB for each Letterwell family it uses, which covers every weight from 400 to 700. Common Chinese text adds one or two slices of about 150 KB each, and Japanese adds the kana file (31 KB) and one or two kanji slices. Turn on gzip or Brotli compression for `.css` files on your server.
+A page in English loads the stylesheet (182 KB, or 53 KB when the server compresses it) and one variable font file of 29 to 34 KB for each Letterwell family it uses, which covers every weight from 400 to 700. Common Chinese text adds one or two slices of about 150 KB each, and Japanese adds the kana file (31 KB) and one or two kanji slices. Turn on gzip or Brotli compression for `.css` files on your server.
 
-`demo/index.html` is a larger working example with classroom material, all four families, a weight slider, and read-aloud buttons.
+`demo/index.html` is a larger working example with classroom material, all eight families, their stylistic sets, a weight slider, and read-aloud buttons.
 
-### The book-style a (ss01)
+### Stylistic sets
 
-The stylistic set ss01 swaps the single-story a, and every accented a, for the book-style a. The stored letter stays U+0061. On the web, use `font-feature-settings: "ss01"`. In Word, open the Font dialog, choose the Advanced tab, and set Stylistic sets to 1. Apps without a stylistic set setting show the single-story a.
+A stylistic set swaps a letter, and every accented form of it, for its other shape. The stored letter stays the same code point. On the web, use `font-feature-settings`, for example `font-feature-settings: "ss01"`. In Word, open the Font dialog, choose the Advanced tab, and pick the number under Stylistic sets. Apps without a stylistic set setting show the default shapes, so pick the family that has the shapes you want (see [Gradual release](#gradual-release)).
 
-![The words "a cat and a hat" with the default single-story a and with ss01.](documentation/images/ss01.png)
+| Family | Set | Name in the font | What it does |
+| --- | --- | --- | --- |
+| Infant, Primary | ss01 | Book-style a | Swaps the single-story a for the two-story a. |
+| Primary Book | ss02 | Book-style g | Swaps the single-story g for the two-story g. |
+| Primary Book | ss03 | Single-story a | Brings back the a that children write, in a and in æ. |
+| Reader | ss03 | Single-story a and g | Brings back the a and g that children write, in a, g, and æ. |
+
+Each Spaced family has the sets of its base family. Primary Book and Reader have no ss01, because their default a is already the book-style a. Infant and Primary have no ss02. Their fonts are the fonts of 1.100, and a new glyph would change them.
+
+![The words "a cat and a hat" in Letterwell Infant with the default single-story a and with ss01.](documentation/images/ss01.png)
+
+![The words "a gray bag" in Letterwell Primary Book by default, with ss02, and with ss03, and in Letterwell Reader by default and with ss03.](documentation/images/stylistic_sets.png)
 
 ### Google Docs and Google Slides
 
-Google Docs and Google Slides show only the fonts in the Google Fonts library, and fonts installed on your computer do not appear there. Letterwell Infant and Letterwell Primary will be available in Google Docs and Slides only if Google Fonts accepts them.
+Google Docs and Google Slides show only the fonts in the Google Fonts library, and fonts installed on your computer do not appear there. Letterwell Infant and Letterwell Primary will be available in Google Docs and Slides only if Google Fonts accepts them. Primary Book and Reader are not part of that submission.
 
 ## Build from source
 
@@ -326,14 +373,14 @@ python3 -m venv .venv
 .venv/bin/python tools/overlay_check.py
 ```
 
-`sources/build.py` draws every glyph from stroke definitions. It runs `sources/variable.py`, which builds the variable families:
+`sources/build.py` draws every glyph from stroke definitions. Its `SETS` table lists, for each of the four sets, everything that differs: the stroke and serif sizes, the spacing, exit strokes or foot serifs, the default form of a and g, and the stylistic sets. The build runs `sources/variable.py`, which builds the variable families:
 
 1. It draws each family twice from the same stroke code, at wght 400 and wght 700. Every stroke stays its own contour (overlapping contours are allowed in a variable font), so both drawings have the same contours. Where the two drawings split a curve in different places, the build splits both at the same share of the outline, so every glyph has the same points in both.
 2. It measures the spacing, the mark positions, and the kerning at each weight, and writes both drawings as UFO sources with a designspace in `sources/masters/`.
-3. It compiles each designspace with fontmake to `fonts/variable/<Name>[wght].ttf` and `.woff2`, with a STAT table and the named styles Regular, Medium, SemiBold, and Bold (Regular and Bold in the Spaced families).
+3. It compiles each designspace with fontmake to `fonts/variable/<Name>[wght].ttf` and `.woff2`, with a STAT table and the named styles Regular, Medium, SemiBold, and Bold (Regular and Bold in Primary Book and the Spaced families).
 4. It cuts the static Regular and Bold files (`fonts/ttf/`, `fonts/webfonts/`) from the variable fonts, removes their overlaps, and hints them with ttfautohint.
 
-The build also copies the web fonts to `demo/fonts/` and writes the character list in `demo/index.html`. `tools/check_rules.py` checks the fixed rules and the GF Latin Core coverage in every font in a folder and exits with an error if one fails. `tools/overlay_check.py` checks that letters share their arch, round, and turn (see [One arch, one round, one turn](#one-arch-one-round-one-turn)) and exits with an error if a shared part differs by more than 1 unit. Between Regular and Bold it allows 4.5 units for c and e and 2 units for C and G. The `Makefile` runs the same steps: `make` builds, and `make check` checks the static files, the variable fonts at 400, 500, 600, and 700, the shared parts, and the masters with fontTools' interpolation check.
+The build also copies the web fonts to `demo/fonts/` and writes the character list in `demo/index.html`. `tools/check_rules.py` checks every font in a folder and exits with an error if a check fails. It checks the fixed rules, the GF Latin Core coverage, the default a and g of each family, the stylistic sets of each family, and the loop, counters, link, and ear of the two-story g. `tools/overlay_check.py` checks that letters share their arch, round, and turn (see [One arch, one round, one turn](#one-arch-one-round-one-turn)) and exits with an error if a shared part differs by more than 1 unit. Between Regular and Bold it allows 4.5 units for c and e and 2 units for C and G. The `Makefile` runs the same steps: `make` builds, and `make check` checks the static files, the variable fonts at 400, 500, 600, and 700, the shared parts, and the masters with fontTools' interpolation check.
 
 You can also compile a designspace on its own: `fontmake -m sources/masters/LetterwellInfant.designspace -o variable`.
 
@@ -343,9 +390,21 @@ Other tools:
 
 - `tools/companions.py` subsets the companion fonts and writes `fonts/css/letterwell.css` and the font block in the demo page. Run `python -I tools/companions.py --css-only` to rewrite only the stylesheet. Its docstring describes a full rebuild from the source fonts.
 - `tools/readme_images.py` draws every image in `documentation/images/` from the built fonts.
-- `tools/gf_stage.py` stages the two Google Fonts families (their variable fonts) in the layout of the google/fonts repository, with METADATA.pb and the article, for checking with fontbakery. Stage them outside this repository: fontbakery otherwise also finds the repository's own `OFL.txt` and reports two license files.
+- `tools/gf_stage.py` stages the two Google Fonts families, Infant and Primary (their variable fonts), in the layout of the google/fonts repository, with METADATA.pb and the article, for checking with fontbakery. Stage them outside this repository: fontbakery otherwise also finds the repository's own `OFL.txt` and reports two license files.
 
-Three constants in `sources/build.py` set the Spaced families: `SPACED_TRACK` (units added to every letter, half on each side), `SPACED_WORD` (how much wider the word space is), and `SPACED_KERN` (a multiplier on the kerning, which the build measures again at the wider spacing).
+Three constants in `sources/build.py` set the Spaced families of every set: `SPACED_TRACK` (units added to every letter, half on each side), `SPACED_WORD` (how much wider the word space is), and `SPACED_KERN` (a multiplier on the kerning, which the build measures again at the wider spacing).
+
+## Changes in version 1.200
+
+Version 1.200 adds two families and their Spaced families. Letterwell Infant and Letterwell Primary do not change. Their outlines, advances, kerning, and features are those of 1.100, and only the version number in the files is new.
+
+- **Letterwell Primary Book.** Primary with the two-story a as the default a. It keeps the Primary exit strokes, spacing, and figures. The set ss02 gives the two-story g, and ss03 brings back the single-story a.
+- **Letterwell Reader.** For grades 3 to 5. It has the stroke, the serifs, and the x-height of Primary, with the two-story a and g as the default letters and foot serifs in place of exit strokes. The white beside the stem of n is 64 units, against 73 in Primary. The word space is 280 units, against 310. The t rises 150 units above the x-height, against 190. The figures are 500 units wide in Regular, against 520. The set ss03 brings back the single-story a and g.
+- **The two-story g.** A new letter with an upper bowl, a closed loop, a link as thick as a stem, and an ear as thick as the bar of t. It is the default g of Reader and the glyph behind ss02 in Primary Book.
+- **The æ.** In Primary Book and Reader the æ has the two-story a. The set ss03 brings back the æ of Primary.
+- **Spaced families.** Letterwell Primary Book Spaced and Letterwell Reader Spaced add the same space as the other Spaced families.
+- **Checks.** `tools/check_rules.py` checks the default a and g and the stylistic sets of each family, and it measures the two-story g. `tools/overlay_check.py` covers all eight families.
+- **Installers and stylesheet.** The installers add 20 fonts: the 16 static Letterwell files and the 4 companion fonts. The stylesheet and the demo page have all eight families.
 
 ## Changes in version 1.100
 
@@ -367,12 +426,15 @@ Version 1.100 keeps the stroke thickness, the serifs, and the heights of 1.000: 
 ## Known limits
 
 - Letterwell is generated by code from stroke definitions. A professional type designer has not reviewed it. The joins in 5, 6, and 9, the exit strokes in Primary, the shallow corners where the arch of n meets its stem in Bold, the wider Bold capitals, and the letters added for GF Latin Core (such as ß, ð, the ogonek, and the comma accents) would benefit most from that review.
+- Letterwell Primary Book and Letterwell Reader are previews, and they are available only from this repository. The two-story g, the two-story a with an exit stroke, the æ with the two-story a, and the tighter spacing of Reader need a type designer's review before either family goes further.
+- Infant and Primary have no book-style g. The set ss02 is in Primary Book only, because a new glyph would change the Infant and Primary fonts.
+- The feminine ordinal (ª) keeps the single-story a in every family.
 - The variable fonts interpolate in a straight line from 400 to 700, with no avar table. Their outlines keep overlapping strokes. The static files have the overlaps removed.
 - The shared parts match exactly only in Regular and Bold. At Medium and SemiBold the ends of c and e leave the oval of o by up to 4.2 units, and the ends of C and G leave the O by up to 1.5 units (see [One arch, one round, one turn](#one-arch-one-round-one-turn)).
 - On web pages, the companion fonts for Chinese, Japanese, and Arabic are scaled and set to Letterwell's line height. In desktop apps they are the plain upstream fonts, so they keep their own size and line height. On the web, their Bold stays lighter than Letterwell Bold, because each companion already uses its heaviest weight.
 - The installers are unsigned, so macOS and Windows warn before they open them. See [Install on a computer](#install-on-a-computer).
 - Letterwell does not cover Korean, Vietnamese, Greek, or Cyrillic.
-- Web testing so far covers Chrome on macOS. The companion fonts use `ascent-override` and `descent-override`; Safari support for these needs a test on an iPad before classroom use.
+- Web testing so far covers Chrome on macOS. The companion fonts use `ascent-override` and `descent-override`. Safari support for these needs a test on an iPad before classroom use.
 - In Regular, the marks on ï, ĭ, and ī are a little wider than the i. Kerning keeps the next letter clear.
 
 ## License and credits

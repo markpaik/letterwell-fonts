@@ -3,8 +3,10 @@
 Usage:
   python tools/readme_images.py [--compare-font PATH]
 
-Writes documentation/images/*.png, documentation/specimen.png, and copies of
-the images the article uses into documentation/article/.
+Writes documentation/images/*.png, documentation/specimen.png, and the images
+the article uses into documentation/article/. The article goes to Google
+Fonts with Letterwell Infant and Letterwell Primary, so its specimen shows
+those two families and their Spaced families only.
 
 The "letters children confuse" images set each group in Letterwell Infant and
 in a common free sans for contrast. The sans is DejaVu Sans (Bitstream Vera
@@ -82,19 +84,29 @@ def save(im, name):
     return path
 
 
-def specimen():
-    """The four families, each with its name and a classroom sentence."""
+README_FAMILIES = [
+    ("LetterwellInfant-Regular", "Letterwell Infant", "PreK and kindergarten"),
+    ("LetterwellPrimary-Regular", "Letterwell Primary", "Grades 1 and 2: exit strokes"),
+    ("LetterwellPrimaryBook-Regular", "Letterwell Primary Book", "Grades 1 and 2: the two-story a (preview)"),
+    ("LetterwellReader-Regular", "Letterwell Reader", "Grades 3 to 5: the two-story a and g (preview)")]
+ARTICLE_FAMILIES = [
+    ("LetterwellInfant-Regular", "Letterwell Infant", "PreK and kindergarten"),
+    ("LetterwellPrimary-Regular", "Letterwell Primary", "Grades 1 and 2"),
+    ("LetterwellInfantSpaced-Regular", "Letterwell Infant Spaced", "More room between letters"),
+    ("LetterwellPrimarySpaced-Regular", "Letterwell Primary Spaced", "More room between letters")]
+
+
+def specimen(fams):
+    """Four families, each with its name and a classroom sentence. Returns
+    the image."""
     W = 1600
     sample = "Sam has a big red map. I l 1  b d p q  6 + 3 = 9"
-    # One size for every row: the widest row (Spaced) fits the page.
+    # One size for every row and for both specimens: the widest row (Spaced)
+    # fits the page.
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     widest = max(probe.textlength(sample, font=font(fn, 46)) / SCALE for fn, *_ in [
         ("LetterwellPrimarySpaced-Regular",), ("LetterwellInfantSpaced-Regular",)])
     size = int(46 * min(1.0, (W - 80) / widest))
-    fams = [("LetterwellInfant-Regular", "Letterwell Infant", "PreK and kindergarten"),
-            ("LetterwellPrimary-Regular", "Letterwell Primary", "Grades 1 and 2"),
-            ("LetterwellInfantSpaced-Regular", "Letterwell Infant Spaced", "More room between letters"),
-            ("LetterwellPrimarySpaced-Regular", "Letterwell Primary Spaced", "More room between letters")]
     head = 130
     rh = 132
     H = head + rh * len(fams) + 30
@@ -112,8 +124,7 @@ def specimen():
         base = (y + 92) * s
         guides(d, 40 * s, (W - 40) * s, base, round(size * 0.48 * s))
         row(d, 40 * s, base, sample, f)
-    path = save(im, "specimen.png")
-    shutil.copy(path, os.path.join(ROOT, "documentation", "specimen.png"))
+    return im
 
 
 GROUPS = [
@@ -180,6 +191,55 @@ def features():
     return save(im, "ss01.png")
 
 
+def labelled_rows(name, rows, size=76, W=1000, rh=140):
+    """An image of rows, each a label over one line of text on guide lines.
+    rows: (font file stem, label, text, OpenType features or None)."""
+    s = SCALE
+    H = 20 + rh * len(rows)
+    im = Image.new("RGB", (W * s, H * s), BG)
+    d = ImageDraw.Draw(im)
+    lab = font("LetterwellInfant-Regular", 20)
+    for i, (fn, label, text, feats) in enumerate(rows):
+        y = 20 + i * rh
+        row(d, 40 * s, (y + 24) * s, label, lab, ACCENT)
+        base = (y + rh - max(22, round(size * 0.30))) * s     # room for the descenders
+        guides(d, 40 * s, (W - 40) * s, base, round(size * 0.48 * s))
+        row(d, 40 * s, base, text, font(fn, size), features=feats)
+    return save(im, name)
+
+
+def gradual_release():
+    """The four families in the order a school releases them: the same words,
+    with the a and the g that each family draws."""
+    text = "a big gray dog"
+    return labelled_rows("gradual_release.png", [
+        ("LetterwellInfant-Regular", "1. Infant: the a and g that children write, foot serifs, open spacing", text, None),
+        ("LetterwellPrimary-Regular", "2. Primary: the same a and g, with exit strokes that lead toward cursive", text, None),
+        ("LetterwellPrimaryBook-Regular", "3. Primary Book: the two-story a of printed books, the same g and exit strokes", text, None),
+        ("LetterwellReader-Regular", "4. Reader: the two-story a and g of printed books, foot serifs, tighter spacing", text, None)])
+
+
+def stylistic_sets():
+    """The stylistic sets of Primary Book and Reader. The stored characters
+    are the same in every line."""
+    text = "a gray bag"
+    return labelled_rows("stylistic_sets.png", [
+        ("LetterwellPrimaryBook-Regular", "Primary Book, default: two-story a, single-story g", text, None),
+        ("LetterwellPrimaryBook-Regular", "Primary Book with ss02: the book-style g", text, ["ss02"]),
+        ("LetterwellPrimaryBook-Regular", "Primary Book with ss03: the single-story a", text, ["ss03"]),
+        ("LetterwellReader-Regular", "Reader, default: two-story a and g", text, None),
+        ("LetterwellReader-Regular", "Reader with ss03: the single-story a and g", text, ["ss03"])])
+
+
+def joins():
+    """The joins of 1.100 in Bold, where they show most: the arch leaves the
+    stem at a plain corner, and a bowl gets thinner where it enters its stem."""
+    return labelled_rows("joins.png", [
+        ("LetterwellPrimary-Bold", "Arches and the cup of u: one thickness, a plain corner at the stem", "n h m r u", None),
+        ("LetterwellPrimary-Bold", "Bowls: the bowl gets thinner where it enters the stem", "a b d g p q", None)],
+        size=120, rh=220)
+
+
 def families():
     """The same words in Infant and Infant Spaced."""
     s, size = SCALE, 72
@@ -237,20 +297,28 @@ def main():
     compare = find_compare(a.compare_font)
     if not compare:
         print("No copy of DejaVu Sans found: the confusion images show Letterwell only.")
-    specimen()
+    path = save(specimen(README_FAMILIES), "specimen.png")
+    shutil.copy(path, os.path.join(ROOT, "documentation", "specimen.png"))
     for key, title, text in GROUPS:
         confusion(key, title, text, compare)
     features()
     families()
     primary()
     math_signs()
+    gradual_release()
+    stylistic_sets()
+    joins()
     art = os.path.join(ROOT, "documentation", "article")
     os.makedirs(art, exist_ok=True)
-    # Google Fonts allows article images up to 2048 x 1024 pixels.
-    for name in ("specimen.png", "confuse_bdpq.png", "confuse_Il1.png", "primary_exits.png"):
-        im = Image.open(os.path.join(OUT, name))
+    # Google Fonts allows article images up to 2048 x 1024 pixels. The
+    # article's specimen shows the families that go to Google Fonts.
+    images = [(name, Image.open(os.path.join(OUT, name)))
+              for name in ("confuse_bdpq.png", "confuse_Il1.png", "primary_exits.png")]
+    images.append(("specimen.png", specimen(ARTICLE_FAMILIES)))
+    for name, im in images:
         im.thumbnail((2048, 1024), Image.LANCZOS)
         im.save(os.path.join(art, name), optimize=True)
+        print(os.path.join(art, name))
 
 
 if __name__ == "__main__":

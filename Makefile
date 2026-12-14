@@ -1,5 +1,5 @@
 # Build the Letterwell fonts and check them.
-#   make            build the fonts (the four variable families and their static
+#   make            build the fonts (the eight variable families and their static
 #                   Regular and Bold), the stylesheet, and the demo copies
 #   make check      check the fixed rules in the static files and in the variable
 #                   fonts at 400, 500, 600, 700, the GF Latin Core coverage, the

@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Cdotaccent" format="2">
+  <advance width="652"/>
+  <unicode hex="010A"/>
+  <anchor x="402" y="0" name="bottom"/>
+  <anchor x="402" y="805" name="top"/>
+  <outline>
+    <contour>
+      <point x="630.52" y="620.42" type="line"/>
+      <point x="567.55" y="679.41"/>
+      <point x="486.19" y="712.0"/>
+      <point x="401.9" y="712.0" type="curve" smooth="yes"/>
+      <point x="211.97" y="712.0"/>
+      <point x="58.0" y="549.93"/>
+      <point x="58.0" y="350.0" type="curve" smooth="yes"/>
+      <point x="58.0" y="150.07"/>
+      <point x="211.97" y="-12.0"/>
+      <point x="401.9" y="-12.0" type="curve" smooth="yes"/>
+      <point x="486.19" y="-12.0"/>
+      <point x="567.55" y="20.59"/>
+      <point x="630.52" y="79.58" type="curve"/>
+      <point x="579.92" y="131.49" type="line"/>
+      <point x="531.28" y="81.64"/>
+      <point x="467.78" y="54.0"/>
+      <point x="401.9" y="54.0" type="curve" smooth="yes"/>
+      <point x="256.15" y="54.0"/>
+      <point x="138.0" y="186.52"/>
+      <point x="138.0" y="350.0" type="curve" smooth="yes"/>
+      <point x="138.0" y="513.48"/>
+      <point x="256.15" y="646.0"/>
+      <point x="401.9" y="646.0" type="curve" smooth="yes"/>
+      <point x="467.78" y="646.0"/>
+      <point x="531.28" y="618.36"/>
+      <point x="579.92" y="568.51" type="curve"/>
+    </contour>
+    <contour>
+      <point x="447.53" y="796.83" type="curve" smooth="yes"/>
+      <point x="447.53" y="822.03"/>
+      <point x="427.1" y="842.46"/>
+      <point x="401.9" y="842.46" type="curve" smooth="yes"/>
+      <point x="376.7" y="842.46"/>
+      <point x="356.27" y="822.03"/>
+      <point x="356.27" y="796.83" type="curve" smooth="yes"/>
+      <point x="356.27" y="771.63"/>
+      <point x="376.7" y="751.2"/>
+      <point x="401.9" y="751.2" type="curve" smooth="yes"/>
+      <point x="427.1" y="751.2"/>
+      <point x="447.53" y="771.63"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,32 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@TOPMARKS = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0308 uni030C uni0307 uni030A uni030B];
+@BOTMARKS = [uni0327 uni0326 uni0328];
+lookup DOTLESS { sub i by dotlessi; sub j by uni0237; sub iogonek by iogonek.dotless; } DOTLESS;
+feature ccmp {
+  sub [i j iogonek]' lookup DOTLESS @TOPMARKS;
+  sub [i j iogonek]' lookup DOTLESS @BOTMARKS @TOPMARKS;
+} ccmp;
+feature ss03 {
+  featureNames { name "Single-story a and g"; };
+  sub a by a.ss03;
+  sub aacute by aacute.ss03;
+  sub agrave by agrave.ss03;
+  sub acircumflex by acircumflex.ss03;
+  sub amacron by amacron.ss03;
+  sub uni01CE by uni01CE.ss03;
+  sub abreve by abreve.ss03;
+  sub atilde by atilde.ss03;
+  sub adieresis by adieresis.ss03;
+  sub aring by aring.ss03;
+  sub aogonek by aogonek.ss03;
+  sub g by g.ss03;
+  sub gbreve by gbreve.ss03;
+  sub gdotaccent by gdotaccent.ss03;
+  sub uni0123 by uni0123.ss03;
+  sub ae by ae.ss03;
+} ss03;
+feature kern {
+  # Automatic Code
+} kern;
