@@ -7,7 +7,7 @@ This guide is for IT teams that push fonts to many computers. It covers Microsof
 | Windows | `Letterwell-<version>-Windows.exe` | `C:\Windows\Fonts`, for all users | Administrator or SYSTEM |
 | macOS | `Letterwell-<version>-macOS.pkg` | `/Library/Fonts`, for all users | root |
 
-Each installer adds 14 fonts: the 10 static Letterwell files and 4 companion fonts.
+Each installer adds 12 fonts: the 8 static Letterwell files and 4 companion fonts.
 
 | File | Font name |
 | --- | --- |
@@ -19,8 +19,6 @@ Each installer adds 14 fonts: the 10 static Letterwell files and 4 companion fon
 | `LetterwellInfantSpaced-Bold.ttf` | Letterwell Infant Spaced Bold |
 | `LetterwellPrimarySpaced-Regular.ttf` | Letterwell Primary Spaced Regular |
 | `LetterwellPrimarySpaced-Bold.ttf` | Letterwell Primary Spaced Bold |
-| `LetterwellInfantEven-Regular.ttf` | Letterwell Infant Even Regular |
-| `LetterwellPrimaryEven-Regular.ttf` | Letterwell Primary Even Regular |
 | `LXGWWenKaiGB-Medium.ttf` | LXGW WenKai GB Medium |
 | `KleeOne-SemiBold.ttf` | Klee One SemiBold |
 | `NotoNaskhArabic-Regular.ttf` | Noto Naskh Arabic Regular |
@@ -33,8 +31,8 @@ The companion fonts are the unchanged upstream files, each under its own SIL Ope
 Neither installer carries a code signature. Before you upload one, compare its SHA-256 with the value you expect:
 
 ```
-shasum -a 256 Letterwell-1.000-macOS.pkg                       # macOS
-Get-FileHash .\Letterwell-1.000-Windows.exe -Algorithm SHA256  # Windows PowerShell
+shasum -a 256 Letterwell-1.100-macOS.pkg                       # macOS
+Get-FileHash .\Letterwell-1.100-Windows.exe -Algorithm SHA256  # Windows PowerShell
 ```
 
 An installer that Intune or Jamf runs does not show the SmartScreen or Gatekeeper warnings that a person sees. A policy that allows only signed code (for example AppLocker, Windows Defender Application Control, or a Santa rule set) blocks the installers. Add an exception by file hash, or install the fonts from the ZIP with your own script.
@@ -46,13 +44,13 @@ An installer that Intune or Jamf runs does not show the SmartScreen or Gatekeepe
 Install:
 
 ```
-Letterwell-1.000-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+Letterwell-1.100-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
 ```
 
 Install and write a log:
 
 ```
-Letterwell-1.000-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG="C:\Windows\Temp\Letterwell-install.log"
+Letterwell-1.100-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG="C:\Windows\Temp\Letterwell-install.log"
 ```
 
 Uninstall:
@@ -61,18 +59,18 @@ Uninstall:
 "C:\Program Files\Letterwell Fonts\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
-The uninstaller removes the 14 font files and their entries under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts`. A new version installs over an old one, so you do not need to uninstall before an upgrade. If an app holds a font open during an upgrade, Windows replaces that file at the next restart.
+The uninstaller removes the 12 font files and their entries under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts`. A new version installs over an old one, so you do not need to uninstall before an upgrade. If an app holds a font open during an upgrade, Windows replaces that file at the next restart.
 
 ### Steps
 
 1. Put `Letterwell-<version>-Windows.exe` alone in a folder, for example `C:\Packages\Letterwell`.
 2. Wrap it with the Microsoft Win32 Content Prep Tool:
    ```
-   IntuneWinAppUtil.exe -c C:\Packages\Letterwell -s Letterwell-1.000-Windows.exe -o C:\Packages\Output
+   IntuneWinAppUtil.exe -c C:\Packages\Letterwell -s Letterwell-1.100-Windows.exe -o C:\Packages\Output
    ```
 3. In the Intune admin center, go to Apps, then Windows, then Add. Choose **Windows app (Win32)** and upload the `.intunewin` file.
 4. On the Program page:
-   - Install command: `Letterwell-1.000-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-`
+   - Install command: `Letterwell-1.100-Windows.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-`
    - Uninstall command: `"C:\Program Files\Letterwell Fonts\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
    - Install behavior: **System**
    - Device restart behavior: **No specific action**
@@ -82,7 +80,7 @@ The uninstaller removes the 14 font files and their entries under `HKLM\SOFTWARE
    - Rule type: **Registry**
    - Key path: `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{ECC2B899-6206-41B5-AFD4-0C4BA447CFB6}_is1`
    - Value name: `DisplayVersion`
-   - Detection method: **String comparison**, **Equals**, `1.000` (the version you deploy)
+   - Detection method: **String comparison**, **Equals**, `1.100` (the version you deploy)
    - Associated with a 32-bit app on 64-bit clients: **No**
 
    A simpler rule also works: rule type **File**, path `C:\Windows\Fonts`, file `LetterwellInfant-Regular.ttf`, method **File or folder exists**. That rule does not tell versions apart, so it cannot drive an upgrade.
@@ -97,13 +95,13 @@ The registry key above stays the same in every release, so the same detection ru
 Install:
 
 ```
-sudo installer -pkg Letterwell-1.000-macOS.pkg -target /
+sudo installer -pkg Letterwell-1.100-macOS.pkg -target /
 ```
 
 Check what the pkg installs before you deploy it:
 
 ```
-pkgutil --payload-files Letterwell-1.000-macOS.pkg
+pkgutil --payload-files Letterwell-1.100-macOS.pkg
 ```
 
 Check an installed Mac:
@@ -119,7 +117,6 @@ cd /Library/Fonts && rm -f LetterwellInfant-Regular.ttf LetterwellInfant-Bold.tt
   LetterwellPrimary-Regular.ttf LetterwellPrimary-Bold.ttf \
   LetterwellInfantSpaced-Regular.ttf LetterwellInfantSpaced-Bold.ttf \
   LetterwellPrimarySpaced-Regular.ttf LetterwellPrimarySpaced-Bold.ttf \
-  LetterwellInfantEven-Regular.ttf LetterwellPrimaryEven-Regular.ttf \
   LXGWWenKaiGB-Medium.ttf KleeOne-SemiBold.ttf \
   NotoNaskhArabic-Regular.ttf NotoNaskhArabic-Bold.ttf
 pkgutil --forget io.github.markpaik.letterwell-fonts
@@ -131,7 +128,7 @@ If another tool installed Klee One, LXGW WenKai GB, or Noto Naskh Arabic on your
 
 1. In Jamf Pro, go to Settings, then Computer management, then Packages. Click New and upload `Letterwell-<version>-macOS.pkg`.
 2. Go to Computers, then Policies, then New.
-3. On the General payload, name the policy (for example "Letterwell fonts 1.000"). Set the trigger to **Recurring Check-in**, and set the execution frequency to **Once per computer**. To offer it in Self Service instead, leave the trigger off and turn on Self Service.
+3. On the General payload, name the policy (for example "Letterwell fonts 1.100"). Set the trigger to **Recurring Check-in**, and set the execution frequency to **Once per computer**. To offer it in Self Service instead, leave the trigger off and turn on Self Service.
 4. On the Packages payload, add the pkg and set the action to **Install**.
 5. On the Maintenance payload, you can leave Update Inventory on. Fonts need no restart.
 6. Scope the policy to the computers or smart group you want, then save.
@@ -141,6 +138,28 @@ A Jamf policy runs the pkg with the `installer` command as root, so the missing 
 For an upgrade, upload the new pkg and point the policy at it, or make a new policy. The new pkg replaces the font files in place.
 
 To make an uninstall policy, use a Files and Processes payload or a script with the uninstall commands above.
+
+## Remove the Even fonts left by version 1.000
+
+Version 1.000 also installed Letterwell Infant Even and Letterwell Primary Even. Later versions do not include them, and installing a later version over 1.000 leaves the two Even files in place. Remove them once on each computer that had 1.000. The commands do nothing on a computer that never had the Even fonts.
+
+Windows (PowerShell, run as SYSTEM or as an administrator, for example as an Intune platform script in the system context):
+
+```
+$key = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts'
+Remove-ItemProperty -Path $key -Name 'Letterwell Infant Even Regular (TrueType)', 'Letterwell Primary Even Regular (TrueType)' -ErrorAction SilentlyContinue
+Remove-Item "$env:WINDIR\Fonts\LetterwellInfantEven-Regular.ttf", "$env:WINDIR\Fonts\LetterwellPrimaryEven-Regular.ttf" -ErrorAction SilentlyContinue
+```
+
+If an app holds one of the files open, Windows cannot delete it. Run the script again after the next restart.
+
+macOS (run as root, for example in a Jamf policy with a Files and Processes payload or a script):
+
+```
+rm -f /Library/Fonts/LetterwellInfantEven-Regular.ttf /Library/Fonts/LetterwellPrimaryEven-Regular.ttf
+```
+
+Quit and reopen any app that was open, so its font menu no longer lists the Even families.
 
 ## Chromebooks, iPads, and phones
 

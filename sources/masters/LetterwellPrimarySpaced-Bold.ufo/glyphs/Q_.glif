@@ -1,58 +1,58 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Q" format="2">
-  <advance width="1001"/>
+  <advance width="987"/>
   <unicode hex="0051"/>
-  <anchor x="498" y="0" name="bottom"/>
-  <anchor x="767" y="0" name="ogonek"/>
-  <anchor x="498" y="687" name="top"/>
+  <anchor x="491" y="0" name="bottom"/>
+  <anchor x="753" y="0" name="ogonek"/>
+  <anchor x="491" y="687" name="top"/>
   <outline>
     <contour>
-      <point x="869.88" y="350.0" type="curve" smooth="yes"/>
-      <point x="869.88" y="549.93"/>
-      <point x="703.36" y="712.0"/>
-      <point x="497.94" y="712.0" type="curve" smooth="yes"/>
-      <point x="292.52" y="712.0"/>
+      <point x="855.8" y="350.0" type="curve" smooth="yes"/>
+      <point x="855.8" y="549.93"/>
+      <point x="692.43" y="712.0"/>
+      <point x="490.9" y="712.0" type="curve" smooth="yes"/>
+      <point x="289.37" y="712.0"/>
       <point x="126.0" y="549.93"/>
       <point x="126.0" y="350.0" type="curve" smooth="yes"/>
       <point x="126.0" y="150.07"/>
-      <point x="292.52" y="-12.0"/>
-      <point x="497.94" y="-12.0" type="curve" smooth="yes"/>
-      <point x="703.36" y="-12.0"/>
-      <point x="869.88" y="150.07"/>
+      <point x="289.37" y="-12.0"/>
+      <point x="490.9" y="-12.0" type="curve" smooth="yes"/>
+      <point x="692.43" y="-12.0"/>
+      <point x="855.8" y="150.07"/>
     </contour>
     <contour>
-      <point x="748.28" y="350.0" type="curve" smooth="yes"/>
-      <point x="748.28" y="201.83"/>
-      <point x="636.2" y="81.72"/>
-      <point x="497.94" y="81.72" type="curve" smooth="yes"/>
-      <point x="359.68" y="81.72"/>
-      <point x="247.6" y="201.83"/>
-      <point x="247.6" y="350.0" type="curve" smooth="yes"/>
-      <point x="247.6" y="498.17"/>
-      <point x="359.68" y="618.28"/>
-      <point x="497.94" y="618.28" type="curve" smooth="yes"/>
-      <point x="636.2" y="618.28"/>
-      <point x="748.28" y="498.17"/>
+      <point x="733.8" y="350.0" type="curve" smooth="yes"/>
+      <point x="733.8" y="201.99"/>
+      <point x="625.05" y="82.0"/>
+      <point x="490.9" y="82.0" type="curve" smooth="yes"/>
+      <point x="356.75" y="82.0"/>
+      <point x="248.0" y="201.99"/>
+      <point x="248.0" y="350.0" type="curve" smooth="yes"/>
+      <point x="248.0" y="498.01"/>
+      <point x="356.75" y="618.0"/>
+      <point x="490.9" y="618.0" type="curve" smooth="yes"/>
+      <point x="625.05" y="618.0"/>
+      <point x="733.8" y="498.01"/>
     </contour>
     <contour>
-      <point x="546.37" y="115.31" type="line"/>
-      <point x="770.39" y="-108.69" type="line"/>
-      <point x="847.77" y="-31.31" type="line"/>
-      <point x="623.75" y="192.69" type="line"/>
+      <point x="536.72" y="115.64" type="line"/>
+      <point x="755.53" y="-108.36" type="line"/>
+      <point x="834.07" y="-31.64" type="line"/>
+      <point x="615.26" y="192.36" type="line"/>
     </contour>
     <contour>
-      <point x="863.8" y="-70.0" type="curve" smooth="yes"/>
-      <point x="863.8" y="-39.78"/>
-      <point x="839.3" y="-15.28"/>
-      <point x="809.08" y="-15.28" type="curve" smooth="yes"/>
-      <point x="778.86" y="-15.28"/>
-      <point x="754.36" y="-39.78"/>
-      <point x="754.36" y="-70.0" type="curve" smooth="yes"/>
-      <point x="754.36" y="-100.22"/>
-      <point x="778.86" y="-124.72"/>
-      <point x="809.08" y="-124.72" type="curve" smooth="yes"/>
-      <point x="839.3" y="-124.72"/>
-      <point x="863.8" y="-100.22"/>
+      <point x="849.7" y="-70.0" type="curve" smooth="yes"/>
+      <point x="849.7" y="-39.68"/>
+      <point x="825.12" y="-15.1"/>
+      <point x="794.8" y="-15.1" type="curve" smooth="yes"/>
+      <point x="764.48" y="-15.1"/>
+      <point x="739.9" y="-39.68"/>
+      <point x="739.9" y="-70.0" type="curve" smooth="yes"/>
+      <point x="739.9" y="-100.32"/>
+      <point x="764.48" y="-124.9"/>
+      <point x="794.8" y="-124.9" type="curve" smooth="yes"/>
+      <point x="825.12" y="-124.9"/>
+      <point x="849.7" y="-100.32"/>
     </contour>
   </outline>
 </glyph>

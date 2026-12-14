@@ -76,31 +76,25 @@
     </contour>
     <contour>
       <point x="67.54" y="860.29" type="line" smooth="yes"/>
-      <point x="64.28" y="856.32"/>
-      <point x="62.5" y="850.96"/>
-      <point x="62.5" y="846.2" type="curve" smooth="yes"/>
-      <point x="62.5" y="833.56"/>
-      <point x="72.05" y="824.0"/>
-      <point x="84.7" y="824.0" type="curve" smooth="yes"/>
-      <point x="88.98" y="824.0"/>
-      <point x="93.92" y="825.47"/>
+      <point x="62.94" y="854.68"/>
+      <point x="61.37" y="847.18"/>
+      <point x="63.33" y="840.2" type="curve" smooth="yes"/>
+      <point x="65.29" y="833.21"/>
+      <point x="70.54" y="827.63"/>
+      <point x="77.39" y="825.24" type="curve" smooth="yes"/>
+      <point x="84.24" y="822.85"/>
+      <point x="91.83" y="823.96"/>
       <point x="97.71" y="828.21" type="curve" smooth="yes"/>
-      <point x="182.35" y="889.42" type="line" smooth="yes"/>
-      <point x="188.92" y="894.17"/>
-      <point x="195.3" y="898.77"/>
-      <point x="202.06" y="903.67" type="curve" smooth="yes"/>
-      <point x="211.97" y="910.83"/>
-      <point x="218.15" y="923.19"/>
-      <point x="218.15" y="935.15" type="curve" smooth="yes"/>
-      <point x="218.15" y="957.12"/>
-      <point x="202.68" y="974.0"/>
-      <point x="179.3" y="974.0" type="curve" smooth="yes"/>
-      <point x="169.59" y="974.0"/>
-      <point x="155.14" y="966.94"/>
+      <point x="202.06" y="903.67" type="line" smooth="yes"/>
+      <point x="214.28" y="912.5"/>
+      <point x="220.28" y="927.61"/>
+      <point x="217.46" y="942.42" type="curve" smooth="yes"/>
+      <point x="214.64" y="957.23"/>
+      <point x="203.51" y="969.07"/>
+      <point x="188.9" y="972.8" type="curve" smooth="yes"/>
+      <point x="174.29" y="976.52"/>
+      <point x="158.85" y="971.46"/>
       <point x="149.28" y="959.81" type="curve" smooth="yes"/>
-      <point x="139.02" y="947.32"/>
-      <point x="131.81" y="938.53"/>
-      <point x="123.07" y="927.9" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

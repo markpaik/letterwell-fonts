@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ecaron" format="2">
-  <advance width="525"/>
+  <advance width="524"/>
   <unicode hex="011A"/>
   <anchor x="292" y="0" name="bottom"/>
   <anchor x="292" y="839" name="top"/>

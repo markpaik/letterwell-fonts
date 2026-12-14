@@ -85,31 +85,25 @@
     </contour>
     <contour>
       <point x="153.35" y="789.26" type="line" smooth="yes"/>
-      <point x="149.09" y="785.08"/>
-      <point x="146.68" y="778.69"/>
-      <point x="146.68" y="773.4" type="curve" smooth="yes"/>
-      <point x="146.68" y="760.46"/>
-      <point x="155.78" y="751.2"/>
-      <point x="168.88" y="751.2" type="curve" smooth="yes"/>
-      <point x="171.48" y="751.2"/>
-      <point x="175.71" y="752.0"/>
+      <point x="148.27" y="784.28"/>
+      <point x="145.88" y="777.18"/>
+      <point x="146.92" y="770.14" type="curve" smooth="yes"/>
+      <point x="147.97" y="763.11"/>
+      <point x="152.31" y="757.0"/>
+      <point x="158.62" y="753.72" type="curve" smooth="yes"/>
+      <point x="164.92" y="750.43"/>
+      <point x="172.42" y="750.36"/>
       <point x="178.78" y="753.53" type="curve" smooth="yes"/>
-      <point x="241.69" y="784.86" type="line" smooth="yes"/>
-      <point x="252.2" y="790.1"/>
-      <point x="262.35" y="795.15"/>
-      <point x="273.24" y="800.57" type="curve" smooth="yes"/>
-      <point x="286.06" y="806.96"/>
-      <point x="294.77" y="821.31"/>
-      <point x="294.77" y="835.35" type="curve" smooth="yes"/>
-      <point x="294.77" y="857.5"/>
-      <point x="278.62" y="874.2"/>
-      <point x="255.92" y="874.2" type="curve" smooth="yes"/>
-      <point x="247.0" y="874.2"/>
-      <point x="234.95" y="869.2"/>
+      <point x="273.24" y="800.57" type="line" smooth="yes"/>
+      <point x="286.97" y="807.41"/>
+      <point x="295.39" y="821.69"/>
+      <point x="294.73" y="837.01" type="curve" smooth="yes"/>
+      <point x="294.07" y="852.34"/>
+      <point x="284.46" y="865.84"/>
+      <point x="270.2" y="871.48" type="curve" smooth="yes"/>
+      <point x="255.93" y="877.12"/>
+      <point x="239.69" y="873.84"/>
       <point x="228.73" y="863.1" type="curve" smooth="yes"/>
-      <point x="216.42" y="851.04"/>
-      <point x="206.18" y="841.02"/>
-      <point x="194.91" y="829.97" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

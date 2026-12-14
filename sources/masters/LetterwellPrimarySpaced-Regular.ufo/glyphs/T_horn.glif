@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Thorn" format="2">
-  <advance width="698"/>
+  <advance width="697"/>
   <unicode hex="00DE"/>
   <anchor x="373" y="0" name="bottom"/>
   <anchor x="243" y="0" name="ogonek"/>

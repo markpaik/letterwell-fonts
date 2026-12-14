@@ -5,20 +5,20 @@
   <outline>
     <contour>
       <point x="350.98" y="0.0" type="line"/>
-      <point x="481.7" y="0.0" type="line"/>
-      <point x="481.7" y="700.0" type="line"/>
+      <point x="481.98" y="0.0" type="line"/>
+      <point x="481.98" y="700.0" type="line"/>
       <point x="350.98" y="700.0" type="line"/>
     </contour>
     <contour>
-      <point x="331.8" y="700.0" type="line"/>
-      <point x="207.24" y="700.0" type="line"/>
-      <point x="74.99" y="210.0" type="line"/>
-      <point x="199.55" y="210.0" type="line"/>
+      <point x="332.01" y="700.0" type="line"/>
+      <point x="207.19" y="700.0" type="line"/>
+      <point x="75.0" y="210.0" type="line"/>
+      <point x="199.83" y="210.0" type="line"/>
     </contour>
     <contour>
-      <point x="80.99" y="210.0" type="line"/>
-      <point x="544.8" y="210.0" type="line"/>
-      <point x="544.8" y="314.4" type="line"/>
+      <point x="81.0" y="210.0" type="line"/>
+      <point x="545.0" y="210.0" type="line"/>
+      <point x="545.0" y="314.4" type="line"/>
       <point x="109.17" y="314.4" type="line"/>
     </contour>
   </outline>

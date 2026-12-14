@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Variable fonts for Letterwell Infant and Letterwell Primary (wght 400 to 700).
 
-sources/build.py draws the glyphs. With build.VAR set, every stroke stays its
-own contour, so the wght 400 master (t = 0) and the wght 700 master (t = 1)
-come from the same code and have the same contours. This module
+sources/build.py draws the glyphs. Every stroke stays its own contour, so
+the wght 400 master (t = 0) and the wght 700 master (t = 1) come from the
+same code and have the same contours. This module
 
   1. builds both masters of a family and lays them out (spacing, anchors,
      kerning measured at each master),
@@ -27,8 +27,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build as B  # noqa: E402
 
-B.VAR = True
-
 ROOT = B.ROOT
 WEIGHTS = {0.0: 400, 1.0: 700}
 
@@ -40,7 +38,7 @@ WEIGHTS = {0.0: 400, 1.0: 700}
 def build_master(set_name, t):
     """Glyphs of one master, laid out. Returns a dict with the glyph objects,
     the laid-out paths (lay: name -> (path, advance, dx)), and P."""
-    P = B.params(set_name, t, False)
+    P = B.params(set_name, t)
     glyphs = B.build_glyphs(P)
     order = [".notdef", "space", "uni00A0"] + [n for n in glyphs if n not in (".notdef", "space", "uni00A0")]
     refs = B.spacing_refs(glyphs, P)
@@ -227,6 +225,21 @@ def _harmonize_span(pa, sa, pb, sb):
 
 HARD_DEG = 75.0     # corners that turn more than this must match one to one
 SOFT_WIN = 0.25     # softer corners match the nearest one within this share of the span
+INDEX_WIN = 0.25    # same structure: points within this share of the run correspond by index
+
+
+def _span_shift(pa, sa, pb, sb):
+    """Two runs with the same number of segments: the largest distance, as a
+    share of the run, between the k-th point of one and of the other."""
+    la = [_seg_len(p, s) for p, s in zip(pa, sa)]
+    lb = [_seg_len(p, s) for p, s in zip(pb, sb)]
+    ta, tb = sum(la) or 1.0, sum(lb) or 1.0
+    worst, xa, xb = 0.0, 0.0, 0.0
+    for x, y in zip(la[:-1], lb[:-1]):
+        xa += x
+        xb += y
+        worst = max(worst, abs(xa / ta - xb / tb))
+    return worst
 
 
 def _turns(start, segs):
@@ -249,11 +262,22 @@ def harmonize_contour(ca, cb):
     tra, sta = _turns(sa, A)
     trb, stb = _turns(sb, Bs)
     if tuple(s[0] for s in A) == tuple(s[0] for s in Bs):
-        # Same kinds: corners correspond by index. Only the smooth points in
-        # between are aligned by position.
+        # Same kinds: corners correspond by index, and so do the points
+        # between them. Both masters come from the same drawing code, so the
+        # k-th point of a run is the same point of the design in both (a stop
+        # on an arc, a break of a fixed stroke), even where a terminal that
+        # moves with the weight shifts its share of the run. Matching such
+        # points by position would pair a quarter-turn point of one master
+        # with a stop of the other and split both runs: the quarter ellipse
+        # that c and e share with o would then differ from the o. Only a run
+        # whose points lie far apart (more than INDEX_WIN of the run) is
+        # aligned by position.
         anchors = [k for k in range(len(A)) if max(tra[k], trb[k]) > CORNER_DEG] + [len(A)]
         outa, outb = [], []
         for a0, a1 in zip(anchors, anchors[1:]):
+            if _span_shift(sta[a0:a1], A[a0:a1], stb[a0:a1], Bs[a0:a1]) <= INDEX_WIN:
+                outa.extend(A[a0:a1]); outb.extend(Bs[a0:a1])
+                continue
             r = _harmonize_span(sta[a0:a1], A[a0:a1], stb[a0:a1], Bs[a0:a1])
             if r is None:
                 return None
@@ -304,12 +328,22 @@ def _same_kinds(sa, outa, sb, outb):
     return (sa, fa2), (sb, fb2)
 
 
+EQ_KEEP_DEG = 0.3   # equalize_joins: a join that turns less than this at every middle weight stays as drawn
+EQ_MID_TS = (0.25, 0.5, 0.75)
+
+
 def equalize_joins(ca, cb):
     """At every join where two curves meet smoothly in both masters, give the
     incoming and outgoing handles the same length ratio in both masters. The
     interpolated handles then stay on one line at every weight, so a smooth
     join never kinks at a middle weight. Each master keeps the sum of its two
-    handle lengths and their directions."""
+    handle lengths and their directions.
+
+    A join that stays smooth by itself is left exactly as drawn: where the
+    tangent has nearly the same direction in both masters (a stop at a fixed
+    angle of an ellipse), the interpolated handles stay in line within
+    EQ_KEEP_DEG whatever their lengths. Changing them would bend the curve
+    in one letter and not in another that shares it (c and e against o)."""
     (sa, A), (sb, Bs) = ca, cb
     A, Bs = [list(x) for x in A], [list(x) for x in Bs]
     n = len(A)
@@ -325,6 +359,11 @@ def equalize_joins(ca, cb):
         if min(L) < 1e-6:
             continue
         if _turn(B._v_unit(hin), B._v_unit(hout)) > 0.5 or _turn(B._v_unit(hin2), B._v_unit(hout2)) > 0.5:
+            continue
+        mid = max(_turn(B._v_unit((hin[0] + (hin2[0] - hin[0]) * t, hin[1] + (hin2[1] - hin[1]) * t)),
+                        B._v_unit((hout[0] + (hout2[0] - hout[0]) * t, hout[1] + (hout2[1] - hout[1]) * t)))
+                  for t in EQ_MID_TS)
+        if mid < EQ_KEEP_DEG:
             continue
         r = math.sqrt((L[0] / L[1]) * (L[2] / L[3]))
         for seg_in, seg_out, Jx, la, lb, hi, ho in ((p, q, J, L[0], L[1], hin, hout), (p2, q2, J2, L[2], L[3], hin2, hout2)):
@@ -733,7 +772,7 @@ def build_family_sources(set_name, log=print):
     if max(ys) > B.STACK_LIMIT:
         raise SystemExit("%s: ink above the ascender %d" % (set_name, B.STACK_LIMIT))
     metrics = dict(win_asc=max(B.STACK_LIMIT, math.ceil(max(ys))), win_desc=max(300, math.ceil(-min(ys))),
-                   underline=round(B.params(set_name, 0.0, False).sh * 0.8))
+                   underline=round(B.params(set_name, 0.0).sh * 0.8))
     os.makedirs(MASTERS, exist_ok=True)
     out = []
     for spaced in (False, True):
@@ -775,12 +814,17 @@ def build_family_sources(set_name, log=print):
     return out, report
 
 
+CONVERSION_ERROR = None   # cubic to quadratic: largest error in font units (None: the fontmake default, 1 unit)
+
+
 def compile_vf(dsp, ps, outdir):
     import subprocess
     os.makedirs(outdir, exist_ok=True)
     ttf = os.path.join(outdir, "%s[wght].ttf" % ps)
     cmd = [os.path.join(os.path.dirname(sys.executable), "fontmake"), "-m", dsp, "-o", "variable",
            "--output-path", ttf, "--no-production-names", "--drop-implied-oncurves"]
+    if CONVERSION_ERROR is not None:
+        cmd += ["--conversion-error", repr(CONVERSION_ERROR / 1000.0)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.stderr.write(r.stdout[-4000:] + r.stderr[-4000:])
@@ -806,9 +850,11 @@ def _overlapping(glyphset, name):
 
 def smooth_coords(co, flags, ends, max_turn, reach=3, passes=3):
     """build.smooth_joins() on a plain coordinate list, without dropping any
-    point (a variable glyph must keep its point count): every off-curve point
+    point (a variable glyph must keep its point count): an off-curve point
     next to a smooth on-curve join that turns by less than max_turn moves,
-    within reach units, to the whole-unit place that makes the join smoothest."""
+    within reach units, to the whole-unit place that makes the join smoothest.
+    Between two curves only the shorter handle moves (build.join_movers()),
+    and never to a place that puts a hook in its curve (build.hook_depth())."""
     co = [tuple(p) for p in co]
 
     def turn(a, p, b):
@@ -831,20 +877,23 @@ def smooth_coords(co, flags, ends, max_turn, reach=3, passes=3):
                     smooth.add(i)
                     if t >= 0.3:
                         bad.add(i)
-        movers = sorted({j for i in bad for j in (nb(i, -1), nb(i, 1)) if not flags[j] & 1})
+        movers = B.join_movers(co, flags, bad, nb)
         for _ in range(passes):
             for q in movers:
                 owners = [i for i in (nb(q, -1), nb(q, 1)) if i in smooth]
                 if not owners:
                     continue
-                cost = lambda: max(turn(co[nb(i, -1)], co[i], co[nb(i, 1)]) for i in owners)
+                cost = lambda: max(B.SMOOTH_OK, max(turn(co[nb(i, -1)], co[i], co[nb(i, 1)]) for i in owners))
                 x0, y0 = co[q]
                 best = (cost(), 0.0, (x0, y0))
+                hook0 = B.hook_depth(co, flags, q, nb)
                 for dx in range(-reach, reach + 1):
                     for dy in range(-reach, reach + 1):
                         if dx == dy == 0:
                             continue
                         co[q] = (x0 + dx, y0 + dy)
+                        if B.hook_depth(co, flags, q, nb) > hook0 + 1e-9:
+                            continue      # never a hook in the curve
                         key = (cost(), math.hypot(dx, dy), co[q])
                         if key[:2] < best[:2]:
                             best = key
@@ -874,6 +923,9 @@ def joint_smooth(c0, c1, flags, ends, max_turn, reach=2, passes=3, mark_from=Non
     600. Each off-curve point next to such a join moves, within reach units
     and in each master separately, to the whole-unit place that makes the
     joins it touches smoothest across the axis (at 400, 500, 550, 600, 700).
+    Of the two handles of a join only the shorter one moves (the shorter by
+    the sum of its lengths at the two masters, see build.join_movers()), so
+    a long curve that letters share stays the same curve in each of them.
     No point is added or dropped. Contours from index mark_from on (the
     marks of an accented letter, or every contour of a mark) use MARK_REACH."""
     c0, c1 = [tuple(p) for p in c0], [tuple(p) for p in c1]
@@ -894,10 +946,18 @@ def joint_smooth(c0, c1, flags, ends, max_turn, reach=2, passes=3, mark_from=Non
             joins.append(i)
         jset = set(joins)
 
-        def cost(owners):
+        def turn_of(owners):
             return max(_turn3(lerp(nb(i, -1), t), lerp(i, t), lerp(nb(i, 1), t)) for i in owners for t in MID_TS)
-        bad = [i for i in joins if cost([i]) >= 0.5]
-        movers = sorted({j for i in bad for j in (nb(i, -1), nb(i, 1))})
+
+        def cost(owners):       # the least move that makes the joins smooth (build.join_movers())
+            return max(B.SMOOTH_OK, turn_of(owners))
+        bad = [i for i in joins if turn_of([i]) >= 0.5]
+        movers = set()
+        for i in bad:
+            ia, ib = nb(i, -1), nb(i, 1)
+            la, lb = (sum(math.hypot(c[j][0] - c[i][0], c[j][1] - c[i][1]) for c in (c0, c1)) for j in (ia, ib))
+            movers.update([ia, ib] if abs(la - lb) <= 1e-6 else [ia if la < lb else ib])
+        movers = sorted(movers)
         for _ in range(passes):
             for q in movers:
                 owners = [i for i in (nb(q, -1), nb(q, 1)) if i in jset]
@@ -906,11 +966,14 @@ def joint_smooth(c0, c1, flags, ends, max_turn, reach=2, passes=3, mark_from=Non
                 for cm in (c0, c1):
                     x0, y0 = cm[q]
                     best = (cost(owners), 0.0, (x0, y0))
+                    hook0 = B.hook_depth(cm, flags, q, nb)
                     for dx in range(-reach, reach + 1):
                         for dy in range(-reach, reach + 1):
                             if dx == dy == 0:
                                 continue
                             cm[q] = (x0 + dx, y0 + dy)
+                            if B.hook_depth(cm, flags, q, nb) > hook0 + 1e-9:
+                                continue      # never a hook in the curve
                             key = (cost(owners), math.hypot(dx, dy), cm[q])
                             if key[:2] < best[:2]:
                                 best = key
@@ -1067,6 +1130,44 @@ def drop_empty_contours(f, names):
             g.recalcBounds(glyf)
 
 
+def imply_midpoints(f, names):
+    """The overlap removal writes every on-curve point out, also the points
+    that were implied half way between two off-curve points, and rounds them
+    to whole units. A midpoint that lay on a half unit is then half a unit
+    off its curve: a small break in the middle of a curve that the overlap
+    removal did not cut. Such a point (an on-curve point that is the rounded
+    midpoint of its two off-curve neighbours) is implied again, so the curve
+    is the curve the variable font has, and a round that two letters share
+    stays the same in both."""
+    from array import array
+    from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+    glyf = f["glyf"]
+    for gn in names:
+        g = glyf[gn]
+        if g.numberOfContours <= 0:
+            continue
+        co, fl, ends = list(g.coordinates), list(g.flags), list(g.endPtsOfContours)
+        out_c, out_f, out_e, start, changed = [], [], [], 0, False
+        for end in ends:
+            n = end - start + 1
+            for i in range(start, end + 1):
+                a, b = start + (i - start - 1) % n, start + (i - start + 1) % n
+                if (n > 3 and fl[i] & 1 and not fl[a] & 1 and not fl[b] & 1
+                        and abs(co[a][0] + co[b][0] - 2 * co[i][0]) <= 1
+                        and abs(co[a][1] + co[b][1] - 2 * co[i][1]) <= 1):
+                    changed = True
+                    continue
+                out_c.append(co[i])
+                out_f.append(fl[i])
+            out_e.append(len(out_c) - 1)
+            start = end + 1
+        if changed:
+            g.coordinates = GlyphCoordinates(out_c)
+            g.flags = array("B", out_f)
+            g.endPtsOfContours = out_e
+            g.recalcBounds(glyf)
+
+
 def make_static(vf_path, wght, family, style, ttf_out, outlines_from=None):
     """Static instance at wght from the variable font: overlaps removed,
     the same name, OS/2, and hinting rules as the static build.
@@ -1088,6 +1189,7 @@ def make_static(vf_path, wght, family, style, ttf_out, outlines_from=None):
             if glyf[gn].numberOfContours > 0 and glyf[gn].flags[0] & 0x40]
     removeOverlaps(f, over)
     drop_empty_contours(f, over)
+    imply_midpoints(f, over)
     for t in ("STAT", "prep"):
         if t in f:
             del f[t]
@@ -1116,7 +1218,7 @@ def make_static(vf_path, wght, family, style, ttf_out, outlines_from=None):
                 # to about 17 degrees on the marks). Designed soft corners here
                 # turn 25 degrees or more. Points nearer than STATIC_MERGE
                 # units (left by the overlap removal) are merged.
-                B.drop_short(B.smooth_joins(g, max_turn=STATIC_SMOOTH_TURN, reach=3),
+                B.drop_short(B.smooth_joins(g, max_turn=STATIC_SMOOTH_TURN, reach=3, ok=STATIC_SMOOTH_OK),
                              tol=STATIC_MERGE, merge=True)
                 if gn in over:
                     snap_baseline(g)
@@ -1193,6 +1295,7 @@ def woff2(ttf, out):
 
 VARIABLE_DIR = os.path.join(ROOT, "fonts", "variable")
 STATIC_SMOOTH_TURN = 18.0   # static files: joins that turn less than this are smoothed
+STATIC_SMOOTH_OK = 1.5      # static files: a join that turns this much or less is left as it is
 STATIC_MERGE = 4.0          # static files: points nearer than this are merged (drop_short)
 
 

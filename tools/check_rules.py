@@ -12,8 +12,6 @@ Rules checked in each font:
   * No Private Use Area code points.
   * U+0061 maps to the glyph "a", and ss01 changes only forms of a.
   * The ten figures share one advance, and + - = x / < > share one advance.
-  * Even fonts: one advance for every spacing glyph, and ink at least 20 units
-    from each edge.
   * Every code point of GF Latin Core (tools/data/gf_latin_core.txt) is mapped.
 """
 import glob
@@ -151,19 +149,6 @@ def main(font_dir):
         ops = {hm[gn][0] for gn in OPS}
         check("one tabular figure advance", len(figs) == 1, str(sorted(figs)))
         check("one operator advance", len(ops) == 1, str(sorted(ops)))
-        if "Even" in name:
-            gl = tt["glyf"]
-            advs = {hm[gn][0] for gn in tt.getGlyphOrder() if hm[gn][0]}
-            close = []
-            for gn in tt.getGlyphOrder():
-                G = gl[gn]
-                if not G.numberOfContours or hm[gn][0] == 0:
-                    continue
-                G.recalcBounds(gl)
-                if G.xMin < 20 or hm[gn][0] - G.xMax < 20:
-                    close.append(gn)
-            check("Even: one advance", len(advs) == 1, str(sorted(advs)))
-            check("Even: ink at least 20 units from each edge", not close, str(close[:10]))
         missing = ["%04X" % c for c in core if c not in cmap]
         check("GF Latin Core coverage", not missing, "missing %s" % missing[:20])
     print("TOTAL FAILS", fails)

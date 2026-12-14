@@ -19,16 +19,16 @@
     <key>Iogonek</key>
     <dict>
       <key>j</key>
-      <integer>15</integer>
+      <integer>10</integer>
       <key>uni0237</key>
-      <integer>15</integer>
+      <integer>10</integer>
     </dict>
     <key>Q</key>
     <dict>
       <key>j</key>
-      <integer>25</integer>
+      <integer>15</integer>
       <key>uni0237</key>
-      <integer>25</integer>
+      <integer>15</integer>
     </dict>
     <key>aogonek</key>
     <dict>
@@ -40,105 +40,93 @@
     <key>aogonek.ss01</key>
     <dict>
       <key>j</key>
-      <integer>130</integer>
+      <integer>125</integer>
       <key>uni0237</key>
-      <integer>130</integer>
+      <integer>125</integer>
     </dict>
     <key>backslash</key>
     <dict>
       <key>j</key>
-      <integer>100</integer>
+      <integer>95</integer>
       <key>uni0237</key>
-      <integer>100</integer>
+      <integer>95</integer>
     </dict>
     <key>bar</key>
     <dict>
       <key>j</key>
-      <integer>35</integer>
+      <integer>30</integer>
       <key>uni0237</key>
-      <integer>35</integer>
+      <integer>30</integer>
     </dict>
     <key>braceleft</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>braceright</key>
     <dict>
       <key>j</key>
-      <integer>15</integer>
+      <integer>10</integer>
       <key>uni0237</key>
-      <integer>15</integer>
+      <integer>10</integer>
     </dict>
     <key>bracketleft</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>bracketright</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>ccedilla</key>
     <dict>
       <key>j</key>
-      <integer>65</integer>
+      <integer>40</integer>
       <key>uni0237</key>
-      <integer>65</integer>
+      <integer>40</integer>
     </dict>
     <key>cedilla</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
-    </dict>
-    <key>comma</key>
-    <dict>
-      <key>j</key>
-      <integer>5</integer>
-      <key>uni0237</key>
-      <integer>5</integer>
-    </dict>
-    <key>eogonek</key>
-    <dict>
-      <key>j</key>
-      <integer>-5</integer>
+      <integer>65</integer>
     </dict>
     <key>exclamdown</key>
     <dict>
       <key>j</key>
-      <integer>60</integer>
+      <integer>55</integer>
       <key>uni0237</key>
-      <integer>60</integer>
+      <integer>55</integer>
     </dict>
     <key>g</key>
     <dict>
       <key>j</key>
-      <integer>30</integer>
+      <integer>25</integer>
       <key>uni0237</key>
-      <integer>30</integer>
+      <integer>25</integer>
     </dict>
     <key>gbreve</key>
     <dict>
       <key>j</key>
-      <integer>30</integer>
+      <integer>25</integer>
       <key>uni0237</key>
-      <integer>30</integer>
+      <integer>25</integer>
     </dict>
     <key>gdotaccent</key>
     <dict>
       <key>j</key>
-      <integer>30</integer>
+      <integer>25</integer>
       <key>uni0237</key>
-      <integer>30</integer>
+      <integer>25</integer>
     </dict>
     <key>iogonek</key>
     <dict>
@@ -150,30 +138,30 @@
     <key>j</key>
     <dict>
       <key>j</key>
-      <integer>35</integer>
+      <integer>25</integer>
       <key>uni0237</key>
-      <integer>35</integer>
+      <integer>25</integer>
     </dict>
     <key>ogonek</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>paragraph</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>parenleft</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>public.kern1.A</key>
     <dict>
@@ -276,21 +264,21 @@
       <key>public.kern2.Aacute</key>
       <integer>-80</integer>
       <key>public.kern2.a</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.aacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.c</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.cacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.e</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.eacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.o</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.oacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.Cacute</key>
     <dict>
@@ -299,21 +287,21 @@
       <key>public.kern2.Aacute</key>
       <integer>-80</integer>
       <key>public.kern2.a</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.aacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.c</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.cacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.e</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.eacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.o</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>public.kern2.oacute</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.F</key>
     <dict>
@@ -331,12 +319,44 @@
       <integer>-50</integer>
       <key>public.kern2.eacute</key>
       <integer>-50</integer>
+      <key>public.kern2.m</key>
+      <integer>-50</integer>
+      <key>public.kern2.n</key>
+      <integer>-50</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-50</integer>
       <key>public.kern2.o</key>
       <integer>-50</integer>
       <key>public.kern2.oacute</key>
       <integer>-50</integer>
+      <key>public.kern2.p</key>
+      <integer>-50</integer>
       <key>public.kern2.period</key>
       <integer>-105</integer>
+      <key>public.kern2.r</key>
+      <integer>-50</integer>
+      <key>public.kern2.racute</key>
+      <integer>-50</integer>
+      <key>public.kern2.u</key>
+      <integer>-50</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-50</integer>
+      <key>public.kern2.v</key>
+      <integer>-55</integer>
+      <key>public.kern2.w</key>
+      <integer>-55</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
+      <key>public.kern2.y</key>
+      <integer>-55</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-55</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-55</integer>
     </dict>
     <key>public.kern1.G</key>
     <dict>
@@ -362,9 +382,9 @@
     <key>public.kern1.L</key>
     <dict>
       <key>public.kern2.O</key>
-      <integer>-95</integer>
+      <integer>-90</integer>
       <key>public.kern2.Oacute</key>
-      <integer>-95</integer>
+      <integer>-90</integer>
       <key>public.kern2.T</key>
       <integer>-90</integer>
       <key>public.kern2.Tcaron</key>
@@ -395,9 +415,9 @@
     <key>public.kern1.Lacute</key>
     <dict>
       <key>public.kern2.O</key>
-      <integer>-95</integer>
+      <integer>-90</integer>
       <key>public.kern2.Oacute</key>
-      <integer>-95</integer>
+      <integer>-90</integer>
       <key>public.kern2.T</key>
       <integer>-90</integer>
       <key>public.kern2.Tcaron</key>
@@ -485,14 +505,26 @@
       <integer>-65</integer>
       <key>public.kern2.h</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-60</integer>
+      <key>public.kern2.n</key>
+      <integer>-60</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-60</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.p</key>
       <integer>-65</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
       <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-60</integer>
+      <key>public.kern2.racute</key>
+      <integer>-60</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
@@ -507,10 +539,16 @@
       <integer>-65</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
       <key>public.kern2.y</key>
       <integer>-65</integer>
       <key>public.kern2.ydieresis</key>
       <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-60</integer>
     </dict>
     <key>public.kern1.Tcaron</key>
     <dict>
@@ -540,14 +578,26 @@
       <integer>-65</integer>
       <key>public.kern2.h</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-60</integer>
+      <key>public.kern2.n</key>
+      <integer>-60</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-60</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.p</key>
       <integer>-65</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
       <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-60</integer>
+      <key>public.kern2.racute</key>
+      <integer>-60</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
@@ -562,10 +612,16 @@
       <integer>-65</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
       <key>public.kern2.y</key>
       <integer>-65</integer>
       <key>public.kern2.ydieresis</key>
       <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-60</integer>
     </dict>
     <key>public.kern1.U</key>
     <dict>
@@ -607,31 +663,49 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-60</integer>
+      <key>public.kern2.n</key>
+      <integer>-60</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-60</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-60</integer>
       <key>public.kern2.period</key>
       <integer>-105</integer>
       <key>public.kern2.q</key>
       <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-60</integer>
+      <key>public.kern2.racute</key>
+      <integer>-60</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
       <integer>-60</integer>
       <key>public.kern2.u</key>
-      <integer>-60</integer>
+      <integer>-55</integer>
       <key>public.kern2.uacute</key>
-      <integer>-60</integer>
+      <integer>-55</integer>
       <key>public.kern2.v</key>
       <integer>-60</integer>
       <key>public.kern2.w</key>
       <integer>-60</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-60</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
       <key>public.kern2.y</key>
       <integer>-60</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-60</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
       <integer>-60</integer>
     </dict>
     <key>public.kern1.W</key>
@@ -660,14 +734,26 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-50</integer>
+      <key>public.kern2.n</key>
+      <integer>-50</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-50</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-50</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
       <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-50</integer>
+      <key>public.kern2.racute</key>
+      <integer>-50</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
       <key>public.kern2.sacute</key>
@@ -682,10 +768,16 @@
       <integer>-55</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
       <key>public.kern2.y</key>
       <integer>-55</integer>
       <key>public.kern2.ydieresis</key>
       <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-50</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.Wcircumflex</key>
     <dict>
@@ -713,14 +805,26 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-50</integer>
+      <key>public.kern2.n</key>
+      <integer>-50</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-50</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-50</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
       <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-50</integer>
+      <key>public.kern2.racute</key>
+      <integer>-50</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
       <key>public.kern2.sacute</key>
@@ -735,10 +839,16 @@
       <integer>-55</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
       <key>public.kern2.y</key>
       <integer>-55</integer>
       <key>public.kern2.ydieresis</key>
       <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-50</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.Y</key>
     <dict>
@@ -766,31 +876,49 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.period</key>
       <integer>-105</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
       <integer>-65</integer>
       <key>public.kern2.u</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>public.kern2.uacute</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>public.kern2.v</key>
       <integer>-65</integer>
       <key>public.kern2.w</key>
       <integer>-65</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
       <key>public.kern2.y</key>
       <integer>-65</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.Ydieresis</key>
@@ -819,31 +947,49 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.period</key>
       <integer>-105</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
       <integer>-65</integer>
       <key>public.kern2.u</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>public.kern2.uacute</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>public.kern2.v</key>
       <integer>-65</integer>
       <key>public.kern2.w</key>
       <integer>-65</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
       <key>public.kern2.y</key>
       <integer>-65</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.b</key>
@@ -856,22 +1002,17 @@
     <key>public.kern1.cacute</key>
     <dict>
       <key>public.kern2.j</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
     </dict>
     <key>public.kern1.d</key>
     <dict>
       <key>public.kern2.question</key>
       <integer>-60</integer>
     </dict>
-    <key>public.kern1.e</key>
-    <dict>
-      <key>public.kern2.j</key>
-      <integer>-10</integer>
-    </dict>
     <key>public.kern1.eacute</key>
     <dict>
       <key>public.kern2.j</key>
-      <integer>-20</integer>
+      <integer>-15</integer>
     </dict>
     <key>public.kern1.f</key>
     <dict>
@@ -883,6 +1024,8 @@
       <integer>-60</integer>
       <key>public.kern2.cacute</key>
       <integer>-60</integer>
+      <key>public.kern2.comma</key>
+      <integer>-65</integer>
       <key>public.kern2.e</key>
       <integer>-60</integer>
       <key>public.kern2.eacute</key>
@@ -910,9 +1053,9 @@
       <key>public.kern2.j</key>
       <integer>-20</integer>
       <key>public.kern2.o</key>
-      <integer>-50</integer>
+      <integer>-45</integer>
       <key>public.kern2.oacute</key>
-      <integer>-50</integer>
+      <integer>-45</integer>
     </dict>
     <key>public.kern1.l</key>
     <dict>
@@ -967,15 +1110,47 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.u</key>
+      <integer>-65</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.v</key>
+      <integer>-65</integer>
+      <key>public.kern2.w</key>
+      <integer>-65</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-65</integer>
+      <key>public.kern2.y</key>
+      <integer>-65</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.quotedblleft</key>
@@ -1006,15 +1181,47 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.u</key>
+      <integer>-65</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.v</key>
+      <integer>-65</integer>
+      <key>public.kern2.w</key>
+      <integer>-65</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-65</integer>
+      <key>public.kern2.y</key>
+      <integer>-65</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-60</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.quotedblright</key>
@@ -1045,15 +1252,47 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.u</key>
+      <integer>-65</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.v</key>
+      <integer>-65</integer>
+      <key>public.kern2.w</key>
+      <integer>-65</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-65</integer>
+      <key>public.kern2.y</key>
+      <integer>-65</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.quoteleft</key>
@@ -1084,15 +1323,47 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.u</key>
+      <integer>-65</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.v</key>
+      <integer>-65</integer>
+      <key>public.kern2.w</key>
+      <integer>-65</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-65</integer>
+      <key>public.kern2.y</key>
+      <integer>-65</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-60</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.quoteright</key>
@@ -1123,15 +1394,47 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.u</key>
+      <integer>-65</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.v</key>
+      <integer>-65</integer>
+      <key>public.kern2.w</key>
+      <integer>-65</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-65</integer>
+      <key>public.kern2.y</key>
+      <integer>-65</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.quotesingle</key>
@@ -1162,15 +1465,47 @@
       <integer>-65</integer>
       <key>public.kern2.gbreve</key>
       <integer>-65</integer>
+      <key>public.kern2.m</key>
+      <integer>-65</integer>
+      <key>public.kern2.n</key>
+      <integer>-65</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-65</integer>
       <key>public.kern2.o</key>
       <integer>-65</integer>
       <key>public.kern2.oacute</key>
       <integer>-65</integer>
+      <key>public.kern2.p</key>
+      <integer>-65</integer>
       <key>public.kern2.q</key>
+      <integer>-65</integer>
+      <key>public.kern2.r</key>
+      <integer>-65</integer>
+      <key>public.kern2.racute</key>
       <integer>-65</integer>
       <key>public.kern2.s</key>
       <integer>-65</integer>
       <key>public.kern2.sacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.u</key>
+      <integer>-65</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-65</integer>
+      <key>public.kern2.v</key>
+      <integer>-65</integer>
+      <key>public.kern2.w</key>
+      <integer>-65</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-65</integer>
+      <key>public.kern2.x</key>
+      <integer>-65</integer>
+      <key>public.kern2.y</key>
+      <integer>-65</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-65</integer>
+      <key>public.kern2.z</key>
+      <integer>-65</integer>
+      <key>public.kern2.zacute</key>
       <integer>-65</integer>
     </dict>
     <key>public.kern1.r</key>
@@ -1184,7 +1519,7 @@
       <key>public.kern2.cacute</key>
       <integer>-55</integer>
       <key>public.kern2.comma</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>public.kern2.d</key>
       <integer>-55</integer>
       <key>public.kern2.e</key>
@@ -1196,7 +1531,7 @@
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
       <key>public.kern2.j</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
@@ -1206,9 +1541,9 @@
       <key>public.kern2.q</key>
       <integer>-55</integer>
       <key>public.kern2.s</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.sacute</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.v</key>
       <integer>-40</integer>
       <key>public.kern2.w</key>
@@ -1231,7 +1566,7 @@
       <key>public.kern2.cacute</key>
       <integer>-55</integer>
       <key>public.kern2.comma</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>public.kern2.d</key>
       <integer>-55</integer>
       <key>public.kern2.e</key>
@@ -1243,7 +1578,7 @@
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
       <key>public.kern2.j</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
@@ -1253,9 +1588,9 @@
       <key>public.kern2.q</key>
       <integer>-55</integer>
       <key>public.kern2.s</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.sacute</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.v</key>
       <integer>-40</integer>
       <key>public.kern2.w</key>
@@ -1280,22 +1615,34 @@
     <key>public.kern1.t</key>
     <dict>
       <key>public.kern2.j</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
     </dict>
     <key>public.kern1.v</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-65</integer>
       <key>public.kern2.j</key>
       <integer>-30</integer>
+      <key>public.kern2.period</key>
+      <integer>-65</integer>
     </dict>
     <key>public.kern1.w</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-60</integer>
       <key>public.kern2.j</key>
       <integer>-20</integer>
+      <key>public.kern2.period</key>
+      <integer>-60</integer>
     </dict>
     <key>public.kern1.wcircumflex</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-60</integer>
       <key>public.kern2.j</key>
       <integer>-20</integer>
+      <key>public.kern2.period</key>
+      <integer>-60</integer>
     </dict>
     <key>public.kern1.x</key>
     <dict>
@@ -1304,13 +1651,21 @@
     </dict>
     <key>public.kern1.y</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-65</integer>
       <key>public.kern2.j</key>
       <integer>-35</integer>
+      <key>public.kern2.period</key>
+      <integer>-65</integer>
     </dict>
     <key>public.kern1.ydieresis</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-65</integer>
       <key>public.kern2.j</key>
       <integer>-35</integer>
+      <key>public.kern2.period</key>
+      <integer>-65</integer>
     </dict>
     <key>public.kern1.z</key>
     <dict>
@@ -1325,86 +1680,65 @@
     <key>q</key>
     <dict>
       <key>j</key>
-      <integer>160</integer>
+      <integer>165</integer>
       <key>uni0237</key>
-      <integer>160</integer>
+      <integer>165</integer>
     </dict>
     <key>questiondown</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
-    </dict>
-    <key>quotedblbase</key>
-    <dict>
-      <key>j</key>
-      <integer>5</integer>
-      <key>uni0237</key>
-      <integer>5</integer>
-    </dict>
-    <key>quotesinglbase</key>
-    <dict>
-      <key>j</key>
-      <integer>5</integer>
-      <key>uni0237</key>
-      <integer>5</integer>
-    </dict>
-    <key>semicolon</key>
-    <dict>
-      <key>j</key>
-      <integer>5</integer>
-      <key>uni0237</key>
-      <integer>5</integer>
+      <integer>65</integer>
     </dict>
     <key>space</key>
     <dict>
       <key>j</key>
-      <integer>95</integer>
+      <integer>90</integer>
       <key>uni0237</key>
-      <integer>95</integer>
+      <integer>90</integer>
     </dict>
     <key>underscore</key>
     <dict>
       <key>j</key>
-      <integer>100</integer>
+      <integer>95</integer>
       <key>uni0237</key>
-      <integer>100</integer>
+      <integer>95</integer>
     </dict>
     <key>uni00A0</key>
     <dict>
       <key>j</key>
-      <integer>95</integer>
+      <integer>90</integer>
       <key>uni0237</key>
-      <integer>95</integer>
+      <integer>90</integer>
     </dict>
     <key>uni0123</key>
     <dict>
       <key>j</key>
-      <integer>30</integer>
+      <integer>25</integer>
       <key>uni0237</key>
-      <integer>30</integer>
+      <integer>25</integer>
     </dict>
     <key>uni013C</key>
     <dict>
       <key>j</key>
-      <integer>40</integer>
+      <integer>35</integer>
       <key>uni0237</key>
-      <integer>40</integer>
+      <integer>35</integer>
     </dict>
     <key>uni0237</key>
     <dict>
       <key>j</key>
-      <integer>35</integer>
+      <integer>25</integer>
       <key>uni0237</key>
-      <integer>35</integer>
+      <integer>25</integer>
     </dict>
     <key>uni202F</key>
     <dict>
       <key>j</key>
-      <integer>110</integer>
+      <integer>105</integer>
       <key>uni0237</key>
-      <integer>110</integer>
+      <integer>105</integer>
     </dict>
     <key>uogonek</key>
     <dict>

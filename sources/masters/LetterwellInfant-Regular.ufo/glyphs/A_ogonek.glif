@@ -63,34 +63,34 @@
       <point x="746.55" y="-2.17" type="curve"/>
       <point x="714.32" y="50.17" type="line"/>
       <point x="694.11" y="40.0"/>
-      <point x="673.53" y="29.9"/>
+      <point x="673.58" y="29.92"/>
       <point x="652.94" y="20.63" type="curve" smooth="yes"/>
-      <point x="651.15" y="19.82"/>
-      <point x="649.22" y="19.5"/>
+      <point x="651.19" y="19.84"/>
+      <point x="649.24" y="19.51"/>
       <point x="647.54" y="18.61" type="curve" smooth="yes"/>
-      <point x="627.16" y="7.86"/>
-      <point x="609.44" y="-19.97"/>
+      <point x="627.18" y="7.87"/>
+      <point x="609.43" y="-20.01"/>
       <point x="603.11" y="-41.52" type="curve" smooth="yes"/>
-      <point x="599.72" y="-53.04"/>
-      <point x="598.21" y="-63.87"/>
-      <point x="598.36" y="-74.99" type="curve" smooth="yes"/>
-      <point x="599.57" y="-166.01"/>
+      <point x="599.71" y="-53.09"/>
+      <point x="598.22" y="-64.3"/>
+      <point x="598.36" y="-75.02" type="curve" smooth="yes"/>
+      <point x="599.59" y="-166.43"/>
       <point x="719.94" y="-221.49"/>
       <point x="792.41" y="-147.19" type="curve"/>
       <point x="745.92" y="-103.87" type="line"/>
-      <point x="735.81" y="-115.5"/>
-      <point x="724.17" y="-121.08"/>
-      <point x="713.77" y="-122.02" type="curve" smooth="yes"/>
-      <point x="682.94" y="-124.79"/>
-      <point x="657.25" y="-88.73"/>
+      <point x="735.8" y="-115.51"/>
+      <point x="724.54" y="-121.06"/>
+      <point x="713.73" y="-122.02" type="curve" smooth="yes"/>
+      <point x="683.31" y="-124.73"/>
+      <point x="657.27" y="-88.67"/>
       <point x="668.61" y="-54.43" type="curve" smooth="yes"/>
-      <point x="674.88" y="-35.49"/>
-      <point x="685.7" y="-26.14"/>
+      <point x="674.9" y="-35.45"/>
+      <point x="685.71" y="-26.14"/>
       <point x="704.06" y="-22.17" type="curve" smooth="yes"/>
       <point x="707.61" y="-21.4"/>
-      <point x="715.08" y="-20.78"/>
+      <point x="714.16" y="-21.21"/>
       <point x="718.65" y="-19.09" type="curve" smooth="yes"/>
-      <point x="729.42" y="-14.03"/>
+      <point x="728.49" y="-14.46"/>
       <point x="737.25" y="-7.81"/>
     </contour>
   </outline>

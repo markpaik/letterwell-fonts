@@ -6,31 +6,25 @@
   <outline>
     <contour>
       <point x="34.29" y="548.21" type="line" smooth="yes"/>
-      <point x="38.08" y="545.47"/>
-      <point x="43.02" y="544.0"/>
-      <point x="47.3" y="544.0" type="curve" smooth="yes"/>
-      <point x="59.95" y="544.0"/>
-      <point x="69.5" y="553.56"/>
-      <point x="69.5" y="566.2" type="curve" smooth="yes"/>
-      <point x="69.5" y="570.96"/>
-      <point x="67.72" y="576.32"/>
+      <point x="40.17" y="543.96"/>
+      <point x="47.76" y="542.85"/>
+      <point x="54.61" y="545.24" type="curve" smooth="yes"/>
+      <point x="61.46" y="547.63"/>
+      <point x="66.71" y="553.21"/>
+      <point x="68.67" y="560.2" type="curve" smooth="yes"/>
+      <point x="70.63" y="567.18"/>
+      <point x="69.06" y="574.68"/>
       <point x="64.46" y="580.29" type="curve" smooth="yes"/>
-      <point x="-1.84" y="661.01" type="line" smooth="yes"/>
-      <point x="-6.99" y="667.28"/>
-      <point x="-11.93" y="673.29"/>
-      <point x="-17.28" y="679.81" type="curve" smooth="yes"/>
-      <point x="-24.45" y="688.54"/>
-      <point x="-36.35" y="694.0"/>
-      <point x="-47.3" y="694.0" type="curve" smooth="yes"/>
-      <point x="-69.43" y="694.0"/>
-      <point x="-86.15" y="679.09"/>
-      <point x="-86.15" y="655.15" type="curve" smooth="yes"/>
-      <point x="-86.15" y="645.17"/>
-      <point x="-77.7" y="629.19"/>
+      <point x="-17.28" y="679.81" type="line" smooth="yes"/>
+      <point x="-26.85" y="691.46"/>
+      <point x="-42.29" y="696.52"/>
+      <point x="-56.9" y="692.8" type="curve" smooth="yes"/>
+      <point x="-71.51" y="689.07"/>
+      <point x="-82.64" y="677.23"/>
+      <point x="-85.46" y="662.42" type="curve" smooth="yes"/>
+      <point x="-88.28" y="647.61"/>
+      <point x="-82.28" y="632.5"/>
       <point x="-70.06" y="623.67" type="curve" smooth="yes"/>
-      <point x="-56.44" y="613.82"/>
-      <point x="-47.76" y="607.54"/>
-      <point x="-36.6" y="599.47" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

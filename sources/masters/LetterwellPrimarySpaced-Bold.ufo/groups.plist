@@ -158,22 +158,6 @@
       <string>d</string>
       <string>dcaron</string>
     </array>
-    <key>public.kern1.e</key>
-    <array>
-      <string>e</string>
-      <string>eogonek</string>
-    </array>
-    <key>public.kern1.eacute</key>
-    <array>
-      <string>eacute</string>
-      <string>egrave</string>
-      <string>ecircumflex</string>
-      <string>edieresis</string>
-      <string>emacron</string>
-      <string>ecaron</string>
-      <string>ebreve</string>
-      <string>edotaccent</string>
-    </array>
     <key>public.kern1.f</key>
     <array>
       <string>f</string>
@@ -477,6 +461,21 @@
     <array>
       <string>j</string>
     </array>
+    <key>public.kern2.m</key>
+    <array>
+      <string>m</string>
+    </array>
+    <key>public.kern2.n</key>
+    <array>
+      <string>n</string>
+      <string>uni0146</string>
+    </array>
+    <key>public.kern2.ntilde</key>
+    <array>
+      <string>ntilde</string>
+      <string>nacute</string>
+      <string>ncaron</string>
+    </array>
     <key>public.kern2.o</key>
     <array>
       <string>o</string>
@@ -492,6 +491,10 @@
       <string>otilde</string>
       <string>odieresis</string>
       <string>ohungarumlaut</string>
+    </array>
+    <key>public.kern2.p</key>
+    <array>
+      <string>p</string>
     </array>
     <key>public.kern2.period</key>
     <array>
@@ -528,6 +531,15 @@
     <key>public.kern2.quotesingle</key>
     <array>
       <string>quotesingle</string>
+    </array>
+    <key>public.kern2.r</key>
+    <array>
+      <string>r</string>
+    </array>
+    <key>public.kern2.racute</key>
+    <array>
+      <string>racute</string>
+      <string>rcaron</string>
     </array>
     <key>public.kern2.s</key>
     <array>
@@ -576,6 +588,10 @@
       <string>wacute</string>
       <string>wdieresis</string>
     </array>
+    <key>public.kern2.x</key>
+    <array>
+      <string>x</string>
+    </array>
     <key>public.kern2.y</key>
     <array>
       <string>y</string>
@@ -586,6 +602,16 @@
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>ygrave</string>
+    </array>
+    <key>public.kern2.z</key>
+    <array>
+      <string>z</string>
+    </array>
+    <key>public.kern2.zacute</key>
+    <array>
+      <string>zacute</string>
+      <string>zdotaccent</string>
+      <string>zcaron</string>
     </array>
   </dict>
 </plist>

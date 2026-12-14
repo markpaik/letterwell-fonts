@@ -27,14 +27,6 @@
 @font-face { font-family: "Letterwell Primary"; src: url("fonts/LetterwellPrimary%5Bwght%5D.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Letterwell Primary"; src: url("fonts/companions/KleeOne-SemiBold-kana.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+3040-30FF, U+31F0-31FF; size-adjust: 102.6%; ascent-override: 97.5%; descent-override: 29.2%; line-gap-override: 0%; font-display: swap; }
 @font-face { font-family: "Letterwell Primary"; src: url("fonts/companions/NotoNaskhArabic-arabic.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 110.0%; ascent-override: 90.9%; descent-override: 27.3%; line-gap-override: 0%; font-display: swap; }
-/* Letterwell Infant Even: Letterwell for Latin, Klee One for kana, Noto Naskh Arabic for Arabic. */
-@font-face { font-family: "Letterwell Infant Even"; src: url("fonts/LetterwellInfantEven-Regular.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Letterwell Infant Even"; src: url("fonts/companions/KleeOne-SemiBold-kana.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+3040-30FF, U+31F0-31FF; size-adjust: 102.6%; ascent-override: 97.5%; descent-override: 29.2%; line-gap-override: 0%; font-display: swap; }
-@font-face { font-family: "Letterwell Infant Even"; src: url("fonts/companions/NotoNaskhArabic-arabic.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 110.0%; ascent-override: 90.9%; descent-override: 27.3%; line-gap-override: 0%; font-display: swap; }
-/* Letterwell Primary Even: Letterwell for Latin, Klee One for kana, Noto Naskh Arabic for Arabic. */
-@font-face { font-family: "Letterwell Primary Even"; src: url("fonts/LetterwellPrimaryEven-Regular.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Letterwell Primary Even"; src: url("fonts/companions/KleeOne-SemiBold-kana.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+3040-30FF, U+31F0-31FF; size-adjust: 102.6%; ascent-override: 97.5%; descent-override: 29.2%; line-gap-override: 0%; font-display: swap; }
-@font-face { font-family: "Letterwell Primary Even"; src: url("fonts/companions/NotoNaskhArabic-arabic.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 110.0%; ascent-override: 90.9%; descent-override: 27.3%; line-gap-override: 0%; font-display: swap; }
 /* Letterwell Infant Spaced: Letterwell for Latin, Klee One for kana, Noto Naskh Arabic for Arabic. */
 @font-face { font-family: "Letterwell Infant Spaced"; src: url("fonts/LetterwellInfantSpaced%5Bwght%5D.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Letterwell Infant Spaced"; src: url("fonts/companions/KleeOne-SemiBold-kana.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+3040-30FF, U+31F0-31FF; size-adjust: 102.6%; ascent-override: 97.5%; descent-override: 29.2%; line-gap-override: 0%; font-display: swap; }
@@ -232,14 +224,12 @@ footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 
       <div class="seg" id="fam">
         <button data-f="Letterwell Infant" aria-pressed="true">Infant</button>
         <button data-f="Letterwell Primary" aria-pressed="false">Primary</button>
-        <button data-f="Letterwell Infant Even" aria-pressed="false">Infant Even</button>
-        <button data-f="Letterwell Primary Even" aria-pressed="false">Primary Even</button>
         <button data-f="Letterwell Infant Spaced" aria-pressed="false">Infant Spaced</button>
         <button data-f="Letterwell Primary Spaced" aria-pressed="false">Primary Spaced</button>
       </div></div>
     <div class="ctl"><span>Size <output id="sizeOut">32</output> px</span><input id="size" type="range" min="16" max="64" value="32" aria-label="Text size in pixels"></div>
     <div class="ctl"><span>Letter spacing <output id="trackOut">0</output>%</span><input id="track" type="range" min="0" max="30" value="0" aria-label="Letter spacing in percent"></div>
-    <div class="ctl"><span>Weight <output id="wghtOut">400</output><span id="wghtNote"></span></span><input id="wght" type="range" min="400" max="700" step="10" value="400" aria-label="Font weight, 400 to 700"></div>
+    <div class="ctl"><span>Weight <output id="wghtOut">400</output></span><input id="wght" type="range" min="400" max="700" step="10" value="400" aria-label="Font weight, 400 to 700"></div>
     <div class="ctl"><span>Options</span>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <label class="chk"><input id="ss01" type="checkbox"> Book-style a</label>
@@ -272,7 +262,7 @@ footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 
 
     <section class="card wide">
       <h2>Letters that children mix up</h2>
-      <p class="note">Each confusable set is built so no letter is a flipped or trimmed copy of another. I, l, and 1 keep their full serifs in every set. Tap a glyph to see the character it stores.</p>
+      <p class="note">In each set, serifs, tails, and stems tell the letters apart, so no letter is a flipped copy of another. In Regular and Bold, letters that share an arch or a round share it exactly. I, l, and 1 keep their full serifs in every set. Tap a glyph to see the character it stores.</p>
       <div class="pairs letterwell s chars" id="pairs"></div>
       <div class="inspect" id="inspect" aria-live="polite">Tap any letter above to see its Unicode code point.</div>
     </section>
@@ -324,12 +314,11 @@ footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 
     </section>
 
     <section class="card">
-      <h2>Regular, Even, and Spaced</h2>
-      <p class="note">Even gives every letter the same width. Spaced keeps the normal letter shapes and adds the same extra space between every pair.</p>
+      <h2>Regular and Spaced</h2>
+      <p class="note">Spaced keeps the normal letter shapes and adds the same extra space between every pair, for readers who need more space.</p>
       <div class="cmp" id="cmp">
         <div><label id="cmpA">Infant</label><div class="txt letterwell" id="cmpTxtA">little bud and pod</div></div>
-        <div><label id="cmpB">Infant Even</label><div class="txt letterwell" id="cmpTxtB">little bud and pod</div></div>
-        <div><label id="cmpC">Infant Spaced</label><div class="txt letterwell" id="cmpTxtC">little bud and pod</div></div>
+        <div><label id="cmpB">Infant Spaced</label><div class="txt letterwell" id="cmpTxtB">little bud and pod</div></div>
       </div>
     </section>
 
@@ -343,7 +332,7 @@ footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 
   <div class="spoken" id="spoken"></div>
 
   <footer>
-    Letterwell version 1.000, licensed under the <a href="fonts/OFL.txt">SIL Open Font License 1.1</a>. Companion fonts, also under the SIL Open Font License 1.1: <a href="fonts/companions/LetterwellHanCompanion-OFL.txt">LXGW WenKai GB</a>, <a href="fonts/companions/KleeOne-OFL.txt">Klee One</a>, <a href="fonts/companions/NotoNaskhArabic-OFL.txt">Noto Naskh Arabic</a>. Letter shapes follow traditional vertical manuscript, the print style taught in K–2. Primary Regular adds small exit strokes that lead toward the cursive taught in grades 3–5; Primary Bold, used for emphasis, keeps plain foot serifs. Text-to-speech reads the stored characters, never the drawn shapes, so a single-story a is still the letter a (U+0061) to every screen reader.
+    Letterwell version 1.100, licensed under the <a href="fonts/OFL.txt">SIL Open Font License 1.1</a>. Companion fonts, also under the SIL Open Font License 1.1: <a href="fonts/companions/LetterwellHanCompanion-OFL.txt">LXGW WenKai GB</a>, <a href="fonts/companions/KleeOne-OFL.txt">Klee One</a>, <a href="fonts/companions/NotoNaskhArabic-OFL.txt">Noto Naskh Arabic</a>. Letter shapes follow traditional vertical manuscript, the print style taught in K–2. Primary adds small exit strokes that lead toward the cursive taught in grades 3–5, at every weight from Regular to Bold. Text-to-speech reads the stored characters, never the drawn shapes, so a single-story a is still the letter a (U+0061) to every screen reader.
   </footer>
 </div>
 
@@ -351,8 +340,8 @@ footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 
 (function () {
   var root = document.getElementById('app');
   var state = { fam: 'Letterwell Infant', size: 32, track: 0, ss: false, guides: true, wght: 400 };
-  // The comparison card shows the base family, Even, and Spaced of the chosen set.
-  function baseOf(fam) { return fam.replace(/ (Even|Spaced)$/, ''); }
+  // The comparison card shows the base family and Spaced of the chosen set.
+  function baseOf(fam) { return fam.replace(/ Spaced$/, ''); }
 
   function apply() {
     var s = root.style;
@@ -362,17 +351,14 @@ footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 
     s.setProperty('--track', (state.track / 100) + 'em');
     s.setProperty('--wspace', (state.track / 50) + 'em');
     s.setProperty('--ss', state.ss ? '"ss01" 1' : 'normal');
-    // Infant, Primary, and Spaced are variable fonts (weight 400 to 700). Even has one weight.
-    var even = / Even$/.test(state.fam);
-    s.setProperty('--wght', even ? 400 : state.wght);
-    document.getElementById('wght').disabled = even;
-    document.getElementById('wghtOut').textContent = even ? 400 : state.wght;
-    document.getElementById('wghtNote').textContent = even ? ' (Even has one weight)' : '';
+    // Every family is a variable font (weight 400 to 700).
+    s.setProperty('--wght', state.wght);
+    document.getElementById('wghtOut').textContent = state.wght;
     root.classList.toggle('guides', state.guides);
     document.getElementById('sizeOut').textContent = state.size;
     document.getElementById('trackOut').textContent = state.track;
     var base = baseOf(state.fam);
-    [['A', base], ['B', base + ' Even'], ['C', base + ' Spaced']].forEach(function (r) {
+    [['A', base], ['B', base + ' Spaced']].forEach(function (r) {
       document.getElementById('cmpTxt' + r[0]).style.setProperty('--letterwell', '"' + r[1] + '"');
       document.getElementById('cmp' + r[0]).textContent = r[1].replace('Letterwell ', '');
     });

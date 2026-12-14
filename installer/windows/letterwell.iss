@@ -3,7 +3,7 @@
 ;
 ; Build (Inno Setup 6.3 or later), from the repository root:
 ;   python -I tools/dist.py stage build/companions
-;   iscc /DAppVersion=1.000 installer\windows\letterwell.iss
+;   iscc /DAppVersion=1.100 installer\windows\letterwell.iss
 ;
 ; StageDir defaults to build\dist\Letterwell-<AppVersion>, the folder that
 ; tools/dist.py writes. The release workflow builds this on windows-latest.
@@ -18,7 +18,7 @@
 ; Silent uninstall:  "%ProgramFiles%\Letterwell Fonts\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 
 #ifndef AppVersion
-  #error Pass the version: iscc /DAppVersion=1.000 installer\windows\letterwell.iss
+  #error Pass the version: iscc /DAppVersion=1.100 installer\windows\letterwell.iss
 #endif
 #ifndef StageDir
   #define StageDir "..\..\build\dist\Letterwell-" + AppVersion
@@ -77,8 +77,6 @@ Source: "{#StageDir}\static\LetterwellInfantSpaced-Regular.ttf";    DestDir: "{a
 Source: "{#StageDir}\static\LetterwellInfantSpaced-Bold.ttf";       DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Spaced Bold";      Flags: ignoreversion restartreplace
 Source: "{#StageDir}\static\LetterwellPrimarySpaced-Regular.ttf";   DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Spaced Regular";  Flags: ignoreversion restartreplace
 Source: "{#StageDir}\static\LetterwellPrimarySpaced-Bold.ttf";      DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Spaced Bold";     Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellInfantEven-Regular.ttf";      DestDir: "{autofonts}"; FontInstall: "Letterwell Infant Even Regular";     Flags: ignoreversion restartreplace
-Source: "{#StageDir}\static\LetterwellPrimaryEven-Regular.ttf";     DestDir: "{autofonts}"; FontInstall: "Letterwell Primary Even Regular";    Flags: ignoreversion restartreplace
 Source: "{#StageDir}\companions\LXGW WenKai GB\LXGWWenKaiGB-Medium.ttf";        DestDir: "{autofonts}"; FontInstall: "LXGW WenKai GB Medium";     Flags: ignoreversion restartreplace
 Source: "{#StageDir}\companions\Klee One\KleeOne-SemiBold.ttf";                 DestDir: "{autofonts}"; FontInstall: "Klee One SemiBold";         Flags: ignoreversion restartreplace
 Source: "{#StageDir}\companions\Noto Naskh Arabic\NotoNaskhArabic-Regular.ttf"; DestDir: "{autofonts}"; FontInstall: "Noto Naskh Arabic Regular"; Flags: ignoreversion restartreplace

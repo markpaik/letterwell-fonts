@@ -9,15 +9,13 @@ definitions produces every family:
   Letterwell Infant          PreK-K. Open spacing, soft rounded serifs.
   Letterwell Primary         Grades 1-2. Exit strokes that lead toward cursive,
                              at every weight.
-  Letterwell Infant Even     Fixed width: every character has the same advance.
-  Letterwell Primary Even    Fixed width, with the Primary exit strokes.
   Letterwell Infant Spaced   The Infant outlines with wider spacing: SPACED_TRACK
   Letterwell Primary Spaced  units more advance on every spacing glyph, split
                              evenly between the two sidebearings, and spaces
                              SPACED_WORD times as wide (apply_track()). Kerning
                              is measured again at the wider spacing.
 
-In Primary, Primary Even, and Primary Spaced, the ogonek letters (a i u and
+In Primary and Primary Spaced, the ogonek letters (a i u and
 the book-style a with ogonek) have no exit stroke: the ogonek hangs from a
 plain stem foot (ogonek_base()).
 
@@ -40,9 +38,9 @@ Curves: every stroke is built from ellipse arcs or from cubic curves fitted to
 the stroke's offset sides (stroke()), so no outline is a sampled polygon.
 Round terminals on c e s C G S are plain cuts across the stroke, as on r f t.
 
-Variable build (VAR): every stroke stays its own contour, clips are cut from
-the geometry, and no boolean union merges the strokes, so the two masters have
-the same contours. The static Even build merges the strokes with a union.
+Variable build: every stroke stays its own contour, clips are cut from the
+geometry, and no boolean union merges the strokes, so the two masters have
+the same contours.
 
 Spacing is measured, not set by hand: each letter's sidebearings are fitted so
 the white area between outline and advance edge (in the x-height band for
@@ -52,10 +50,9 @@ measured from the outlines too. Accented letters are base plus mark; the mark
 and mkmk features place the combining marks, and ccmp swaps i and j for their
 dotless forms before a mark above.
 
-Weights: Infant, Primary, and the Spaced families are variable fonts, wght
-400 to 700 (sources/variable.py). Every Bold factor in params() scales in
-with the weight parameter P.t, so the 400 and 700 masters run the same code.
-The Even families are static Regular fonts built by build_font().
+Weights: every family is a variable font, wght 400 to 700
+(sources/variable.py). Every Bold factor in params() scales in with the
+weight parameter P.t, so the 400 and 700 masters run the same code.
 
 Usage:  python sources/build.py   (writes fonts/ttf, fonts/webfonts,
                                    fonts/variable, and sources/masters)
@@ -68,26 +65,19 @@ from types import SimpleNamespace
 
 import pathops
 from fontTools import agl
-from fontTools.fontBuilder import FontBuilder
-from fontTools.otlLib.maxContextCalc import maxCtxFont
 from fontTools.pens.basePen import BasePen
-from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.recordingPen import RecordingPen
-from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.boundsPen import BoundsPen, ControlBoundsPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Variable build (sources/variable.py sets VAR = True). Every stroke primitive
-# then stays its own contour: nothing is merged with a boolean union, clips are
-# computed from the geometry (clip_var), and a glyph's outline is the list of
-# its parts. Overlapping contours are allowed in a variable font. The 400 and
-# 700 masters then run the same code and give the same contours. With VAR off,
-# every function behaves as in the static build (the Even fonts).
-VAR = False
-VERSION = "1.000"
+# Every stroke primitive stays its own contour: nothing is merged with a
+# boolean union, clips are computed from the geometry (clip_var), and a glyph's
+# outline is the list of its parts. Overlapping contours are allowed in a
+# variable font. The 400 and 700 masters then run the same code and give the
+# same contours.
+VERSION = "1.100"
 FAMILY = "Letterwell"
 REPO_URL = "https://github.com/markpaik/letterwell-fonts"
 COPYRIGHT = f"Copyright 2026 The {FAMILY} Project Authors ({REPO_URL})"
@@ -160,7 +150,7 @@ class _VPathPen(BasePen):
 
 
 def newpath():
-    return VPath() if VAR else pathops.Path()
+    return VPath()
 
 
 def _vp_copy(path):
@@ -347,8 +337,10 @@ def _arc_to(p, cx, cy, rx, ry, t0, t1):
 ARC_MIN_PIECE = 3.0
 
 
-def _arc_seg(p, cx, cy, rx, ry, t0, t1):
-    n = max(1, math.ceil(abs(t1 - t0) / (math.pi / 2) - 1e-9))
+def _arc_seg(p, cx, cy, rx, ry, t0, t1, pieces=None):
+    """Cubics along an ellipse from t0 to t1: one per quarter turn or part of
+    one, or exactly pieces of them."""
+    n = pieces or max(1, math.ceil(abs(t1 - t0) / (math.pi / 2) - 1e-9))
     dt = (t1 - t0) / n
     k = 4 / 3 * math.tan(dt / 4)
     for i in range(n):
@@ -374,10 +366,8 @@ def rrect(x0, y0, x1, y1, r):
     x0, x1 = sorted((x0, x1))
     y0, y1 = sorted((y0, y1))
     r = min(r, (x1 - x0) / 2 - 0.5, (y1 - y0) / 2 - 0.5)
-    if r < 1 and VAR:
+    if r < 1:
         r = max(r, 0.25)          # keep the eight segments at every weight
-    elif r < 1:
-        return rect(x0, y0, x1, y1)
     h = math.pi / 2
     p = newpath()
     p.moveTo(x0 + r, y0)
@@ -418,19 +408,85 @@ def ring(cx, cy, rx, ry, wv, wh):
     return p
 
 
-def arc(cx, cy, rx, ry, a0, a1, wv, wh):
-    """Open elliptical stroke from angle a0 to a1 (degrees, counterclockwise)."""
+def arc(cx, cy, rx, ry, a0, a1, wv, wh, ends=(True, True)):
+    """Open elliptical stroke from angle a0 to a1 (degrees, counterclockwise).
+    Each end listed in ends is a terminal and is cut square to the stroke
+    (term_cut). An end that is hidden inside another part is cut on the line
+    through the ellipse center: pass False for it.
+
+    Each edge is cut only at the quarter turns (the axis extremes), so every
+    whole quarter of the stroke is the plain quarter ellipse it is in o, and
+    a letter that shares a round with o lies on it exactly. The piece that
+    ends at a terminal changes size with the weight. The quarter beside it
+    still keeps its handles: the tangent at a quarter turn has one direction
+    at every weight, so the join stays smooth by itself
+    (variable.equalize_joins leaves such a join as drawn)."""
     if a1 < a0:
         a0, a1 = a1, a0
+        ends = ends[::-1]
     t0, t1 = math.radians(a0), math.radians(a1)
     ox, oy, ix, iy = rx + wv / 2, ry + wh / 2, rx - wv / 2, ry - wh / 2
+    to0, ti0 = term_cut(cx, cy, rx, ry, wv, wh, t0) if ends[0] else (t0, t0)
+    to1, ti1 = term_cut(cx, cy, rx, ry, wv, wh, t1) if ends[1] else (t1, t1)
     p = newpath()
-    p.moveTo(*_pt(cx, cy, ox, oy, t0))
-    _arc_to(p, cx, cy, ox, oy, t0, t1)
-    p.lineTo(*_pt(cx, cy, ix, iy, t1))
-    _arc_to(p, cx, cy, ix, iy, t1, t0)
+    p.moveTo(*_pt(cx, cy, ox, oy, to0))
+    _arc_to(p, cx, cy, ox, oy, to0, to1)
+    p.lineTo(*_pt(cx, cy, ix, iy, ti1))
+    _arc_to(p, cx, cy, ix, iy, ti1, ti0)
     p.close()
     return p
+
+
+# Round terminals are cut square to the stroke direction at the end
+# (term_cut), through the centerline point where the stroke ends.
+#
+# The opening of c and e, and the width of the round: two variants, both
+# kept here. E_VARIANT names the one that is built.
+#   close     degrees the lower end of c and e runs on past its 1.000 end.
+#             0 is 1.000. The first 1.100 pass used 16, and the e then read
+#             as a closed ring with a bar at 16 px.
+#   round_w   outer width of o, c, e and every bowl, share of P.ow.
+#             0.96 is the width of the 1.000 e. 1.0 is the width of the
+#             1.000 o.
+# E1: the end stops half way between 1.000 and the first 1.100 pass, on the
+#     round of that pass.
+# E2: the same end on a rounder round. o, c, e and the bowls get wider
+#     together, so they still share one oval.
+E_VARIANTS = {"E1": dict(close=8, round_w=0.96),
+              "E2": dict(close=8, round_w=1.0)}
+E_VARIANT = "E1"
+CLEAN_E_CLOSE = E_VARIANTS[E_VARIANT]["close"]   # e and c: degrees the lower terminal runs on past its 1.000 end
+ROUND_W = E_VARIANTS[E_VARIANT]["round_w"]       # outer width of o, c, e and every bowl, share of P.ow
+BOWL_JOIN = 0.30        # bowl of a b d g p q: the counter runs this share of the stem into the stem (1.000)
+CLEAN_R_ARM_END = 65    # r: angle (degrees) where the arm ends, on the n arch
+
+
+def term_cut(cx, cy, rx, ry, wv, wh, t):
+    """Outer and inner ellipse angles (radians) of the cut that ends a stroke
+    on the centerline ellipse (cx, cy, rx, ry) at angle t, with pen wv on the
+    sides and wh at top and bottom. The cut is square to the stroke: it runs
+    along the normal of the centerline through its end point."""
+    if abs(math.sin(2 * t)) < 1e-9:
+        return t, t                  # an end on an axis: the cut is the same either way
+    C = _pt(cx, cy, rx, ry, t)
+    nrm = _v_unit((-rx * math.sin(t), ry * math.cos(t)))
+
+    def on(ax, ay):
+        f = lambda a: (cx + ax * math.cos(a) - C[0]) * nrm[0] + (cy + ay * math.sin(a) - C[1]) * nrm[1]
+        # The root nearest t: step out from t on both sides until the sign
+        # changes, within 100 degrees.
+        step = math.radians(0.5)
+        for k in range(1, 200):
+            for a, b in ((t + (k - 1) * step, t + k * step), (t - (k - 1) * step, t - k * step)):
+                if (f(a) > 0) != (f(b) > 0) or f(a) == 0:
+                    lo, hi = a, b
+                    for _ in range(60):
+                        m = (lo + hi) / 2
+                        lo, hi = (m, hi) if (f(lo) > 0) == (f(m) > 0) else (lo, m)
+                    return (lo + hi) / 2
+        raise SystemExit("term_cut: no cut found at %.1f degrees (rx %.0f ry %.0f, pen %.0f %.0f)"
+                         % (math.degrees(t), rx, ry, wv, wh))
+    return on(rx + wv / 2, ry + wh / 2), on(rx - wv / 2, ry - wh / 2)
 
 
 def arc_stops(cx, cy, rx, ry, stops, wv, wh):
@@ -481,104 +537,17 @@ def seg(x0, y0, x1, y1, w, e0=0.0, e1=0.0):
 
 
 def union(paths):
-    """Union of closed paths. Each part is cleaned on its own first, so a part
-    drawn in either direction adds ink and never cuts a hole in another.
-    Variable build: the parts are kept as separate contours (vcat)."""
-    if VAR:
-        return vcat([vnorm(p) for p in paths])
-    res = None
-    for p in paths:
-        q = pathops.Path()
-        p.draw(q.getPen())
-        q.simplify(fix_winding=True, keep_starting_points=False)
-        res = q if res is None else pathops.op(res, q, pathops.PathOp.UNION,
-                                                fix_winding=True, keep_starting_points=False)
-    return res if res is not None else pathops.Path()
-
-
-def clean(path, tol=4.0):
-    """Drop line points closer than tol to the previous point. Sampled strokes and
-    boolean operations leave such slivers; they add points and nothing visible."""
-    rec = RecordingPen()
-    path.draw(rec)
-    out = pathops.Path()
-    pen = out.getPen()
-    contour, start, last = [], None, None
-    for op, args in rec.value:
-        if op == "moveTo":
-            contour = [(op, args)]
-            merged = set()
-            start = last = args[0]
-        elif op == "lineTo":
-            q = args[0]
-            if math.hypot(q[0] - last[0], q[1] - last[1]) >= tol:
-                contour.append((op, args))
-                last = q
-        elif op in ("curveTo", "qCurveTo"):
-            q = args[-1]
-            span = max(math.hypot(c[0] - last[0], c[1] - last[1]) for c in args)
-            if span < tol:
-                # Sliver curve left by a boolean operation. Drop it, but move the
-                # end of the previous segment (with its last handle) onto the
-                # sliver's end, so the next segment starts where it was drawn
-                # to start and the tangent there does not break.
-                dx, dy = q[0] - last[0], q[1] - last[1]
-                po, pa = contour[-1]
-                if po == "moveTo":
-                    contour[-1] = (po, (q,))
-                    start = q
-                elif po == "lineTo":
-                    contour[-1] = (po, (q,))
-                else:
-                    pa = list(pa)
-                    if po == "curveTo":
-                        pa[1] = (pa[1][0] + dx, pa[1][1] + dy)
-                    pa[-1] = q
-                    contour[-1] = (po, tuple(pa))
-                merged.add(len(contour) - 1)
-                last = q
-                continue
-            contour.append((op, args))
-            last = q
-        elif op in ("closePath", "endPath"):
-            while len(contour) > 2 and contour[-1][0] == "lineTo" and \
-                    math.hypot(contour[-1][1][0][0] - start[0], contour[-1][1][0][1] - start[1]) < tol:
-                contour.pop()
-            # Where a sliver was merged, the curves on each side get equal
-            # tangents again (mean of the two handle directions).
-            for i in merged:
-                if i + 1 < len(contour) and contour[i][0] == "curveTo" and contour[i + 1][0] == "curveTo":
-                    a0, a1 = list(contour[i][1]), list(contour[i + 1][1])
-                    p = a0[2]
-                    din, dout = _v_sub(p, a0[1]), _v_sub(a1[0], p)
-                    Lin, Lout = math.hypot(*din), math.hypot(*dout)
-                    if Lin > 1e-9 and Lout > 1e-9:
-                        u = _v_unit((din[0] / Lin + dout[0] / Lout, din[1] / Lin + dout[1] / Lout))
-                        a0[1] = (p[0] - u[0] * Lin, p[1] - u[1] * Lin)
-                        a1[0] = (p[0] + u[0] * Lout, p[1] + u[1] * Lout)
-                        contour[i] = ("curveTo", tuple(a0))
-                        contour[i + 1] = ("curveTo", tuple(a1))
-            if len(contour) >= 3 or any(o != "lineTo" for o, _ in contour[1:]):
-                for o, a in contour:
-                    getattr(pen, o)(*a)
-                pen.closePath()
-            contour = []
-    out.simplify(fix_winding=True, keep_starting_points=False)
-    return out
+    """The parts as separate contours (vcat). Nothing is merged: overlapping
+    contours are allowed in a variable font."""
+    return vcat([vnorm(p) for p in paths])
 
 
 def clip(path, y0, y1, x0=-5000, x1=5000):
-    if VAR:
-        return clip_var(path, y0, y1, x0, x1)
-    return pathops.op(path, rect(x0, y0, x1, y1), pathops.PathOp.INTERSECTION,
-                      fix_winding=True, keep_starting_points=False)
+    return clip_var(path, y0, y1, x0, x1)
 
 
 def minus(a, b):
-    if VAR:
-        raise NotImplementedError("minus() in the variable build: draw the shape directly")
-    return pathops.op(a, b, pathops.PathOp.DIFFERENCE,
-                      fix_winding=True, keep_starting_points=False)
+    raise NotImplementedError("minus() in the variable build: draw the shape directly")
 
 
 def xform(path, m):
@@ -595,27 +564,24 @@ def bounds(path):
 
 def fillet(xe, ye, f, dx, dy):
     """Concave bracket where a serif meets a stem. (xe, ye) is the inside corner."""
-    if VAR:
-        # The square minus the circle, drawn as one contour: one unit back into
-        # the ink at the corner, out along the serif face, a quarter circle to
-        # the stem, and back. Same contour at every weight.
-        cx, cy = xe + dx * f, ye + dy * f
-        a0 = math.atan2(-dy, 0)
-        a1 = math.atan2(0, -dx)
-        while a1 - a0 > math.pi:
-            a1 -= 2 * math.pi
-        while a0 - a1 > math.pi:
-            a1 += 2 * math.pi
-        p = VPath()
-        p.moveTo(xe - dx, ye - dy)
-        p.lineTo(cx, ye - dy)
-        p.lineTo(cx, ye)
-        _arc_to(p, cx, cy, f, f, a0, a1)
-        p.lineTo(xe - dx, cy)
-        p.close()
-        return vnorm(p)
-    sq = rect(xe - dx, ye - dy, xe + dx * f, ye + dy * f)
-    return minus(sq, ellipse(xe + dx * f, ye + dy * f, f, f))
+    # The square minus the circle, drawn as one contour: one unit back into
+    # the ink at the corner, out along the serif face, a quarter circle to
+    # the stem, and back. Same contour at every weight.
+    cx, cy = xe + dx * f, ye + dy * f
+    a0 = math.atan2(-dy, 0)
+    a1 = math.atan2(0, -dx)
+    while a1 - a0 > math.pi:
+        a1 -= 2 * math.pi
+    while a0 - a1 > math.pi:
+        a1 += 2 * math.pi
+    p = VPath()
+    p.moveTo(xe - dx, ye - dy)
+    p.lineTo(cx, ye - dy)
+    p.lineTo(cx, ye)
+    _arc_to(p, cx, cy, f, f, a0, a1)
+    p.lineTo(xe - dx, cy)
+    p.close()
+    return vnorm(p)
 
 
 def _seg_cross(p, q, r, s):
@@ -904,23 +870,20 @@ def fit_curve(pts, tol=0.6, corner=35, smooth=(), single=False):
     points where the fit must break but stay smooth (the end of a straight
     part): the run after the break starts on the tangent the run before it
     ends with. single: each run is one cubic (see stroke(fixed=True))."""
-    if VAR:
-        # Variable build: no point closer than FIT_MIN_STEP to the one before.
-        # A fold on the inside of a tight bend (Bold s) leaves a one-unit jog
-        # between two offset points; without the union that cleans it up in
-        # the static build, it would stay as a notch.
-        keep = [pts[0]]
-        for p in pts[1:-1]:
-            if math.hypot(*_v_sub(p, keep[-1])) > FIT_MIN_STEP:
-                keep.append(p)
-        if len(pts) > 1:
-            if len(keep) > 1 and math.hypot(*_v_sub(pts[-1], keep[-1])) <= FIT_MIN_STEP:
-                keep[-1] = pts[-1]
-            else:
-                keep.append(pts[-1])
-        pts = keep
-    else:
-        pts = [p for i, p in enumerate(pts) if i == 0 or math.hypot(*_v_sub(p, pts[i - 1])) > 0.05]
+    # Variable build: no point closer than FIT_MIN_STEP to the one before.
+    # A fold on the inside of a tight bend (Bold s) leaves a one-unit jog
+    # between two offset points; without the union that cleans it up in
+    # the static build, it would stay as a notch.
+    keep = [pts[0]]
+    for p in pts[1:-1]:
+        if math.hypot(*_v_sub(p, keep[-1])) > FIT_MIN_STEP:
+            keep.append(p)
+    if len(pts) > 1:
+        if len(keep) > 1 and math.hypot(*_v_sub(pts[-1], keep[-1])) <= FIT_MIN_STEP:
+            keep[-1] = pts[-1]
+        else:
+            keep.append(pts[-1])
+    pts = keep
     if len(pts) < 2:
         return []
     cut = [0]
@@ -1061,7 +1024,7 @@ def stroke(pts, width, caps=False, smooth=(), fixed=False):
     keep = [i for i, p in enumerate(pts) if i == 0 or math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.01]
     if isinstance(width, (list, tuple)):
         width = [width[i] for i in keep]
-    if fixed and VAR:
+    if fixed:
         smooth = sorted({min(range(len(keep)), key=lambda k: abs(keep[k] - i)) for i in smooth})
     pts = [pts[i] for i in keep]
     n = len(pts)
@@ -1081,7 +1044,7 @@ def stroke(pts, width, caps=False, smooth=(), fixed=False):
         nx, ny = -dy / L * w / 2, dx / L * w / 2
         left.append((pts[i][0] + nx, pts[i][1] + ny))
         right.append((pts[i][0] - nx, pts[i][1] - ny))
-    if fixed and VAR:
+    if fixed:
         # The break points follow the centerline index through _untangle(),
         # which may drop points on the inside of a tight bend.
         (left, il), (right, ir) = _untangle(left, pts, with_index=True), _untangle(right, pts, with_index=True)
@@ -1093,7 +1056,7 @@ def stroke(pts, width, caps=False, smooth=(), fixed=False):
         # smooth: centerline indices where the fit breaks smoothly (see fit_curve)
         sm_l = [left[i] for i in smooth if len(left) == n]
         sm_r = [right[i] for i in smooth if len(right) == n]
-    single = fixed and VAR
+    single = fixed
     p = newpath()
     p.moveTo(*left[0])
     _draw_cubics(p, fit_curve(left, smooth=sm_l, single=single))
@@ -1114,7 +1077,11 @@ def stroke(pts, width, caps=False, smooth=(), fixed=False):
 
 def tapered(x0, y0, x1, y1, w0, w1):
     """Straight stroke with round ends whose width runs from w0 to w1: the hull
-    of two circles, drawn as two arcs and two tangent lines."""
+    of two circles, drawn as two arcs and two tangent lines. Each end arc is
+    three equal cubics at every weight, so the masters split the ends at the
+    same places and the middle weights have no kinks there. (Split at the
+    extremes, an end that grows past a quarter turn at one weight gets an
+    extra cubic at that weight only.)"""
     r0, r1 = w0 / 2, w1 / 2
     d = math.hypot(x1 - x0, y1 - y0)
     phi = math.atan2(y1 - y0, x1 - x0)
@@ -1122,9 +1089,9 @@ def tapered(x0, y0, x1, y1, w0, w1):
     p = newpath()
     p.moveTo(*_pt(x0, y0, r0, r0, phi + beta))
     p.lineTo(*_pt(x1, y1, r1, r1, phi + beta))
-    _arc_to(p, x1, y1, r1, r1, phi + beta, phi - beta)
+    _arc_seg(p, x1, y1, r1, r1, phi + beta, phi - beta, pieces=3)
     p.lineTo(*_pt(x0, y0, r0, r0, phi - beta))
-    _arc_to(p, x0, y0, r0, r0, phi - beta, phi + beta - 2 * math.pi)
+    _arc_seg(p, x0, y0, r0, r0, phi - beta, phi + beta - 2 * math.pi, pieces=3)
     p.close()
     return union([p])
 
@@ -1142,18 +1109,6 @@ def ell_y(cx, cy, rx, ry, x, upper=True):
 # Parameters
 # --------------------------------------------------------------------------
 
-# Even (fixed-width) fonts. Advance of every character, by set.
-MONO_AW = {"Infant": 704, "Primary": 682}
-MONO_SLACK = 8      # lcmax margin below half of (cell + stem); see params()
-MONO_M = 1.05       # m: mid-height ink, relative to lcmax
-MONO_W = 1.10       # w: full width, relative to lcmax
-MONO_FOOT = 0.56    # foot slab of i l r and the I crossbars, share of the cell
-MONO_TOP = 0.70     # top serif of i j l r, relative to the foot serif's reach
-MONO_BAR = 0.50     # t and f crossbars, share of the cell
-MONO_INNER = 0.85   # m: middle stem and arches; M: diagonals. Relative to the full stroke
-MONO_INNER_W = 0.72  # w W: the two middle diagonals, relative to the outer diagonals
-
-
 def wt(P, reg, bold):
     """A value that runs from its Regular value (P.t = 0) to its Bold value
     (P.t = 1). The variable masters are P.t = 0 (wght 400) and P.t = 1 (wght
@@ -1161,36 +1116,39 @@ def wt(P, reg, bold):
     return reg + (bold - reg) * P.t
 
 
-def params(set_name, weight, mono):
+def params(set_name, weight):
     """weight: "Regular", "Bold", or (variable build) a number t from 0 to 1."""
     if isinstance(weight, str):
         t = 1.0 if weight == "Bold" else 0.0
     else:
         t, weight = float(weight), ("Bold" if weight >= 1 else "Regular")
-    P = SimpleNamespace(set_name=set_name, weight=weight, mono=mono, t=t,
+    P = SimpleNamespace(set_name=set_name, weight=weight, t=t,
                         xh=480, cap=700, asc=760, desc=-240, o=12)
     if set_name == "Infant":
         d = dict(sv=86, sh=74, sb=72, st=42, sl=44, sr=12, fil=22, co=290,
-                 cn=226, S=84, exit=False, figw=540, AW=MONO_AW["Infant"], space=320)
+                 cn=226, S=84, exit=False, figw=540, space=320)
     else:
         d = dict(sv=80, sh=66, sb=66, st=38, sl=46, sr=5, fil=16, co=282,
-                 cn=220, S=68, exit=True, figw=520, AW=MONO_AW["Primary"], space=310)
-    sv_regular, sh_regular = d["sv"], d["sh"]
-    if VAR:
-        # Every weight from one formula: each Bold factor scales in from 1 at
-        # t = 0. Primary keeps its exit strokes at every weight.
-        k = lambda f: 1 + (f - 1) * t
-        d.update(sv=d["sv"] * k(1.52), sh=d["sh"] * k(1.42), sb=d["sb"] * k(1.45),
-                 st=d["st"] * k(1.28), sl=d["sl"] * k(1.15), fil=d["fil"] * k(1.2), co=d["co"] * k(0.86),
-                 cn=d["cn"] * k(0.84), figw=d["figw"] + (620 - d["figw"]) * t)
-    elif weight == "Bold":
-        d.update(sv=d["sv"] * 1.52, sh=d["sh"] * 1.42, sb=d["sb"] * 1.45,
-                 st=d["st"] * 1.28, sl=d["sl"] * 1.15, fil=d["fil"] * 1.2, co=d["co"] * 0.86,
-                 cn=d["cn"] * 0.84, S=d["S"] * 1.0, figw=620)
-        # Primary Bold has no exit strokes: a d h i m n u end in foot serifs,
-        # as in Infant. Primary Regular and Primary Even keep them.
-        d["exit"] = False
+                 cn=220, S=68, exit=True, figw=520, space=310)
+    sv_regular, sh_regular, figw_regular = d["sv"], d["sh"], d["figw"]
+    # Every weight from one formula: each Bold factor scales in from 1 at
+    # t = 0. Primary keeps its exit strokes at every weight.
+    k = lambda f: 1 + (f - 1) * t
+    # The stem, the horizontal stroke, and the counters are whole units at
+    # both masters (t = 0 and t = 1): the Bold value is rounded, and the
+    # weights between run on the straight line between the two. A stem is then
+    # the same number of units wide wherever it stands, and a shape that two
+    # letters share (an arch, a bowl, a turn) rounds to the same points in
+    # both, also when one is the other turned over or moved along by a stem
+    # and a counter (u on n, the second arch of m).
+    w = lambda v, f: v + (round(v * f) - v) * t
+    ow0, ow1 = 2 * d["sv"] + d["co"], 2 * round(d["sv"] * 1.52) + round(d["co"] * 0.86)
+    d.update(sv=w(d["sv"], 1.52), sh=w(d["sh"], 1.42), sb=d["sb"] * k(1.45),
+             st=d["st"] * k(1.28), sl=d["sl"] * k(1.15), fil=d["fil"] * k(1.2), co=w(d["co"], 0.86),
+             cn=w(d["cn"], 0.84), figw=d["figw"] + (620 - d["figw"]) * t)
     P.svr, P.shr = sv_regular, sh_regular
+    P.svb = round(sv_regular * 1.52)     # the Bold stem (see su())
+    P.figw0, P.figw1 = figw_regular, 620
     P.plain_foot = False     # see ogonek_base()
     P.cap_grow = (d["sv"] - P.svr) * CAP_BOLD_GROW
     for k, v in d.items():
@@ -1204,52 +1162,38 @@ def params(set_name, weight, mono):
     P.arch_k = 0.96
     P.bold = weight == "Bold"
     P.aperture = wt(P, 4, 14)          # degrees added to round-letter openings
-    P.ow = 2 * P.sv + P.co            # outer width of o
-    P.bw = P.ow * 0.95                # bowl width for a b d g p q
+    P.ow = 2 * P.sv + P.co            # width unit for the round and diagonal letters
+    # One round: o, c, e and the bowls of a b d g p q have the same outer
+    # ellipse (outer width P.rw), so the letters lie on each other exactly
+    # where they share a curve. o, c and e also share the counter. The
+    # counter of a bowl is wider toward its stem (BOWL_JOIN, see bowl()).
+    # The width is a whole unit at both masters, so the stem of a d g q
+    # stands on whole units as the stem of n does.
+    P.rw = round(ow0 * ROUND_W) + (round(ow1 * ROUND_W) - round(ow0 * ROUND_W)) * t
+    P.bw = P.rw                       # bowl width for a b d g p q: the o
     P.nw = 2 * P.sv + P.cn            # outer width of n
-    if mono:
-        # Even fonts: at mid x-height, two wide neighbours (o o, n n, a m, o w)
-        # must leave at least half the white that two stems (i l) leave, so
-        # the white between letters stays even. That limits the mid-height ink
-        # of any lowercase letter to lcmax. Round letters that are wider are
-        # drawn narrower, all by one factor, so o c e s and the bowls keep
-        # their shapes relative to each other. n h u lose the difference from
-        # the counter. Letters that fit keep their proportional widths.
-        P.lcmax = (P.AW + P.sv) / 2 - MONO_SLACK
-        P.mono_round = min(1.0, P.lcmax / P.ow)
-        P.bw *= P.mono_round
-        if P.nw > P.lcmax:
-            P.cn -= P.nw - P.lcmax
-            P.nw = P.lcmax
-    else:
-        P.lcmax, P.mono_round = None, 1.0
-    P.flick_r = rad(P, FLICK_R)
+    P.turn_r = rad(P, TURN_R)
     P.dot_r = P.sv * 0.62
     P.dot_gap = P.sv * 0.95
     P.mark_gap = 64
     P.t_rise = 190
-    # Even fonts: the widest bodies (H M N W m) keep at least 45 units of white
-    # on each side, so wide letters do not crowd their neighbours.
-    P.maxbody = P.AW - 2 * P.sl - 92
-    # Even fonts: typewriter serifs. The foot slab of i l r spans MONO_FOOT of
-    # the cell, the top serif reaches MONO_TOP of the foot serif's reach, and
-    # the I crossbars span MONO_FOOT of the cell too. Every stem has full weight.
-    P.mono_foot = (P.AW * MONO_FOOT - P.sv) / 2
-    P.mono_top = P.mono_foot * MONO_TOP
-    P.mono_bar = (P.AW * MONO_BAR - P.sv) / 2   # t and f crossbars, each side of the stem
-    P.mono_I = (P.AW * MONO_FOOT - P.sv) / 2
     P.side = {"s": P.S, "r": P.S * 0.64, "o": P.S * 0.5, "x": P.S * 0.5,
               "d": P.S * 0.25, "p": P.S * 0.6, "z": 0}
     return P
 
 
+def su(P, k):
+    """k stem widths as a distance that is a whole unit at both masters (see
+    params()). A stem that stands this far from the origin has its edges on
+    whole units, so what it carries (a serif, a turn) rounds to the same
+    points as on a stem that starts at 0."""
+    a, b = round(k * P.svr), round(k * P.svb)
+    return a + (b - a) * P.t
+
+
 def rad(P, mult):
     """Curve radius that grows more slowly than the stem, so bold counters stay open."""
     return mult * P.svr + (P.sv - P.svr) * 0.6
-
-
-def cl(P, w):
-    return min(w, P.maxbody) if P.mono else w
 
 
 def cw(P, w, stems):
@@ -1260,11 +1204,13 @@ def cw(P, w, stems):
 
 
 CAP_BOLD_GROW = 0.5
+CAP_ROUND_W = 0.95   # outer width of O, Q, C and G, share of their height: one round for the four
 
 
-def clr(P, w):
-    """Width limit for round capitals with no serifs (C G O Q S) in the Even fonts."""
-    return min(w, P.AW - 110) if P.mono else w
+def cap_round_w(P):
+    """Outer width of the capital round. O, Q, C and G are the same ellipse,
+    so they lie on each other exactly where they share a curve."""
+    return cw(P, (P.cap + 2 * P.o) * CAP_ROUND_W, 2)
 
 
 # --------------------------------------------------------------------------
@@ -1300,20 +1246,8 @@ class Glyph:
         self.parts.append(clip(p, y0, y1, x0, x1))
 
     def path(self):
-        if self._path is None and VAR:
-            self._path = vcat([vnorm(q) for q in self.parts])
         if self._path is None:
-            if not self.parts:
-                self._path = pathops.Path()
-            else:
-                raw = union(self.parts)
-                self._path = clean(raw)
-                # clean() merges slivers by moving a curve end. Where two
-                # edges run nearly together that move can bend a real curve;
-                # if the ink area changes by more than 1 percent the raw
-                # union is kept instead.
-                if abs(abs(self._path.area) - abs(raw.area)) > 0.01 * abs(raw.area):
-                    self._path = raw
+            self._path = vcat([vnorm(q) for q in self.parts])
         return self._path
 
     # -- strokes ------------------------------------------------------------
@@ -1351,106 +1285,94 @@ class Glyph:
         y0, y1 = (y - P.st, y) if top else (y, y + P.st)
         self.add(rrect(x - hw / 2 - ext, y0, x + hw / 2 + ext, y1, P.sr))
 
-    def flick(self, x, ytop, w=None):
-        """Stem that turns right at the baseline into an exit stroke, as a pencil
-        does at the end of a manuscript letter before a cursive join.
+    def turn(self, x, ybot, w=None, R=None, lift=None):
+        """The turn at the foot of a stem. The exit strokes of Primary and
+        the foot of t are this one shape. The tail of q is drawn the same
+        way with its own radius and lift (Q_TAIL_R, Q_TAIL_LIFT), so it is
+        longer. The stem centered on x turns right, as a pencil does at the
+        end of a manuscript letter before a cursive join.
 
-        The centerline turns on a circle of radius P.flick_r (FLICK_R of a
-        counter radius), so the inside of the turn is a visible curve and never
-        a corner. Past the bottom it turns on by FLICK_LIFT degrees on a tighter
-        circle (FLICK_R2), so the tip lifts. The pen has the stem width while
-        it travels down and P.sh while it travels right. From the middle of the
-        turn it thins to FLICK_TIP of its width, and the thinning comes off the
-        underside (FLICK_UNDER), so the end rises off the baseline. The end is
-        a plain cut across the stroke, 90 - FLICK_LIFT degrees from horizontal:
-        blunt, with no point. The lowest ink sits at -P.o / 2, the overshoot of
-        the u cup. The exit reaches about 1.3 P.sl past the stem edge.
-        Spacing uses only FLICK_OPTIC of that reach (optical_path)."""
+        The turn is drawn from ellipse arcs, the way a bowl is: the pen is w
+        on the sides and P.sh at the bottom, so the stroke keeps one thickness
+        and never thins. The centerline turns on one circle of radius R
+        (default P.turn_r, TURN_R of a counter radius) from 180 degrees
+        through 270 (the bottom) and on by lift degrees (default TURN_LIFT),
+        so the tip rises. The end is cut square to the stroke (term_cut):
+        blunt, with no point. The lowest ink sits at ybot.
+
+        The outline has the same pieces at every weight, so the masters match
+        point for point: the outer edge is one arc from 180 to 270 and one for
+        the lift, and the inner edge is one arc from 180 to the end.
+
+        Returns the height where the turn starts (the stem above it ends
+        there) and the horizontal reach of the tip past the stem's right
+        edge."""
         P = self.P
         w = P.sv if w is None else w
-        R = P.flick_r
-        R2 = R * FLICK_R2
-        lift = FLICK_LIFT
-        a_end = 270 + lift
-        n1, n2 = 36, 16
-        angs = [180 + 90 * i / n1 for i in range(n1 + 1)] + \
-            [270 + lift * i / n2 for i in range(1, n2 + 1)]
+        sh = P.sh
+        R = P.turn_r if R is None else R
+        lift = TURN_LIFT if lift is None else lift
+        h = math.pi / 2
+        cx, cy = x + R, ybot + R + sh / 2
+        to, ti = term_cut(cx, cy, R, R, w, sh, 3 * h + math.radians(lift))
+        ox, oy, ix, iy = R + w / 2, R + sh / 2, R - w / 2, R - sh / 2
+        p = VPath()
+        p.moveTo(*_pt(cx, cy, ox, oy, 2 * h))
+        _arc_seg(p, cx, cy, ox, oy, 2 * h, 3 * h, pieces=1)
+        _arc_seg(p, cx, cy, ox, oy, 3 * h, to, pieces=1)
+        p.lineTo(*_pt(cx, cy, ix, iy, ti))
+        _arc_seg(p, cx, cy, ix, iy, ti, 2 * h, pieces=1)
+        p.close()
+        self.add(p)
+        # The lower corner of the end cut is the rightmost point.
+        tip_x = max(_pt(cx, cy, ox, oy, to)[0], _pt(cx, cy, ix, iy, ti)[0])
+        # Shortest control arm of the three arcs, for the checks.
+        arm = lambda r, a0, a1: 4 / 3 * math.tan(abs(a1 - a0) / 4) * r
+        self.turn_arm = min(arm(min(ox, oy), 3 * h, to), arm(min(ix, iy), ti, 2 * h))
+        return cy, tip_x - (x + w / 2)
 
-        def taper(a):
-            # 1 up to the middle of the turn, then a smooth fall to FLICK_TIP.
-            u = max(0.0, (a - 225) / (a_end - 225))
-            u = u * u * (3 - 2 * u)
-            return 1 - (1 - FLICK_TIP) * u
-
-        pw = pen_width(w, P.sh)
-        # The taper comes off the underside: the inside edge of the turn stays
-        # a circle of radius R minus half the full pen width, and the outside
-        # edge rises toward the tip, so the end lifts off the baseline.
-        wf = [pw(-math.sin(math.radians(a)), math.cos(math.radians(a))) for a in angs]
-        wt = [f * taper(a) for f, a in zip(wf, angs)]
-        rc = [R - (f - t) / 2 * FLICK_UNDER if a <= 270 else R2 - (f - t) / 2 * FLICK_UNDER
-              for f, t, a in zip(wf, wt, angs)]
-        cx2 = x + R
-
-        def cpt(a, r, cy):
-            if a <= 270:
-                return _pt(x + R, cy, r, r, math.radians(a))
-            return _pt(cx2, cy - R + R2, r, r, math.radians(a))
-
-        # Lowest ink of the turn sits at -P.o / 2, the overshoot of the u cup.
-        low = min(cpt(a, r + t / 2, 0)[1] for a, r, t in zip(angs, rc, wt))
-        cy = -P.o / 2 - low
-        lead = [(x, cy + P.sh), (x, cy + P.sh * 0.5)]
-        pts = lead + [cpt(a, r, cy) for a, r in zip(angs, rc)]
-        widths = [w, w] + wt
+    def flick(self, x, ytop, w=None):
+        """Stem that ends in an exit stroke: the turn (turn()) with its lowest
+        ink at -P.o / 2, the overshoot of the u cup. Spacing uses only
+        FLICK_OPTIC of the reach (optical_path)."""
+        P = self.P
+        w = P.sv if w is None else w
+        cy, reach = self.turn(x, -P.o / 2, w)
+        if ytop > cy:
+            self.add(rect(x - w / 2, cy, x + w / 2, ytop))
         self.flicked = True
-        # Horizontal reach of the exit past the stem's right edge (ink): the
-        # lower corner of the end cut is the rightmost point.
-        tip = pts[-1]
-        self.flick_reach = tip[0] + widths[-1] / 2 * math.sin(math.radians(lift)) - (x + w / 2)
-        self.flick_xref = x + w / 2 + FLICK_OPTIC * self.flick_reach
-        self.flick_geom = dict(R=R, R2=R2, tip=tip, tip_w=widths[-1], lift=lift,
-                               inner=min(r - t / 2 for r, t, a in zip(rc, wt, angs) if a <= 270),
-                               inner2=min((r - t / 2 for r, t, a in zip(rc, wt, angs) if a > 270), default=None),
-                               stem_r=x + w / 2)
-        if VAR:
-            # Variable build: the stem and the exit are one stroke from the
-            # stem top, so there is no join between two contours where a step
-            # could open at a middle weight.
-            # The straight part is sampled every 10 units, so the fitted sides
-            # stay straight and exactly the stem width.
-            y0 = lead[0][1]
-            k = max(2, int(math.ceil((ytop - y0) / 10)))
-            stem = [(x, ytop - (ytop - y0) * i / k) for i in range(k)]
-            # The fit breaks where the straight part ends and the turn begins
-            # (the first point of the turn), with the stem's tangent carried on.
-            self.add(stroke(stem + pts, [w] * k + widths, smooth=(k + len(lead),)))
-            return
-        # The stem ends where the stroke starts, so their edges meet in one point.
-        self.add(rect(x - w / 2, lead[0][1], x + w / 2, ytop))
-        self.add(stroke(pts, widths))
+        self.flick_reach = reach
+        self.flick_xref = x + w / 2 + FLICK_OPTIC * reach
 
     def bowl(self, xl, xr, y0=None, y1=None, join=None):
-        """Round bowl. join='l' or 'r' names the side that meets a stem: the
-        counter is widened toward that side so the bowl thins where it enters
-        the stem and the join does not go dark."""
+        """Round bowl: a ring, pen P.sv on the sides and P.sh at top and
+        bottom. join='l' or 'r' names the side that meets a stem.
+
+        Without join the ring is the o. With join (the bowl of a b d g p q)
+        the outer edge is still the o oval, and it runs unchanged into the
+        side of the stem. The counter is wider than the counter of o by
+        BOWL_JOIN of the stem, all of it toward the stem, as in 1.000. The
+        side away from the stem keeps the full pen. Toward the
+        stem the bowl gets thinner, and the counter runs past the stem edge
+        into the stem, so it meets that edge at two corners and not on a
+        tangent. This is the one place where the junction rule of arch()
+        does not hold: the join stays open and crisp in Bold and at large
+        sizes."""
         P = self.P
         y0 = -P.o if y0 is None else y0
         y1 = P.xh + P.o if y1 is None else y1
         cx, cy = (xl + xr) / 2, (y0 + y1) / 2
         rx, ry = (xr - xl - P.sv) / 2, (y1 - y0 - P.sh) / 2
         if join:
-            d = P.sv * 0.30 * (1 if join == "r" else -1)
-            ix, iy = rx - P.sv / 2, ry - P.sh / 2
-            if VAR:
-                # The hole lies inside the outer ellipse: draw it as a counter.
-                p = VPath()
-                _ellipse_into(p, cx, cy, rx + P.sv / 2, ry + P.sh / 2, True)
-                _ellipse_into(p, cx + d / 2, cy, ix + abs(d) / 2, iy, False)
-                self.add(p)
-                return cx, cy, rx, ry
-            hole = ellipse(cx + d / 2, cy, ix + abs(d) / 2, iy)
-            self.add(minus(ellipse(cx, cy, rx + P.sv / 2, ry + P.sh / 2), hole))
+            # The outer edge is the o oval. The counter is widened by
+            # BOWL_JOIN of the stem toward the stem, so the bowl thins where
+            # it enters the stem and the counter meets the stem edge at two
+            # corners.
+            d = P.sv * BOWL_JOIN * (1 if join == "r" else -1)
+            p = newpath()
+            _ellipse_into(p, cx, cy, rx + P.sv / 2, ry + P.sh / 2, True)
+            _ellipse_into(p, cx + d / 2, cy, rx - P.sv / 2 + abs(d) / 2, ry - P.sh / 2, False)
+            self.add(p)
         else:
             self.add(ring(cx, cy, rx, ry, P.sv, P.sh))
         return cx, cy, rx, ry
@@ -1466,14 +1388,36 @@ class Glyph:
         y0, y1 = (y, y + h) if up else (y - h, y)
         self.add(rrect(x0, y0, x1, y1, P.sr))
 
-    def arch(self, xl, xr, ytop, w=None):
+    def arch(self, xl, xr, ytop, w=None, end=0):
+        """Arch from the stem centered on xl to the stem centered on xr: half
+        an ellipse, pen w on the sides and P.sh at the crown. With end set,
+        the arch stops at that angle (degrees) in a cut square to the stroke
+        (the arm of r).
+
+        The junction rule, for the arch of h m n r and the cup of u: the
+        curve is a whole stroke of one thickness that starts on the stem's
+        own center line. Its inner edge leaves the stem edge on a tangent.
+        Its outer edge crosses the stem and comes out through the stem's
+        side, below the stem's square end, at a plain corner. Nothing is
+        added in that corner: no fillet, no blend. The bowl of a b d g p q
+        keeps the outer half of the rule and not the inner half: its counter
+        runs into the stem (see bowl())."""
         P = self.P
         w = P.sv if w is None else w
         rx = (xr - xl) / 2
         ry = rx * P.arch_k
         cy = ytop - P.sh / 2 - ry
-        self.add(arc((xl + xr) / 2, cy, rx, ry, 0, 180, w, P.sh))
+        self.add(arc((xl + xr) / 2, cy, rx, ry, end, 180, w, P.sh, ends=(bool(end), False)))
         return cy
+
+    def n_arch(self, xl, end=0):
+        """The one arch of h, m, n and r: it leaves the stem centered on xl,
+        spans the n counter (P.cn), and tops out half an overshoot above the
+        x-height. Returns the center of the stem it lands on and the height
+        where it meets that stem."""
+        P = self.P
+        xr = xl + P.sv + P.cn
+        return xr, self.arch(xl, xr, P.xh + P.o / 2, end=end)
 
     def cup(self, xl, xr, ybot):
         P = self.P
@@ -1539,13 +1483,30 @@ def _b(g, P):
 
 @glyph("c", 0x63)
 def _c(g, P):
-    # Both ends are cut across the stroke, as on r, f, and t. No added serif.
-    w = P.ow * 0.92 * P.mono_round
+    # The o, open on the right. Both ends are cut across the stroke, as on r,
+    # f, and t. No added serif. The lower end is the lower end of e
+    # (round_close): the same angle and the same cut. The upper end comes
+    # round further than in 1.000 (C_UPPER), so the upper arm is not short
+    # beside the longer lower one.
+    w = P.rw
     rx, ry = (w - P.sv) / 2, (P.xh + 2 * P.o - P.sh) / 2
     cx, cy = w / 2, P.xh / 2
-    a = 46 + P.aperture
-    g.add(arc(cx, cy, rx, ry, a, 360 - a, P.sv, P.sh))
+    a = C_UPPER + P.aperture
+    lo = round_close(P)
+    g.add(arc(cx, cy, rx, ry, a, 360 - lo, P.sv, P.sh))
+    # The right side is spaced as if the lower end stopped at its 1.000
+    # angle, as on e.
+    g.space_ref = vnorm(arc(cx, cy, rx, ry, a, 360 - (46 + P.aperture), P.sv, P.sh))
     g.rs, g.ax = "o", w / 2
+
+
+C_UPPER = 40   # c: degrees above the horizontal where the upper terminal ends, before P.aperture
+
+
+def round_close(P):
+    """Degrees below the horizontal where the lower terminal of c and e ends.
+    Bold opens wider so the counter stays clear."""
+    return wt(P, 38, 46) + P.aperture - CLEAN_E_CLOSE
 
 
 @glyph("d", 0x64)
@@ -1563,44 +1524,49 @@ def _d(g, P):
 
 @glyph("e", 0x65)
 def _e(g, P):
-    w = P.ow * 0.96 * P.mono_round
-    rx, ry = (w - P.sv) / 2, (P.xh + 2 * P.o - P.sh) / 2
+    # The o with a crossbar, open below it on the right: the bowl is the o
+    # ring at every weight, and the lower terminal is the lower terminal of c
+    # (round_close), a plain cut across the stroke as on r, f, and t.
+    w = P.rw
+    sh = P.sh
+    rx, ry = (w - P.sv) / 2, (P.xh + 2 * P.o - sh) / 2
     cy = P.xh / 2
     cx = w / 2
-    # Lower terminal: a plain cut across the stroke, as on r, f, and t.
-    # Bold opens wider so the counter stays clear.
-    a = wt(P, 38, 46) + P.aperture
-    # Bold: the bowl is thinner at top and bottom and the crossbar is thinner,
-    # so the eye stays open. The bar keeps its center, so the aperture below
-    # it gets wider, not narrower.
-    sh = P.sh * wt(P, 1.0, E_BOLD_SH)
+    a = round_close(P)
+    # Bold: the crossbar is thinner, so the eye stays open. The bar keeps its
+    # center.
     sb = P.sb * wt(P, 1.0, E_BOLD_SB)
-    ry = (P.xh + 2 * P.o - sh) / 2
     yb = cy - sb / 2
     g.add(arc(cx, cy, rx, ry, 0, 360 - a, P.sv, sh))
     # Right side of the bowl ends flush with the underside of the crossbar.
-    if VAR:
-        g.add(ring_band(cx, cy, rx, ry, P.sv, sh, yb, cy + 1))
-    else:
-        g.add(clip(ring(cx, cy, rx, ry, P.sv, sh), yb, cy + 1, cx, w + 50))
-    # The crossbar stops at the inner edge of the bowl.
-    g.add(rect(P.sv * 0.5, yb, w - P.sv, cy + sb / 2))
+    band = ring_band(cx, cy, rx, ry, P.sv, sh, yb, cy + 1)
+    g.add(band)
+    # The crossbar runs E_BAR_IN past the inner edge of the bowl, into the ink
+    # of the bowl, so no hairline opens between the two where the coordinates
+    # round apart (ae: the e stands at a fraction of a unit).
+    bar = rect(P.sv * 0.5, yb, w - P.sv + E_BAR_IN, cy + sb / 2)
+    g.add(bar)
+    # The right side is spaced as if the lower terminal ended at its 1.000
+    # angle (CLEAN_E_CLOSE degrees sooner), so the longer terminal does not
+    # open the space after e.
+    ref = arc(cx, cy, rx, ry, 0, 360 - a - CLEAN_E_CLOSE, P.sv, sh)
+    g.space_ref = vcat([vnorm(q) for q in (ref, band, bar)])
     g.ax = w / 2
 
 
-E_BOLD_SH = 0.80   # Bold e: top and bottom of the bowl, relative to P.sh
 E_BOLD_SB = 0.84   # Bold e: crossbar, relative to P.sb
+E_BAR_IN = 2       # e: the crossbar ends this far inside the ink of the bowl
 
 
 @glyph("f", 0x66)
 def _f(g, P):
     sv = P.sv
-    bl, br = (P.mono_bar, P.mono_bar) if P.mono else (sv * 0.8, sv * 1.05)
+    bl, br = su(P, 0.8), sv * 1.05
     xs = sv / 2 + bl
     R = rad(P, 1.3)
     ry = R * 0.92
     cy = P.asc - P.sh / 2 - ry
-    g.stem(xs, 0, cy, bot="B", eb=P.mono_foot * 0.8 if P.mono else None)
+    g.stem(xs, 0, cy, bot="B")
     g.add(arc(xs + R, cy, R, ry, 52, 180, sv, P.sh))
     g.add(rect(xs - sv / 2 - bl, P.xh - P.sb, xs + sv / 2 + br, P.xh))
     g.ls = g.rs = "d"
@@ -1622,9 +1588,9 @@ def _g(g, P):
 
 @glyph("h", 0x68)
 def _h(g, P):
-    xl, xr = P.sv / 2, P.nw - P.sv / 2
+    xl = P.sv / 2
     g.stem(xl, 0, P.asc, top="L", bot="B")
-    cy = g.arch(xl, xr, P.xh + P.o / 2)
+    xr, cy = g.n_arch(xl)
     if P.exit:
         g.flick(xr, cy)
     else:
@@ -1634,12 +1600,7 @@ def _h(g, P):
 
 def _i_stem(g, P):
     xs = P.sv / 2
-    if P.mono and P.exit:
-        g.flick(xs, P.xh)
-        g.serif(xs, P.xh, "L", ext=P.mono_top, at_top=True)
-    elif P.mono:
-        g.stem(xs, 0, P.xh, top="L", bot=None if P.plain_foot else "B", et=P.mono_top, eb=P.mono_foot)
-    elif P.exit:
+    if P.exit:
         g.flick(xs, P.xh)
         g.serif(xs, P.xh, "L", at_top=True)
     else:
@@ -1664,20 +1625,23 @@ def _j(g, P):
     rj = rad(P, 1.4)
     ry = -P.desc * 0.42
     cy = P.desc + ry + P.sh / 2
-    g.stem(0, cy, P.xh, top="L", et=P.mono_top if P.mono else None)
-    g.add(arc(-rj, cy, rj, ry, 198, 360, sv, P.sh))
-    g.add(dot(0, P.xh + P.dot_gap + P.dot_r, P.dot_r))
+    # The stem is drawn around x = 0. With an odd stem width its center
+    # moves half a unit, so its edges stand on whole units as on i.
+    x0 = sv / 2 - su(P, 0.5)
+    g.stem(x0, cy, P.xh, top="L")
+    g.add(arc(x0 - rj, cy, rj, ry, 198, 360, sv, P.sh))
+    g.add(dot(x0, P.xh + P.dot_gap + P.dot_r, P.dot_r))
     # The stem is spaced like a stem. The hook hangs into the left
     # sidebearing, under the letter before (kern_feature keeps it clear).
-    g.lref = -sv / 2
+    g.lref = x0 - sv / 2
     g.overhang = True
-    g.rref, g.ls, g.rs, g.ax = sv / 2, "d", "s", 0
+    g.rref, g.ls, g.rs, g.ax = x0 + sv / 2, "d", "s", x0
 
 
 @glyph("k", 0x6B)
 def _k(g, P):
     sv = P.sv
-    kw = cl(P, P.nw * 0.94)
+    kw = P.nw * 0.94
     w = sv * 0.9
     g.stem(sv / 2, 0, P.asc, top="L", bot="B")
     jx, jy = sv * 0.55, P.xh * 0.30
@@ -1693,76 +1657,33 @@ def _k(g, P):
 @glyph("l", 0x6C)
 def _l(g, P):
     # Locked form: top serif and full foot serif in every family.
-    et = P.mono_top if P.mono else P.sl * 1.25
-    eb = P.mono_foot if P.mono else P.sl * 1.45
+    et = P.sl * 1.25
+    eb = P.sl * 1.45
     g.stem(P.sv / 2, 0, P.asc, top="L", bot="B", et=et, eb=eb, th=P.st * 1.15)
     g.lref, g.rref, g.ls, g.rs, g.ax = 0, P.sv, "s", "s", P.sv / 2
 
 
 @glyph("m", 0x6D)
 def _m(g, P):
-    sv = P.sv
-    if P.mono:
-        # The outer stems keep full weight. The middle stem and the arches are
-        # MONO_INNER of a stem, so the two counters stay open in the narrow
-        # cell: each counter is at least one stem wide. The mid-height ink
-        # spans MONO_M of lcmax, or the widest body the cell allows, whichever
-        # is less, and grows only as far as the counters need.
-        w, wi = sv, sv * MONO_INNER
-        cm = (min(P.maxbody - 2 * P.sl, P.lcmax * MONO_M) - 2 * w - wi) / 2
-        cm = min(max(cm, sv * 1.05), (P.maxbody - 2 * P.sl - 2 * w - wi) / 2)
-    else:
-        w = wi = sv
-        cm = P.cn * 0.8
-    x1 = w / 2
-    x2 = x1 + (w + wi) / 2 + cm
-    x3 = x2 + (w + wi) / 2 + cm
-    top = P.xh + P.o / 2
-    g.stem(x1, 0, P.xh, top="L", bot="L" if P.mono else "B", w=w)
-    cy = g.arch(x1, x2, top, wi)
-    if P.mono:
-        # The second arch thins from the full outer stem at its right foot to
-        # the inner weight at its crown, so its outer side runs into the
-        # stem with no step.
-        rx = (x3 - x2) / 2
-        ry = rx * P.arch_k
-        cen = ell_pts((x2 + x3) / 2, cy, rx, ry, 0, 180, 90)
-        ws = []
-        for k, q in enumerate(cen):
-            a = 180.0 * k / (len(cen) - 1)
-            u = min(1.0, a / 90.0)
-            u = u * u * (3 - 2 * u)
-            d = _v_sub(cen[min(k + 1, len(cen) - 1)], cen[max(k - 1, 0)])
-            ws.append(pen_width(w + (wi - w) * u, P.sh)(*d))
-        # Each end runs one unit on along its vertical tangent, inside the
-        # stem below it, so both end cuts are exactly level.
-        cen = [(x3, cy - 1)] + cen + [(x2, cy - 1)]
-        ws = [ws[0]] + ws + [ws[-1]]
-        g.add(stroke(cen, ws))
-    else:
-        g.arch(x2, x3, top, wi)
-    if P.mono and not VAR:
-        # The narrow arch leaves the flat top of the stem only a few units
-        # below its crown, at a shallow angle. A fillet runs the stem top
-        # into the arch on a tangent, so the shoulder has no kink.
-        rx = (x2 - x1) / 2
-        ry = rx * P.arch_k
-        fil, _, _ = corner_fill(line_edge((x1 + w, P.xh), (x1 - w / 2, P.xh)),
-                                ell_edge((x1 + x2) / 2, cy, rx + wi / 2, ry + P.sh / 2, 175, 92), P.sv * 0.8)
-        g.add(fil)
-    g.stem(x2, 0, cy, bot=None if P.mono else "B", w=wi, eb=P.sl * 0.8)
+    # Two n arches on three stems: each arch is the arch of n and h, so m
+    # lies exactly on n (its left half, and its right half moved over).
+    x1 = P.sv / 2
+    g.stem(x1, 0, P.xh, top="L", bot="B")
+    x2, cy = g.n_arch(x1)
+    x3, _ = g.n_arch(x2)
+    g.stem(x2, 0, cy, bot="B")
     if P.exit:
-        g.flick(x3, cy, w)
+        g.flick(x3, cy)
     else:
-        g.stem(x3, 0, cy, bot="R" if P.mono else "B", w=w)
-    g.lref, g.rref, g.ls, g.rs, g.ax = 0, x3 + w / 2, "s", "s", x2
+        g.stem(x3, 0, cy, bot="B")
+    g.lref, g.rref, g.ls, g.rs, g.ax = 0, x3 + P.sv / 2, "s", "s", x2
 
 
 @glyph("n", 0x6E)
 def _n(g, P):
-    xl, xr = P.sv / 2, P.nw - P.sv / 2
+    xl = P.sv / 2
     g.stem(xl, 0, P.xh, top="L", bot="B")
-    cy = g.arch(xl, xr, P.xh + P.o / 2)
+    xr, cy = g.n_arch(xl)
     if P.exit:
         g.flick(xr, cy)
     else:
@@ -1772,7 +1693,7 @@ def _n(g, P):
 
 @glyph("o", 0x6F)
 def _o(g, P):
-    cx, *_ = g.bowl(0, P.ow * P.mono_round)
+    cx, *_ = g.bowl(0, P.rw)
     g.ax = cx
 
 
@@ -1789,25 +1710,40 @@ def _q(g, P):
     bw = P.bw
     cx, *_ = g.bowl(0, bw, join="r")
     xs = bw - P.sv / 2
-    R = rad(P, 1.15)
-    cy = P.desc + R + P.sh / 2
+    # The tail is q's own: it turns on the 1.000 radius (Q_TAIL_R) and runs
+    # on until it reaches as far past the stem as in 1.000 (Q_TAIL_LIFT). It
+    # is longer than the exit strokes and the foot of t, so q keeps a tail
+    # that shows at small sizes. It is drawn as they are (turn()): one
+    # thickness, a square end, the lowest ink on the descender line.
+    cy, _ = g.turn(xs, P.desc, R=rad(P, Q_TAIL_R), lift=Q_TAIL_LIFT)
     g.add(rect(xs - P.sv / 2, cy, xs + P.sv / 2, P.xh))
-    g.add(arc(xs + R, cy, R, R, 180, 305, P.sv, P.sh))
     g.rref, g.rs, g.ax = bw, "s", cx
     g.overhang = True
+
+
+Q_TAIL_R = 1.15    # tail of q: centerline radius, as rad(P, Q_TAIL_R). The 1.000 radius.
+Q_TAIL_LIFT = 37   # tail of q: degrees it runs on past its bottom. 1.000 stopped at 35 with a cut that
+                   # was not square. With the square cut, 37 gives the 1.000 reach past the stem
+                   # within 2 units (Primary 129 and 158, Infant 139 and 170; 1.000: 128, 159, 137, 170).
 
 
 @glyph("r", 0x72)
 def _r(g, P):
     sv = P.sv
     xs = sv / 2
-    eb = (P.sl, P.mono_foot) if P.mono else (P.sl, P.sl * 1.1)
-    g.stem(xs, 0, P.xh, top="L", bot="B", eb=eb)
-    rr = rad(P, 1.9 if P.mono else 1.55)
-    ry = rr * 0.92
-    cy = P.xh + P.o / 2 - P.sh / 2 - ry
-    g.add(arc(xs + rr, cy, rr, ry, 64, 180, sv, P.sh))
-    g.lref, g.ls, g.rs, g.ax = 0, "s", "d", xs + rr * 0.5
+    # The stem, its top serif, and the junction are those of n. The foot
+    # serif is the one of 1.000: a tenth longer on the right than on the
+    # left, so the foot stands under the arm.
+    g.stem(xs, 0, P.xh, top="L", bot="B", eb=(P.sl, P.sl * R_FOOT_RIGHT))
+    # The arm is the arch of n, h and m, cut at CLEAN_R_ARM_END square to the
+    # stroke: r lies exactly on n from the stem to the end of the arm.
+    xr, _ = g.n_arch(xs, end=CLEAN_R_ARM_END)
+    rx = (xr - xs) / 2
+    xe = xs + rx + rx * math.cos(math.radians(CLEAN_R_ARM_END))
+    g.lref, g.ls, g.rs, g.ax = 0, "s", "d", xe / 2
+
+
+R_FOOT_RIGHT = 1.1   # r: right side of the foot serif, relative to P.sl (the 1.000 value)
 
 
 def _s_shape(g, P, height, width, overshoot, scale=1.0):
@@ -1825,10 +1761,12 @@ def _s_shape(g, P, height, width, overshoot, scale=1.0):
     # r, f, and t. No added serif.
     # Variable build: a fixed number of centerline points, so both masters
     # have the same points and the stroke breaks at the same places.
-    pu = ell_pts(cx, cyu, rxu, ryu, 36 + P.aperture, tu, S_RUN_N if VAR else None)
+    a_s = 36 + P.aperture
+    pu = ell_pts(cx, cyu, rxu, ryu, a_s, tu, S_RUN_N)
     # Bold: the lower terminal stops earlier, so its cut does not run out into
     # a long, pointed flag at the lower left.
-    pl = ell_pts(cx, cyl, rxl, ryl, tl, -148 - P.aperture + wt(P, 0, S_BOLD_TRIM), S_RUN_N if VAR else None)
+    a_e = -148 - P.aperture + wt(P, 0, S_BOLD_TRIM)
+    pl = ell_pts(cx, cyl, rxl, ryl, tl, a_e, S_RUN_N)
     a, b = math.radians(tu), math.radians(tl)
     d0 = (-rxu * math.sin(a), ryu * math.cos(a))
     d3 = (rxl * math.sin(b), -ryl * math.cos(b))
@@ -1837,17 +1775,23 @@ def _s_shape(g, P, height, width, overshoot, scale=1.0):
     p0, p3 = pu[-1], pl[0]
     spine = bez_pts(p0, (p0[0] + d0[0] / L0 * k, p0[1] + d0[1] / L0 * k),
                     (p3[0] - d3[0] / L3 * k, p3[1] - d3[1] / L3 * k), p3)
-    if VAR:
-        # Each bowl breaks into three runs and the spine into two, each run one
-        # cubic (stroke(fixed=True)), so the masters split the outline at the
-        # same places and the middle weights have no bumps.
-        nu, ns, nl = len(pu) - 1, len(spine) - 1, len(pl) - 1
-        R = S_BOWL_RUNS
-        brk = ([nu * k // R for k in range(1, R)] + [nu, nu + ns // 2, nu + ns]
-               + [nu + ns + nl * k // R for k in range(1, R)])
-        g.add(stroke(pu[:-1] + spine + pl[1:], pen_width(sv, sh), smooth=brk, fixed=True))
-    else:
-        g.add(stroke(pu[:-1] + spine + pl[1:], pen_width(sv, sh)))
+    # Each bowl breaks into three runs and the spine into two, each run one
+    # cubic (stroke(fixed=True)), so the masters split the outline at the
+    # same places and the middle weights have no bumps.
+    nu, ns, nl = len(pu) - 1, len(spine) - 1, len(pl) - 1
+    R = S_BOWL_RUNS
+    # The top of the upper bowl and the bottom of the lower bowl are run
+    # breaks. The centerline point nearest each one moves onto it, so each
+    # side of the stroke has an on-curve point with a level tangent at its
+    # highest and lowest place, and the hinting sees the top and the bottom
+    # of s S $ as it sees those of o and O.
+    iu = min(range(1, nu), key=lambda i: abs(pu[i][0] - cx))
+    il = min(range(1, nl), key=lambda i: abs(pl[i][0] - cx))
+    pu[iu] = (cx, cyu + ryu)
+    pl[il] = (cx, cyl - ryl)
+    brk = ([iu, nu * 2 // R] + [nu, nu + ns // 2, nu + ns]
+           + [nu + ns + nl // R, nu + ns + il])
+    g.add(stroke(pu[:-1] + spine + pl[1:], pen_width(sv, sh), smooth=brk, fixed=True))
     g.ax = cx
 
 
@@ -1858,20 +1802,17 @@ S_BOWL_RUNS = 3    # variable build: single-cubic runs on each bowl of s S $
 
 @glyph("s", 0x73)
 def _s(g, P):
-    # s keeps its proportional width in the Even fonts: at mid-height it is
-    # only the spine, so it never crowds a neighbour.
     _s_shape(g, P, P.xh, P.ow * 0.80, P.o)
 
 
 @glyph("t", 0x74)
 def _t(g, P):
     sv = P.sv
-    bl, br = (P.mono_bar, P.mono_bar) if P.mono else (sv * 0.75, sv * 1.1)
+    bl, br = su(P, 0.75), sv * 1.1
     xs = sv / 2 + bl
-    R = rad(P, 1.15)
-    cy = R + P.sh / 2 - P.o / 2
+    # The foot is the turn of the exit strokes (turn()).
+    cy, _ = g.turn(xs, -P.o / 2)
     g.add(rect(xs - sv / 2, cy, xs + sv / 2, P.xh + P.t_rise))
-    g.add(arc(xs + R, cy, R, R, 180, 292, sv, P.sh))
     g.add(rect(xs - sv / 2 - bl, P.xh - P.sb, xs + sv / 2 + br, P.xh))
     g.ls = g.rs = "d"
     g.ax = xs
@@ -1905,14 +1846,12 @@ def _v_shape(g, P, height, width, serif=True):
 
 @glyph("v", 0x76)
 def _v(g, P):
-    _v_shape(g, P, P.xh, cl(P, P.ow * 1.0))
+    _v_shape(g, P, P.xh, P.ow * 1.0)
 
 
 def _w_shape(g, P, height, width):
     w = P.sv * 0.84
-    # Even fonts: the two middle diagonals are thinner, so the three counters
-    # of the narrow w and W stay open.
-    wi = w * (MONO_INNER_W if P.mono else 1.0)
+    wi = w
     hw = hwidth(0, height, width * 0.25, 0, w)
     a = hw / 2
     xs = [a, width * 0.27, width / 2, width * 0.73, width - a]
@@ -1939,8 +1878,6 @@ def _w_shape(g, P, height, width):
 @glyph("w", 0x77)
 def _w(g, P):
     ww = P.ow * 1.42
-    if P.mono:
-        ww = min(cl(P, ww), P.lcmax * MONO_W)
     _w_shape(g, P, P.xh, ww)
 
 
@@ -1960,12 +1897,12 @@ def _x_shape(g, P, height, width):
 
 @glyph("x", 0x78)
 def _x(g, P):
-    _x_shape(g, P, P.xh, cl(P, P.ow * 0.96))
+    _x_shape(g, P, P.xh, P.ow * 0.96)
 
 
 @glyph("y", 0x79)
 def _y(g, P):
-    yw = cl(P, P.ow * 1.0)
+    yw = P.ow * 1.0
     w = P.sv * 0.92
     xb = yw * 0.16
     hw = hwidth(yw, P.xh, xb, P.desc, w)
@@ -1994,7 +1931,7 @@ def _z_shape(g, P, height, width):
 
 @glyph("z", 0x7A)
 def _z(g, P):
-    _z_shape(g, P, P.xh, cl(P, P.ow * 0.86))
+    _z_shape(g, P, P.xh, P.ow * 0.86)
 
 
 # Book-style a (ss01). Same code point; the default stays single-story.
@@ -2007,11 +1944,20 @@ def _a_book(g, P):
     rh = (w - sv) / 2 * 0.95
     ryh = rh * 0.78
     cyh = P.xh + P.o - sh / 2 - ryh
-    g.add(arc(xs - rh, cyh, rh, ryh, 0, 152, sv, sh))
+    # The hook ends in the same square cut at every weight. Bold stops it
+    # sooner, by the degrees that open every round letter (P.aperture), so
+    # the opening under the hook stays as wide as in 1.000.
+    g.add(arc(xs - rh, cyh, rh, ryh, 0, 152 - (P.aperture - 4), sv, sh))
     yb = P.xh * 0.6
-    # Heavier weights: the bowl stops short of the stem's right edge, so its
-    # outer curve meets the stem well above the foot, at a clear corner.
-    g.bowl(0, w - (sv - P.svr) * 1.1, -P.o, yb, join="r")
+    # The bowl reaches the stem's right edge at every weight, and its
+    # counter runs BOWL_JOIN of the stem into the stem (see bowl()). The
+    # bowl gets thinner where it enters the stem, and the counter meets the
+    # stem edge at two corners, so the ink beside the counter is less than
+    # the stem. Infant: the stem ends flat on the baseline, so the heavier
+    # weights lose the overshoot under this small bowl. Its outer curve
+    # then meets the stem above the foot at a plain corner and does not
+    # pass under the stem.
+    g.bowl(0, w, -P.o if P.exit else -wt(P, P.o, 0), yb, join="r")
     if P.exit:
         g.flick(xs, cyh)
     else:
@@ -2026,7 +1972,7 @@ def _a_book(g, P):
 @glyph("A", 0x41)
 def _A(g, P):
     C = P.cap
-    aw = cl(P, cw(P, C * 0.92, 2))
+    aw = cw(P, C * 0.92, 2)
     w = P.sv * 0.95
     hw = hwidth(0, 0, aw / 2, C, w)
     a = hw / 2
@@ -2045,7 +1991,7 @@ def _A(g, P):
 @glyph("B", 0x42)
 def _B(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    bw = cl(P, cw(P, C * 0.66, 1.5))
+    bw = cw(P, C * 0.66, 1.5)
     ym = C * 0.54
     g.stem(sv / 2, 0, C, top="L", bot="L")
     bu = bw * 0.92
@@ -2064,7 +2010,7 @@ def _B(g, P):
 @glyph("C", 0x43)
 def _C(g, P):
     C = P.cap
-    cw_ = clr(P, cw(P, (C + 2 * P.o) * 0.92, 1.5))
+    cw_ = cap_round_w(P)       # the O, open on the right
     rx, ry = (cw_ - P.sv) / 2, (C + 2 * P.o - P.sh) / 2
     cx, cy = cw_ / 2, C / 2
     a = 44 + P.aperture
@@ -2075,7 +2021,7 @@ def _C(g, P):
 @glyph("D", 0x44)
 def _D(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    dw = cl(P, cw(P, C * 0.84, 2))
+    dw = cw(P, C * 0.84, 2)
     g.stem(sv / 2, 0, C, top="L", bot="L")
     xb = sv + (dw - sv) * 0.22
     g.add(rect(0, C - sh, xb + 10, C))
@@ -2087,7 +2033,7 @@ def _D(g, P):
 @glyph("E", 0x45)
 def _E(g, P):
     C = P.cap
-    ew = cl(P, cw(P, C * 0.58, 1))
+    ew = cw(P, C * 0.58, 1)
     g.stem(P.sv / 2, 0, C, top="L", bot="L")
     g.add(rect(0, C - P.sb, ew, C))
     ym = C * 0.51
@@ -2101,7 +2047,7 @@ def _E(g, P):
 @glyph("F", 0x46)
 def _F(g, P):
     C = P.cap
-    fw = cl(P, cw(P, C * 0.56, 1))
+    fw = cw(P, C * 0.56, 1)
     g.stem(P.sv / 2, 0, C, top="L", bot="B")
     g.add(rect(0, C - P.sb, fw, C))
     g.beak(fw, C, "r", False)
@@ -2113,34 +2059,30 @@ def _F(g, P):
 @glyph("G", 0x47)
 def _G(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    gw = clr(P, cw(P, (C + 2 * P.o) * 0.92, 1.5))
+    gw = cap_round_w(P)        # the O, with the C's upper terminal
     cx, cy = gw / 2, C / 2
     rx, ry = (gw - sv) / 2, (C + 2 * P.o - sh) / 2
     a = 44 + P.aperture
     g.add(arc(cx, cy, rx, ry, a, 360, sv, sh))
     # The bar stops at the outer edge of the bowl.
-    if VAR:
-        # The bar's right end follows the outer edge of the bowl.
-        ox, oy = rx + sv / 2, ry + sh / 2
-        xl, ylo = cx + rx * 0.08, cy - P.sb
-        a = math.asin(max(-1.0, (ylo - cy) / oy))
-        p = VPath()
-        p.moveTo(xl, ylo)
-        p.lineTo(*_pt(cx, cy, ox, oy, a))
-        _arc_to(p, cx, cy, ox, oy, a, 0)
-        p.lineTo(xl, cy)
-        p.close()
-        g.add(p)
-    else:
-        g.add(pathops.op(rect(cx + rx * 0.08, cy - P.sb, gw, cy), ellipse(cx, cy, rx + sv / 2, ry + sh / 2),
-                         pathops.PathOp.INTERSECTION, fix_winding=True, keep_starting_points=False))
+    # The bar's right end follows the outer edge of the bowl.
+    ox, oy = rx + sv / 2, ry + sh / 2
+    xl, ylo = cx + rx * 0.08, cy - P.sb
+    a = math.asin(max(-1.0, (ylo - cy) / oy))
+    p = VPath()
+    p.moveTo(xl, ylo)
+    p.lineTo(*_pt(cx, cy, ox, oy, a))
+    _arc_to(p, cx, cy, ox, oy, a, 0)
+    p.lineTo(xl, cy)
+    p.close()
+    g.add(p)
     g.ax = cx
 
 
 @glyph("H", 0x48)
 def _H(g, P):
     C = P.cap
-    hw = cl(P, cw(P, C * 0.80, 2))
+    hw = cw(P, C * 0.80, 2)
     vs = P.sv
     g.stem(vs / 2, 0, C, top="B", bot="B", w=vs)
     g.stem(hw - vs / 2, 0, C, top="B", bot="B", w=vs)
@@ -2151,7 +2093,7 @@ def _H(g, P):
 @glyph("I", 0x49)
 def _I(g, P):
     # Locked form: full crossbars top and bottom in every family.
-    e = P.mono_I if P.mono else P.sv * 0.90
+    e = P.sv * 0.90
     g.stem(e + P.sv / 2, 0, P.cap, top="B", bot="B", et=e, eb=e, th=P.st * 1.30)
     g.ls = g.rs = "x"
     g.ax = e + P.sv / 2
@@ -2160,7 +2102,7 @@ def _I(g, P):
 @glyph("J", 0x4A)
 def _J(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    jw = cl(P, cw(P, C * 0.56, 1))
+    jw = cw(P, C * 0.56, 1)
     xs = jw - sv / 2
     rj = (jw - sv) / 2 * 0.98
     ry = C * 0.22
@@ -2173,7 +2115,7 @@ def _J(g, P):
 @glyph("K", 0x4B)
 def _K(g, P):
     C, sv = P.cap, P.sv
-    kw = cl(P, cw(P, C * 0.80, 2))
+    kw = cw(P, C * 0.80, 2)
     w = sv * 0.92
     g.stem(sv / 2, 0, C, top="B", bot="B")
     jx, jy = sv * 0.6, C * 0.34
@@ -2189,7 +2131,7 @@ def _K(g, P):
 @glyph("L", 0x4C)
 def _L(g, P):
     C = P.cap
-    lw = cl(P, cw(P, C * 0.56, 1))
+    lw = cw(P, C * 0.56, 1)
     g.stem(P.sv / 2, 0, C, top="B", bot="L")
     g.add(rect(0, 0, lw, P.sb))
     g.beak(lw, 0, "r", True)
@@ -2199,8 +2141,8 @@ def _L(g, P):
 @glyph("M", 0x4D)
 def _M(g, P):
     C, sv = P.cap, P.sv
-    mw = cl(P, cw(P, C * 0.98, 3))
-    w = P.sh * wt(P, 1.15, 0.95) * (MONO_INNER if P.mono else 1.0)
+    mw = cw(P, C * 0.98, 3)
+    w = P.sh * wt(P, 1.15, 0.95)
     vs = sv
     g.stem(vs / 2, 0, C, top="L", bot="B", w=vs)
     g.stem(mw - vs / 2, 0, C, top="R", bot="B", w=vs)
@@ -2212,7 +2154,7 @@ def _M(g, P):
 @glyph("N", 0x4E)
 def _N(g, P):
     C, sv = P.cap, P.sv
-    nw = cl(P, cw(P, C * 0.80, 2))
+    nw = cw(P, C * 0.80, 2)
     vs = sv * 0.9
     dw = sv * wt(P, 1.0, 0.78)
     g.stem(vs / 2, 0, C, top="L", bot="B", w=vs)
@@ -2224,7 +2166,7 @@ def _N(g, P):
 @glyph("O", 0x4F)
 def _O(g, P):
     C = P.cap
-    ow = clr(P, cw(P, (C + 2 * P.o) * 0.97, 2))
+    ow = cap_round_w(P)
     cx, *_ = g.bowl(0, ow, -P.o, C + P.o)
     g.ax = cx
 
@@ -2232,7 +2174,7 @@ def _O(g, P):
 @glyph("P", 0x50)
 def _P(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    pw = cl(P, cw(P, C * 0.66, 1.5))
+    pw = cw(P, C * 0.66, 1.5)
     yb = C * 0.40
     g.stem(sv / 2, 0, C, top="L", bot="B")
     xb = sv + (pw - sv) * 0.30
@@ -2246,7 +2188,7 @@ def _P(g, P):
 @glyph("Q", 0x51)
 def _Q(g, P):
     C = P.cap
-    qw = clr(P, cw(P, (C + 2 * P.o) * 0.97, 2))
+    qw = cap_round_w(P)
     cx, cy, rx, ry = g.bowl(0, qw, -P.o, C + P.o)
     tw = P.sv * 0.9
     x1, y1 = cx + rx * 1.0, -C * 0.10
@@ -2258,7 +2200,7 @@ def _Q(g, P):
 @glyph("R", 0x52)
 def _R(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    rw = cl(P, cw(P, C * 0.72, 1.5))
+    rw = cw(P, C * 0.72, 1.5)
     pw = rw * 0.9
     yb = C * 0.42
     g.stem(sv / 2, 0, C, top="L", bot="B")
@@ -2275,13 +2217,13 @@ def _R(g, P):
 
 @glyph("S", 0x53)
 def _S(g, P):
-    _s_shape(g, P, P.cap, clr(P, cw(P, P.cap * 0.64, 1)), P.o)
+    _s_shape(g, P, P.cap, cw(P, P.cap * 0.64, 1), P.o)
 
 
 @glyph("T", 0x54)
 def _T(g, P):
     C = P.cap
-    tw = cl(P, cw(P, C * 0.74, 1))
+    tw = cw(P, C * 0.74, 1)
     g.add(rect(0, C - P.sb, tw, C))
     g.beak(0, C, "l", False)
     g.beak(tw, C, "r", False)
@@ -2293,7 +2235,7 @@ def _T(g, P):
 @glyph("U", 0x55)
 def _U(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    uw = cl(P, cw(P, C * 0.80, 2))
+    uw = cw(P, C * 0.80, 2)
     xl, xr = sv / 2, uw - sv / 2
     rx = (xr - xl) / 2
     ry = rx * 0.98
@@ -2306,33 +2248,36 @@ def _U(g, P):
 
 @glyph("V", 0x56)
 def _V(g, P):
-    _v_shape(g, P, P.cap, cl(P, cw(P, P.cap * 0.88, 2)))
+    _v_shape(g, P, P.cap, cw(P, P.cap * 0.88, 2))
 
 
 @glyph("W", 0x57)
 def _W(g, P):
-    _w_shape(g, P, P.cap, cl(P, cw(P, P.cap * 1.24, 3)))
+    _w_shape(g, P, P.cap, cw(P, P.cap * 1.24, 3))
 
 
 @glyph("X", 0x58)
 def _X(g, P):
-    _x_shape(g, P, P.cap, cl(P, cw(P, P.cap * 0.84, 2)))
+    _x_shape(g, P, P.cap, cw(P, P.cap * 0.84, 2))
 
 
 @glyph("Y", 0x59)
 def _Y(g, P):
     C, sv = P.cap, P.sv
-    yw = cl(P, cw(P, C * 0.86, 2))
+    yw = cw(P, C * 0.86, 2)
     w = sv * 0.92
     ym = C * 0.42
     hw = hwidth(0, C, yw / 2, ym, w)
     a = hw / 2
-    g.diag(a, C, yw / 2, ym, w, ym, C)
-    g.diag(yw - a, C, yw / 2, ym, w, ym, C)
-    # Even fonts: the stem is exactly as wide as the arms where they meet it,
-    # so each stem side runs straight up into an arm with no ledge (a ledge
-    # of a unit or two turns into a side that leans by one unit).
-    g.stem(yw / 2, 0, ym + hw * 0.3, bot="B", w=hw if P.mono else None)
+    # The two arms together are wider than the stem where they meet (hx, the
+    # horizontal width of an arm, against sv). Each arm runs on below the
+    # fork until its outer edge reaches the side of the stem, and is cut on
+    # the stem's far side, so the arm runs into the stem with no ledge.
+    hx = hwidth(a, C, yw / 2, ym, w)
+    ys = ym - max(0.0, (hx - sv) / 2) * (C - ym) / (yw / 2 - a)
+    g.diag(a, C, yw / 2, ym, w, ys, C, x1=yw / 2 + sv / 2)
+    g.diag(yw - a, C, yw / 2, ym, w, ys, C, x0=yw / 2 - sv / 2)
+    g.stem(yw / 2, 0, ym + hw * 0.3, bot="B")
     e = P.sl * 0.7
     g.slab(a, C, hw, e)
     g.slab(yw - a, C, hw, e)
@@ -2342,7 +2287,7 @@ def _Y(g, P):
 
 @glyph("Z", 0x5A)
 def _Z(g, P):
-    _z_shape(g, P, P.cap, cl(P, cw(P, P.cap * 0.74, 1)))
+    _z_shape(g, P, P.cap, cw(P, P.cap * 0.74, 1))
 
 
 # --------------------------------------------------------------------------
@@ -2350,8 +2295,10 @@ def _Z(g, P):
 # --------------------------------------------------------------------------
 
 def _fbw(P):
-    # The Even fonts use the proportional figures, centered in the cell.
-    return P.figw * 0.74
+    # Width of the figure body inside the tabular advance: a whole unit at
+    # both masters (see params()), so 9 is 6 turned over, point for point.
+    a, b = round(P.figw0 * 0.74), round(P.figw1 * 0.74)
+    return a + (b - a) * P.t
 
 
 def _fig_beak(P):
@@ -2442,15 +2389,16 @@ def _two(g, P):
     Ti = (tx - nrm[0] * w / 2, ty - nrm[1] * w / 2)
     to, ti = tangent(ox, oy, *To), tangent(ix, iy, *Ti)
     a0 = math.radians(162)
+    ao, ai = term_cut(cx, cy, rx, ry, sv, sh, a0)    # the terminal
     pth = newpath()
-    pth.moveTo(*_pt(cx, cy, ox, oy, a0))
-    _arc_to(pth, cx, cy, ox, oy, a0, to)
+    pth.moveTo(*_pt(cx, cy, ox, oy, ao))
+    _arc_to(pth, cx, cy, ox, oy, ao, to)
     po, pi_ = _pt(cx, cy, ox, oy, to), _pt(cx, cy, ix, iy, ti)
     uo, ui = _v_unit(_v_sub(To, po)), _v_unit(_v_sub(Ti, pi_))
     pth.lineTo(To[0] + uo[0] * sv * 2, To[1] + uo[1] * sv * 2)
     pth.lineTo(Ti[0] + ui[0] * sv * 2, Ti[1] + ui[1] * sv * 2)
     pth.lineTo(*pi_)
-    _arc_to(pth, cx, cy, ix, iy, ti, a0)
+    _arc_to(pth, cx, cy, ix, iy, ti, ai)
     pth.close()
     g.addc(union([pth]), 0, C + 100, 0, fbw)
     g.add(rect(0, 0, fbw, P.sb))
@@ -2490,7 +2438,7 @@ def _four(g, P):
     # Variable build: the diagonal is not cut at x = 0, so its left edge runs
     # down to the bar's lower left corner on the same line as the bar's end,
     # with no short vertical piece (the union of the static build hides it).
-    g.addc(seg(ax, ay, bx, by, w, sv, sv), yb, C, -5000 if VAR else 0, fbw)
+    g.addc(seg(ax, ay, bx, by, w, sv, sv), yb, C, -5000, fbw)
     ux, uy = _v_unit((bx - ax, by - ay))
     nx, ny = -uy, ux
     if nx > 0:
@@ -2501,7 +2449,7 @@ def _four(g, P):
         # Variable build: the bar starts FOUR_TUCK units inside the diagonal,
         # so the two contours never share an edge (a shared edge renders a
         # little darker where the coverage of both adds up).
-        return lx + (y - ly) * ux / uy + (FOUR_TUCK if VAR else 0)
+        return lx + (y - ly) * ux / uy + FOUR_TUCK
     bar = newpath()
     bar.moveTo(left_x(yb), yb); bar.lineTo(fbw, yb); bar.lineTo(fbw, yb + P.sb)
     bar.lineTo(left_x(yb + P.sb), yb + P.sb); bar.close()
@@ -2523,45 +2471,9 @@ def _five(g, P):
     # The stem ends where its left edge meets the outer edge of the bowl. The
     # bowl runs on until its outer edge reaches the stem, so nothing sticks out.
     xl = vx - sv / 2
-    ox, oy = rx + sv / 2, ry + sh / 2
+    ox = rx + sv / 2
     t = math.acos((xl - cx) / ox)
-    yl = cy + oy * math.sin(t)
-    if VAR:
-        _five_var(g, P, fbw, cx, cy, rx, ry, vx, t)
-        return
-    body = union([arc(cx, cy, rx, ry, -148, math.degrees(t), sv, sh),
-                  minus(rect(xl, yl, vx + sv / 2, C), ellipse(cx, cy, rx - sv / 2, ry - sh / 2))])
-    # The foot of the stem turns into the bowl the way a pencil does. The end
-    # of the bowl stroke under the stem was a slanted flat cut. Both of its
-    # corners are rounded, and each rounding takes half the cut, so the two
-    # arcs meet on the cut with one tangent: the stem's left edge runs on one
-    # curve into the counter, with no flat facet and no corner.
-    # The open corner where the top of the bowl leaves the stem gets a
-    # fillet only if FIG_SOFT_R is set, as on 9.
-    xr = vx + sv / 2
-    K1 = (xl, yl)
-    K2 = _pt(cx, cy, rx - sv / 2, ry - sh / 2, t)
-    u = _v_unit(_v_sub(K2, K1))
-    half = math.hypot(*_v_sub(K2, K1)) / 2
-    ct = _v_unit((math.sin(t) * (rx - sv / 2), -math.cos(t) * (ry - sh / 2)))   # counter, away from K2
-
-    def r_for(d1, d2):
-        th = math.acos(max(-1.0, min(1.0, d1[0] * d2[0] + d1[1] * d2[1])))
-        return half * math.tan(th / 2)
-    c1, _, _ = corner_fill(line_edge((xl, yl - 30), (xl, yl + sv * 3)),
-                           line_edge((K1[0] - u[0] * 20, K1[1] - u[1] * 20), K2), r_for((0, 1), u))
-    c2, _, _ = corner_fill(line_edge((K2[0] + u[0] * 20, K2[1] + u[1] * 20), K1),
-                           ell_edge(cx, cy, rx - sv / 2, ry - sh / 2, math.degrees(t) + 6, math.degrees(t) - 70),
-                           r_for((-u[0], -u[1]), ct))
-    body = minus(minus(body, c1), c2)
-    if FIG_SOFT_R:
-        crotch, _, _ = corner_fill(line_edge((xr, yl), (xr, C)),
-                                   ell_edge(cx, cy, ox, oy, math.degrees(t) - 0.5, 20), sv * FIG_SOFT_R)
-        body = union([body, crotch])
-    g.add(body)
-    g.add(rect(vx - sv / 2, C - P.sb, fbw * 0.96, C))
-    g.beak(fbw * 0.96, C, "r", False, w=_fig_beak(P))
-    g.tab = True
+    _five_var(g, P, fbw, cx, cy, rx, ry, vx, t)
 
 
 def _pt_ell_dist(q, cx, cy, ax, ay, lo, hi):
@@ -2599,8 +2511,7 @@ def _circle_arc(p, O, r, A, B):
 
 
 def _five_var(g, P, fbw, cx, cy, rx, ry, vx, t):
-    """5 for the variable build: the same shape as the static build, drawn as
-    two contours with no boolean operations. The stem contour carries the
+    """5, drawn as two contours with no boolean operations. The stem contour carries the
     rounded foot: down the left edge, a circle into the middle of the old flat
     cut, a second circle on to the counter, along the counter to the stem's
     right edge, and up. The bowl stops where the counter meets that edge, so
@@ -2635,14 +2546,27 @@ def _five_var(g, P, fbw, cx, cy, rx, ry, vx, t):
     a3 = math.acos(max(-1.0, min(1.0, (xr - cx) / ix)))  # counter meets the stem's right edge
     if not a3 < a2 < t:
         raise SystemExit("five: foot geometry out of order (%.1f %.1f %.1f)" % tuple(map(math.degrees, (a3, a2, t))))
-    g.add(arc(cx, cy, rx, ry, -148, math.degrees(a3), sv, sh))
+    g.add(arc(cx, cy, rx, ry, -148, math.degrees(a3), sv, sh, ends=(True, False)))
     p = VPath()
     p.moveTo(xr, C)
     p.lineTo(xl, C)
     p.lineTo(*T1)
     _circle_arc(p, O1, r1, T1, M)
-    _circle_arc(p, O2, r2, M, T2)
-    _arc_to(p, cx, cy, ix, iy, a2, a3)
+    # The second circle runs straight on to the point where the counter
+    # meets the stem's right edge. It touches the counter 1 to 3 units
+    # before that point (T2). A piece of counter that short, drawn by
+    # itself, becomes a straight line of 3 units when the overlaps are
+    # removed, and the join beside it then pulls the counter out of place.
+    E = (xr, cy + iy * math.sin(a3))
+    _circle_arc(p, O2, r2, M, E)
+    # The last piece ends on that point exactly (the line that closes the
+    # contour is then the stem's right edge, vertical), and it arrives along
+    # the counter's own direction, so the join with the counter of the bowl
+    # is smooth in the masters.
+    _, c1, c2, e = p._cur[-1]
+    arm = math.hypot(e[0] - c2[0], e[1] - c2[1])
+    te = _v_unit((ix * math.sin(a3), -iy * math.cos(a3)))
+    p._cur[-1] = ("C", c1, (E[0] - te[0] * arm, E[1] - te[1] * arm), E)
     p.close()
     g.add(p)
     g.add(rect(vx - sv / 2, C - P.sb, fbw * 0.96, C))
@@ -2691,9 +2615,10 @@ def _six(g, P):
             hi = m
     phi = (lo + hi) / 2
     kx, ky = _pt(cx, cy, bx, by, phi)
+    tho, thi = term_cut(sx, sy, a, b, sv, sh, th)   # the terminal
     p = newpath()
-    p.moveTo(*_pt(sx, sy, ao, bo, th))
-    _arc_to(p, sx, sy, ao, bo, th, math.pi)
+    p.moveTo(*_pt(sx, sy, ao, bo, tho))
+    _arc_to(p, sx, sy, ao, bo, tho, math.pi)
     p.lineTo(xl - sv / 2, cy)
     _arc_to(p, cx, cy, bx, by, math.pi, 2 * math.pi + phi)
     if ky < sy:
@@ -2702,7 +2627,7 @@ def _six(g, P):
     else:
         t0 = math.atan2((ky - sy) / bi, (kx - sx) / ai)
         p.lineTo(*_pt(sx, sy, ai, bi, t0))
-    _arc_to(p, sx, sy, ai, bi, t0, th)
+    _arc_to(p, sx, sy, ai, bi, t0, thi)
     p.close()
     _ellipse_into(p, cx, cy, rx - sv / 2, ry - sh / 2, False)
     g.add(union([p]))
@@ -2757,16 +2682,23 @@ def _nine(g, P):
     rx = (fbw - sv) / 2
     ry = C * 0.30
     cx, cy = fbw / 2, C + P.o - sh / 2 - ry
-    # Built like 6: the bowl and the stem are one stroke that meets on a
-    # vertical tangent at mid-bowl. The corner where the bottom of the bowl
-    # leaves the stem is open, so it gets a fillet only if FIG_SOFT_R is set.
-    xs = fbw - sv
-    parts = [ring(cx, cy, rx, ry, sv, sh), rect(xs, 0, fbw, cy)]
-    if FIG_SOFT_R:
-        fil, _, _ = corner_fill(line_edge((xs, cy - 1), (xs, 0)),
-                                ell_edge(cx, cy, rx + sv / 2, ry + sh / 2, 359, 240), sv * FIG_SOFT_R)
-        parts.append(fil)
-    g.add(*parts)
+    # The 6 turned over, with a straight stem in place of the shoulder: the
+    # bowl and the stem are one stroke that meets on a vertical tangent at
+    # mid-bowl, and the outline is one path, as on 6. The bowl's outer edge
+    # runs around from the stem's outer edge until it meets the stem's inner
+    # edge, and that crotch is a plain corner with no fillet. Both figures
+    # then have the same bowl and the same crotch, point for point.
+    xs = fbw - sv                             # inner edge of the stem
+    bx, by = rx + sv / 2, ry + sh / 2
+    phi = 2 * math.pi - math.acos((xs - cx) / bx)      # the crotch, on the bowl's outer edge
+    p = newpath()
+    p.moveTo(xs, 0)
+    p.lineTo(fbw, 0)
+    p.lineTo(fbw, cy)
+    _arc_to(p, cx, cy, bx, by, 0, phi)
+    p.close()
+    _ellipse_into(p, cx, cy, rx - sv / 2, ry - sh / 2, False)
+    g.add(union([p]))
     g.tab = True
 
 
@@ -2920,14 +2852,14 @@ def _hyphen(g, P):
 @glyph("endash", 0x2013)
 def _endash(g, P):
     y = _math_y(P)
-    g.add(rect(0, y - P.sb / 2, cl(P, 500 - P.S), y + P.sb / 2))
+    g.add(rect(0, y - P.sb / 2, 500 - P.S, y + P.sb / 2))
     g.ls = g.rs = "d"
 
 
 @glyph("emdash", 0x2014)
 def _emdash(g, P):
     y = _math_y(P)
-    g.add(rect(0, y - P.sb / 2, cl(P, 1000 - P.S * 0.6), y + P.sb / 2))
+    g.add(rect(0, y - P.sb / 2, 1000 - P.S * 0.6, y + P.sb / 2))
     g.ls = g.rs = "z"
 
 
@@ -3083,7 +3015,7 @@ def _greater(g, P):
 @glyph("percent", 0x25)
 def _percent(g, P):
     C = P.cap
-    w = cl(P, C * 0.86)
+    w = C * 0.86
     r = C * 0.15
     th = P.sh * 0.85
     # The rings overshoot the cap height and the baseline by P.o, as the
@@ -3110,7 +3042,7 @@ def _asterisk(g, P):
 @glyph("numbersign", 0x23)
 def _numbersign(g, P):
     C = P.cap
-    w = cl(P, C * 0.78)
+    w = C * 0.78
     th = P.sb * 0.9
     for x in (w * 0.36, w * 0.72):
         g.diag(x - w * 0.08, 0, x + w * 0.04, C * 0.9, th, 0, C * 0.9)
@@ -3121,7 +3053,7 @@ def _numbersign(g, P):
 
 @glyph("underscore", 0x5F)
 def _underscore(g, P):
-    g.add(rect(0, -P.sb - 60, cl(P, P.ow * 1.1), -60))
+    g.add(rect(0, -P.sb - 60, P.ow * 1.1, -60))
     g.ls = g.rs = "z"
 
 
@@ -3134,22 +3066,18 @@ def _dollar(g, P):
     g.add(path)
     cx = sw / 2
     x0, x1 = cx - P.sh * 0.5, cx + P.sh * 0.5
-    if P.bold or VAR:
-        # Bold, and every weight of the variable fonts: the bar is two stubs,
-        # above and below the S, so the counters stay open. Each stub runs
-        # half a stroke into the S.
-        b = bounds(path)
-        g.add(rect(x0, -P.cap * 0.06, x1, b[1] + P.sh * 0.5))
-        g.add(rect(x0, b[3] - P.sh * 0.5, x1, P.cap * 1.04))
-    else:
-        g.add(rect(x0, -P.cap * 0.06, x1, P.cap * 1.04))
+    # The bar is two stubs, above and below the S, so the counters stay
+    # open. Each stub runs half a stroke into the S.
+    b = bounds(path)
+    g.add(rect(x0, -P.cap * 0.06, x1, b[1] + P.sh * 0.5))
+    g.add(rect(x0, b[3] - P.sh * 0.5, x1, P.cap * 1.04))
     g.tab = True
 
 
 @glyph("ampersand", 0x26)
 def _ampersand(g, P):
     C, sv, sh = P.cap, P.sv, P.sh
-    w = cl(P, C * 0.80)
+    w = C * 0.80
     # Heavier weights: the upper loop grows with the extra stem weight (and
     # drops by as much, so its top stays put), so its counter stays open.
     gx, gy = (sv - P.svr) * 0.40, (sv - P.svr) * 0.25
@@ -3162,20 +3090,38 @@ def _ampersand(g, P):
     xa, ya = cxu - rxu * 0.55, cyu - ryu * 0.85
     xf = w - sv * 0.45
     lw = sv * 0.92
-    full = seg(xa, ya, xf, 0, lw, lw * 1.5, lw * 2)
-    if VAR:
-        # The part of the leg above ya that the static build keeps (inside
-        # the loop's outer edge, outside its counter) lies inside the loop
-        # stroke, and the counter lies above ya. So the leg below ya, plus
-        # the ring, is the same shape with no boolean operation.
-        leg = clip(full, 0, ya)
-        g.add(ring(cxu, cyu, rxu, ryu, wu, shu), leg)
-    else:
-        inside = pathops.op(full, ellipse(cxu, cyu, rxu + wu / 2, ryu + shu / 2),
-                        pathops.PathOp.INTERSECTION, fix_winding=True, keep_starting_points=False)
-        leg = union([clip(full, 0, ya), inside])
-        leg = minus(leg, ellipse(cxu, cyu, rxu - wu / 2, ryu - shu / 2))
-        g.add(union([ring(cxu, cyu, rxu, ryu, wu, shu), leg]))
+    # The left edge of the leg is a tangent of the loop's outer edge, and the
+    # leg starts at the height of the point of contact, so the loop runs into
+    # the leg with no step. With the start at xa (the 1.000 start) the edge
+    # missed the tangent, and the leg's corner stood 0.3 to 3.0 units outside
+    # the loop (Regular to Bold). The leg starts at xs, where its edge touches.
+    # The lower bowl below still starts from xa, so its outline is the same.
+    ox, oy = rxu + wu / 2, ryu + shu / 2
+
+    def leg_edge(x):
+        ux, uy = _v_unit((xf - x, -ya))
+        mx, my = uy, -ux                   # the outward normal of the left edge
+        h = math.hypot(ox * mx, oy * my)   # center of the loop to its tangent with that normal
+        return (x - cxu) * mx + (ya - cyu) * my + lw / 2 - h, cyu + oy * oy * my / h
+
+    lo, hi = xa - AMP_LEG_REACH, xa + AMP_LEG_REACH
+    if not leg_edge(lo)[0] > 0 > leg_edge(hi)[0]:
+        raise SystemExit("ampersand: the leg edge does not reach the loop within AMP_LEG_REACH")
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if leg_edge(mid)[0] > 0:
+            lo = mid
+        else:
+            hi = mid
+    xs = (lo + hi) / 2
+    yt = leg_edge(xs)[1]                   # height of the point of contact
+    full = seg(xs, ya, xf, 0, lw, lw * 1.5, lw * 2)
+    # The part of the leg above yt that the static build keeps (inside
+    # the loop's outer edge, outside its counter) lies inside the loop
+    # stroke, and the counter lies above yt. So the leg below yt, plus
+    # the ring, is the same shape with no boolean operation.
+    leg = clip(full, 0, yt)
+    g.add(ring(cxu, cyu, rxu, ryu, wu, shu), leg)
     # Lower bowl and tail: one stroke. The tail leaves the bowl on the bowl's
     # own tangent, so there is no corner where they meet.
     rxl, ryl = w * 0.32, C * 0.28 - (-P.o + sh / 2)
@@ -3193,33 +3139,31 @@ def _ampersand(g, P):
             lo = mid
         else:
             hi = mid
-    bowl = ell_pts(cxl, cyl, rxl, ryl, (lo + hi) / 2, te, AMP_BOWL_N if VAR else None)
+    bowl = ell_pts(cxl, cyl, rxl, ryl, (lo + hi) / 2, te, AMP_BOWL_N)
     t = math.radians(te)
     d0 = _v_unit((-rxl * math.sin(t), ryl * math.cos(t)))
     p0, p3 = bowl[-1], (w - sv * 0.1, C * 0.47)
     k = math.hypot(*_v_sub(p3, p0)) * 0.4
     u3 = _v_unit(_v_sub(p3, p0))
     tail = bez_pts(p0, (p0[0] + d0[0] * k, p0[1] + d0[1] * k), (p3[0] - u3[0] * k * 0.5, p3[1] - u3[1] * k * 0.5), p3, 16)
-    if VAR:
-        # The bowl breaks into AMP_RUNS runs and the tail into two, each run one
-        # cubic (stroke(fixed=True)), so the masters split the outline at the
-        # same places and the middle weights have no facets.
-        nb, nt = len(bowl) - 1, len(tail) - 1
-        brk = [nb * k // AMP_RUNS for k in range(1, AMP_RUNS)] + [nb, nb + nt // 2]
-        g.add(stroke(bowl[:-1] + tail, pen_width(sv, sh), smooth=brk, fixed=True))
-    else:
-        g.add(stroke(bowl[:-1] + tail, pen_width(sv, sh)))
+    # The bowl breaks into AMP_RUNS runs and the tail into two, each run one
+    # cubic (stroke(fixed=True)), so the masters split the outline at the
+    # same places and the middle weights have no facets.
+    nb, nt = len(bowl) - 1, len(tail) - 1
+    brk = [nb * k // AMP_RUNS for k in range(1, AMP_RUNS)] + [nb, nb + nt // 2]
+    g.add(stroke(bowl[:-1] + tail, pen_width(sv, sh), smooth=brk, fixed=True))
     g.ls = g.rs = "o"
 
 
 AMP_BOWL_N = 80    # variable build: centerline points on the lower bowl of the ampersand
+AMP_LEG_REACH = 20  # ampersand: most that the leg start moves to make its left edge a tangent of the loop
 AMP_RUNS = 6       # variable build: single-cubic runs on that bowl
 
 
 @glyph("at", 0x40)
 def _at(g, P):
     C, sv, sh = P.cap, P.sv * 0.8, P.sh * 0.85
-    w = cl(P, C * 1.08)
+    w = C * 1.08
     cx, cy = w / 2, C * 0.40
     rx, ry = w / 2 - sv / 2, C * 0.52
     ci = cx - rx * 0.08
@@ -3241,17 +3185,13 @@ def _cent(g, P):
     g.add(s.path())
     cx = s.ax
     x0, x1 = cx - P.sh * 0.42, cx + P.sh * 0.42
-    if P.bold or VAR:
-        # Bold, and every weight of the variable fonts: two stubs, above and
-        # below the c, so the counter stays open. The stubs reach 110 past the
-        # c in Bold (70 for the full static Regular bar, and at wght 400), so
-        # at small sizes the sign does not read as c with a cedilla.
-        b = bounds(s.path())
-        reach = wt(P, 70, 110) if VAR else 110
-        g.add(rect(x0, -reach, x1, b[1] + P.sh * 0.5))
-        g.add(rect(x0, b[3] - P.sh * 0.5, x1, P.xh + reach))
-    else:
-        g.add(rect(x0, -70, x1, P.xh + 70))
+    # Two stubs, above and below the c, so the counter stays open. The stubs
+    # reach 70 past the c at wght 400 and 110 at wght 700, so at small sizes
+    # the sign does not read as c with a cedilla.
+    b = bounds(s.path())
+    reach = wt(P, 70, 110)
+    g.add(rect(x0, -reach, x1, b[1] + P.sh * 0.5))
+    g.add(rect(x0, b[3] - P.sh * 0.5, x1, P.xh + reach))
     g.tab = True
 
 
@@ -3421,7 +3361,7 @@ def _ordinal(g, P, letter):
     Q.o = P.o * k
     Q.sv, Q.sh, Q.sb = P.sv * kw, P.sh * kw, P.sb * kw
     Q.ow = 2 * Q.sv + P.co * k
-    Q.bw = Q.ow * 0.95 * P.mono_round
+    Q.rw = Q.bw = Q.ow * ROUND_W
     s = Glyph(Q)
     if letter == "a":
         bw = Q.bw
@@ -3429,7 +3369,7 @@ def _ordinal(g, P, letter):
         s.add(rect(bw - Q.sv, 0, bw, Q.xh))
         width = bw
     else:
-        width = Q.ow * P.mono_round
+        width = Q.rw
         s.bowl(0, width)
     base = P.cap - Q.xh
     g.add(xform(s.path(), (1, 0, 0, 1, 0, base)))
@@ -3480,17 +3420,18 @@ def _dotlessj(g, P):
     rj = rad(P, 1.4)
     ry = -P.desc * 0.42
     cy = P.desc + ry + P.sh / 2
-    g.stem(0, cy, P.xh, top="L", et=P.mono_top if P.mono else None)
-    g.add(arc(-rj, cy, rj, ry, 198, 360, sv, P.sh))
-    g.lref = -sv / 2
+    x0 = sv / 2 - su(P, 0.5)      # as on j
+    g.stem(x0, cy, P.xh, top="L")
+    g.add(arc(x0 - rj, cy, rj, ry, 198, 360, sv, P.sh))
+    g.lref = x0 - sv / 2
     g.overhang = True
-    g.rref, g.ls, g.rs, g.ax = sv / 2, "d", "s", 0
+    g.rref, g.ls, g.rs, g.ax = x0 + sv / 2, "d", "s", x0
 
 
 @glyph("AE", 0xC6)
 def _AE(g, P):
     C, sv = P.cap, P.sv
-    aw = cl(P, cw(P, C * 1.02, 2))
+    aw = cw(P, C * 1.02, 2)
     w = sv * 0.95
     xm = aw * 0.45
     hw = hwidth(0, 0, xm, C, w)
@@ -3531,13 +3472,11 @@ AE_STEM_TOP = 12    # ae: stem top above the x-height (the bowl overshoot)
 @glyph("OE", 0x152)
 def _OE(g, P):
     C, sv = P.cap, P.sv
-    # Even fonts: the O takes 0.58 of the widest body and the E arms take the
-    # rest, so the arms stay long enough to read as an E.
-    ow = cl(P, cw(P, C * 0.78, 1.5)) if not P.mono else P.maxbody * 0.58
+    ow = cw(P, C * 0.78, 1.5)
     g.bowl(0, ow, -P.o, C + P.o)
     xs = ow - sv
     g.add(rect(xs, 0, ow, C))
-    ew = cl(P, C * 0.48) if not P.mono else P.maxbody - xs
+    ew = C * 0.48
     g.add(rect(xs, C - P.sb, xs + ew, C), rect(xs, 0, xs + ew, P.sb))
     g.add(rect(xs, C * 0.51 - P.sb / 2, xs + ew * 0.86, C * 0.51 + P.sb / 2))
     g.beak(xs + ew, C, "r", False)
@@ -3548,7 +3487,7 @@ def _OE(g, P):
 @glyph("oe", 0x153)
 def _oe(g, P):
     sv = P.sv
-    ow = P.ow * 0.92 * P.mono_round
+    ow = P.ow * 0.92
     g.bowl(0, ow)
     # The left side of the e lies on the right side of the o. Its outer curve
     # starts AE_INSET inside the o stroke and never crosses the o counter, so
@@ -3633,7 +3572,7 @@ def _Oslash(g, P):
 @glyph("oslash", 0xF8)
 def _oslash(g, P):
     GLYPHS["o"][1](g, P)
-    ow = P.ow * P.mono_round
+    ow = P.rw
     _slashed(g, P, ow, -P.o - 40, P.xh + P.o + 40)
 
 
@@ -3641,7 +3580,7 @@ def _oslash(g, P):
 def _Thorn(g, P):
     # The stem of P with the bowl moved down to the middle of the cap height.
     C, sv, sh = P.cap, P.sv, P.sh
-    pw = cl(P, cw(P, C * 0.64, 1.5))
+    pw = cw(P, C * 0.64, 1.5)
     g.stem(sv / 2, 0, C, top="B", bot="B")
     y0, y1 = C * 0.19, C * 0.81
     xb = sv + (pw - sv) * 0.30
@@ -3665,7 +3604,7 @@ def _eth(g, P):
     # The o bowl, and one stroke that leaves its right side and curls up and
     # back to the left over the bowl, with a short crossing stroke.
     sv, sh = P.sv, P.sh
-    ow = P.ow * P.mono_round
+    ow = P.rw
     cx, cy, rx, ry = g.bowl(0, ow)
     top = P.asc - sh / 2
     p0 = (cx + rx, cy)
@@ -3705,7 +3644,7 @@ def _germandbls(g, P):
     # step, no spur, and no kink at any weight. The lower bowl is a fitted
     # stroke, so its end is a plain cut across the stroke, clear of the stem.
     sv, sh = P.sv, P.sh
-    w = cl(P, P.nw * 1.02)
+    w = P.nw * 1.02
     xs = sv / 2
     ru = (w * 0.80 - sv) / 2
     yw = P.xh * 0.98
@@ -3722,9 +3661,7 @@ def _germandbls(g, P):
     # it, so the two cuts never coincide. The run is longer than the 3 units
     # within which the static clean-up merges points, so the cut stays
     # exactly vertical.
-    # (The static Even build merges the strokes with a union, where two cuts
-    # that coincide exactly merge cleanly, so it needs no run.)
-    run = [(xw - GERMANDBLS_RUN, yw)] if VAR else []
+    run = [(xw - GERMANDBLS_RUN, yw)]
     lo = run + ell_pts(xw, cyl, rxl, ryl, 90, _clear_end(xw, rxl, sv), 60)
     g.add(stroke(lo, pen_width(sv, sh)))
     g.lref, g.ls, g.rs, g.ax = 0, "s", "o", w / 2
@@ -3735,7 +3672,7 @@ def _Germandbls(g, P):
     # Capital sharp s: a stem that turns into a flat top, a diagonal down to
     # the middle, and a lower bowl like the bowl of B.
     C, sv, sh = P.cap, P.sv, P.sh
-    w = cl(P, cw(P, C * 0.74, 1.5))
+    w = cw(P, C * 0.74, 1.5)
     xs = sv / 2
     R = rad(P, 1.2)
     cy = C - sh / 2 - R
@@ -3748,17 +3685,14 @@ def _Germandbls(g, P):
     # in the middle of the diagonal's flat top, so the top edge is one level
     # line with no short step at the corner.
     xc = xt + (sh / 2) * (xt - xm) / (C - sh / 2 - ym)
-    if VAR:
-        # The bar ends on the diagonal's center line, slanted with it, so its
-        # end lies inside the diagonal at every weight: no nick where the
-        # two edges nearly meet and no corner standing out of the diagonal.
-        xcb = xt - (sh / 2) * (xt - xm) / (C - sh / 2 - ym)
-        bar = newpath()
-        bar.moveTo(xs + R, C - sh); bar.lineTo(xcb, C - sh); bar.lineTo(xc, C); bar.lineTo(xs + R, C)
-        bar.close()
-        g.add(bar)
-    else:
-        g.add(rect(xs + R, C - sh, xc, C))
+    # The bar ends on the diagonal's center line, slanted with it, so its
+    # end lies inside the diagonal at every weight: no nick where the
+    # two edges nearly meet and no corner standing out of the diagonal.
+    xcb = xt - (sh / 2) * (xt - xm) / (C - sh / 2 - ym)
+    bar = newpath()
+    bar.moveTo(xs + R, C - sh); bar.lineTo(xcb, C - sh); bar.lineTo(xc, C); bar.lineTo(xs + R, C)
+    bar.close()
+    g.add(bar)
     # The diagonal runs into the top of the lower bowl and is cut flat at the
     # bowl's inner edge, so its lower end is a clean point with no step, and
     # the flat cut runs into the inner curve on a tangent.
@@ -3767,14 +3701,11 @@ def _Germandbls(g, P):
     ryl = (ym - (-P.o + sh / 2)) / 2
     cyl = ym - ryl
     a0 = _clear_end(xm, rxl, sv)
-    if VAR:
-        # The bowl's start lies on either side of -90 degrees depending on the
-        # weight, so arc() would cut it into different pieces at each master.
-        # Fixed stops (the start, half way to 0, 0, 90) give both masters the
-        # same pieces, and the middle weights have no wobble.
-        g.add(arc_stops(xm, cyl, rxl, ryl, [a0, a0 / 2, 0, 90], sv, sh))
-    else:
-        g.add(arc(xm, cyl, rxl, ryl, a0, 90, sv, sh))
+    # The bowl's start lies on either side of -90 degrees depending on the
+    # weight, so arc() would cut it into different pieces at each master.
+    # Fixed stops (the start, half way to 0, 0, 90) give both masters the
+    # same pieces, and the middle weights have no wobble.
+    g.add(arc_stops(xm, cyl, rxl, ryl, [a0, a0 / 2, 0, 90], sv, sh))
     g.lref, g.ls, g.rs, g.ax = 0, "s", "o", w / 2
 
 
@@ -3891,32 +3822,26 @@ def _section(g, P):
                 w = w + (wm - w) * u
             ws.append(w)
         join = len(arc_pts) - 1          # where the bowl becomes the spine
-        if VAR:
-            # The bowl breaks into three runs and the spine into two, each run
-            # one cubic (stroke(fixed=True)), so the masters split the outline
-            # at the same places and the middle weights have no facets.
-            ns = len(sp) - 1
-            brk = [join // 3, 2 * join // 3, join, join + ns // 2]
-            if reverse:
-                pts, ws = pts[::-1], ws[::-1]
-                brk = [len(pts) - 1 - i for i in brk]
-            g.add(stroke(pts, ws, smooth=brk, fixed=True))
-            return
+        # The bowl breaks into three runs and the spine into two, each run
+        # one cubic (stroke(fixed=True)), so the masters split the outline
+        # at the same places and the middle weights have no facets.
+        ns = len(sp) - 1
+        brk = [join // 3, 2 * join // 3, join, join + ns // 2]
         if reverse:
             pts, ws = pts[::-1], ws[::-1]
-            join = len(pts) - 1 - join
-        g.add(stroke(pts, ws, smooth=(join,)))
+            brk = [len(pts) - 1 - i for i in brk]
+        g.add(stroke(pts, ws, smooth=brk, fixed=True))
 
     # Upper S: terminal at the upper right, bowl over the top to 212 degrees,
     # spine into the ring at 32 degrees, travelling clockwise.
-    pu = ell_pts(cx, cyu, rxu, ryu, 36 + P.aperture, 200, S_RUN_N if VAR else None)
+    pu = ell_pts(cx, cyu, rxu, ryu, 36 + P.aperture, 200, S_RUN_N)
     t = math.radians(200)
     d0 = _v_unit((-rxu * math.sin(t), ryu * math.cos(t)))
     m, wm, dm = on_ring(SECTION_JOIN, True)
     hook(pu, pu[-1], d0, m, wm, dm, False)
     # Lower S: leaves the ring at 212 degrees (counterclockwise), spine to
     # the lower bowl at 32 degrees, bowl round to the bottom terminal.
-    pl = ell_pts(cx, cyl, rxl, ryl, 20, -148 - P.aperture + wt(P, 0, S_BOLD_TRIM), S_RUN_N if VAR else None)[::-1]
+    pl = ell_pts(cx, cyl, rxl, ryl, 20, -148 - P.aperture + wt(P, 0, S_BOLD_TRIM), S_RUN_N)[::-1]
     t = math.radians(20)
     d0 = _v_unit((rxl * math.sin(t), -ryl * math.cos(t)))
     m, wm, dm = on_ring(180 + SECTION_JOIN, False)
@@ -3935,31 +3860,26 @@ SECTION_JOIN = 12   # section sign: angle on the loop where each spine meets it 
 def _paragraph(g, P):
     C = P.cap
     sv = P.sv * 0.80
-    w = cl(P, C * 0.60)
+    w = C * 0.60
     x1, x2 = w * 0.54, w - sv / 2
     yb = P.desc * 0.55
     g.add(rect(x1 - sv / 2, yb, x1 + sv / 2, C))
     g.add(rect(x2 - sv / 2, yb, x2 + sv / 2, C))
     g.add(rect(x1, C - P.sh * 0.9, x2, C))
     ry = C * 0.25
-    if VAR:
-        p = VPath()
-        p.moveTo(x1, C)
-        _arc_to(p, x1, C - ry, x1, ry, math.pi / 2, 3 * math.pi / 2)
-        p.close()
-        g.add(p)
-    else:
-        g.add(clip(ellipse(x1, C - ry, x1, ry), -5000, 5000, -5000, x1))
+    p = VPath()
+    p.moveTo(x1, C)
+    _arc_to(p, x1, C - ry, x1, ry, math.pi / 2, 3 * math.pi / 2)
+    p.close()
+    g.add(p)
     g.ls = g.rs = "p"
 
 
 def _circled(g, P):
-    """Ring for © and ®: as tall as the round capitals, narrower in Even."""
+    """Ring for © and ®: as tall as the round capitals."""
     C = P.cap
     th = P.sh * 0.80
     r = (C + 2 * P.o - th) / 2
-    if P.mono:
-        r = min(r, (P.AW - 60 - th) / 2)
     cx, cy = r + th / 2, C / 2
     g.add(ring(cx, cy, r, r, th, th))
     g.ls = g.rs = "o"
@@ -4328,7 +4248,13 @@ def make_composite(glyphs, name, base_ch, marks, P, maxw=None):
         gap, gap2 = P.mark_gap * 0.55, P.mark_gap * 0.30
         hs = [bounds(m)[3] - bounds(m)[1] for m in mks]
         room = STACK_LIMIT - 4 - ty - gap - gap2 * (len(mks) - 1)
-        k = min(1.0, room / sum(hs))
+        # The control points of the top mark stay under the limit too (the
+        # round end of a slanted mark has them a little above its ink): they
+        # count in the glyph's yMax.
+        cp = ControlBoundsPen(None)
+        mks[-1].draw(cp)
+        over = cp.bounds[3] - bounds(mks[-1])[3]
+        k = min(1.0, room / sum(hs), (room + 3.5) / (sum(hs) + over))
         if k < 1:
             mks = [xform(m, (k, 0, 0, k, 0, 0)) for m in mks]
     cur = ty + gap
@@ -4449,21 +4375,22 @@ def side_stats(rows, D, right):
 
 
 def optical_path(g):
-    """The outline a letter is spaced by. A letter with an exit stroke is spaced
+    """The outline a letter is spaced by. A letter with g.space_ref set is
+    spaced by that outline (e: see _e). A letter with an exit stroke is spaced
     from its stem edge plus FLICK_OPTIC of the exit's reach, not from the exit
     tip: the tip may tuck toward the next letter, as a joining stroke does.
     kern_feature() keeps the tip clear of the next letter's ink."""
+    if getattr(g, "space_ref", None) is not None:
+        return g.space_ref
     path = g.path()
     if not g.flicked:
         return path
-    if VAR:
-        # Measurement only: a boolean clip of the overlapping contours.
-        q = pathops.Path()
-        path.draw(q.getPen())
-        r = pathops.Path()
-        rect(-5000, -5000, g.flick_xref, 5000).draw(r.getPen())
-        return pathops.op(q, r, pathops.PathOp.INTERSECTION, fix_winding=True, keep_starting_points=False)
-    return clip(path, -5000, 5000, -5000, g.flick_xref)
+    # Measurement only: a boolean clip of the overlapping contours.
+    q = pathops.Path()
+    path.draw(q.getPen())
+    r = pathops.Path()
+    rect(-5000, -5000, g.flick_xref, 5000).draw(r.getPen())
+    return pathops.op(q, r, pathops.PathOp.INTERSECTION, fix_winding=True, keep_starting_points=False)
 
 
 def spacing_refs(glyphs, P):
@@ -4495,16 +4422,6 @@ def layout(g, P, refs):
     if b is None:
         return path, int(g.adv), 0
     xmin, _, xmax, _ = g.center_bounds or b
-    if P.mono:
-        dx = round((P.AW - (xmax - xmin)) / 2 - xmin)
-        if g.name in MONO_MID:
-            # Center on the ink at mid x-height (the stem of i l t f r, the
-            # bowl of a b d g p q), as far as the 20-unit edge margin allows.
-            rows = [r for r in ink_rows(path, P.xh * 0.3, P.xh * 0.7, 8).values() if r]
-            mid = (min(r[0] for r in rows) + max(r[1] for r in rows)) / 2
-            dx = round(P.AW / 2 - mid)
-            dx = max(min(dx, P.AW - 20 - b[2]), 20 - b[0])
-        return mono_fit(path, P, dx, g.name in MONO_FIT)
     if g.tab:
         dx = round((P.figw - (xmax - xmin)) / 2 - xmin)
         return xform(path, (1, 0, 0, 1, dx, 0)), P.figw, dx
@@ -4538,11 +4455,8 @@ def layout(g, P, refs):
     return xform(path, (1, 0, 0, 1, dx, 0)), adv, dx
 
 
-FLICK_R = 0.9      # exit stroke: centerline radius of the turn, as rad(P, FLICK_R)
-FLICK_LIFT = 62    # exit stroke: degrees the turn runs on past its bottom, so the tip lifts
-FLICK_TIP = 0.75   # exit stroke: width at the tip, relative to P.sh
-FLICK_R2 = 0.92    # exit stroke: radius past the bottom of the turn, relative to FLICK_R
-FLICK_UNDER = 1.0  # exit stroke: share of the taper taken from the underside (0 = both sides)
+TURN_R = 1.0       # the turn (exit strokes, foot of t): centerline radius, as rad(P, TURN_R)
+TURN_LIFT = 35     # the turn: degrees it runs on past its bottom, so the tip lifts
 FLICK_OPTIC = 0.66  # exit stroke: share of the reach that counts in spacing (optical_path)
 FLICK_GAP = 24     # exit stroke: least gap from the exit tip to the next letter's ink
 
@@ -4550,29 +4464,6 @@ FLICK_GAP = 24     # exit stroke: least gap from the exit tip to the next letter
 SPACED_TRACK = 120   # units added to the advance of every spacing glyph, half on each side
 SPACED_WORD = 1.45   # space, U+00A0 and U+202F: width relative to the base family
 SPACED_KERN = 1.0    # multiplier on the kern values measured at the wider spacing
-
-
-MONO_FIT = {"ae", "oe", "AE", "OE",
-            # GF Latin Core: letters and signs wider than the cell
-            "Hbar", "Oslash", "Eth", "Dcroat", "Lslash", "uni1E9E", "germandbls", "dcroat", "hbar",
-            "lslash", "eth", "copyright", "registered", "trademark", "section", "paragraph"}
-MONO_MID = {"i", "dotlessi", "l", "t", "f", "r", "a", "a.ss01", "b", "d", "g", "p", "q",
-            "dcroat", "hbar", "lslash", "thorn",
-            "n", "h", "m", "u"}
-
-
-def mono_fit(path, P, dx, allow=True):
-    """Even fonts: place the glyph at dx. If its ink would come within 20 units of
-    an edge, center it on its own ink. If it is still too wide (ae, oe, AE, OE),
-    narrow it to fit."""
-    A, m = P.AW, 20
-    b = bounds(path)
-    if allow and (b[0] + dx < m or b[2] + dx > A - m):
-        w = b[2] - b[0]
-        k = min(1.0, (A - 2 * m - 4) / w)
-        dx = round((A - w * k) / 2 - b[0] * k)
-        return xform(path, (k, 0, 0, 1, dx, 0)), A, dx
-    return xform(path, (1, 0, 0, 1, dx, 0)), A, dx
 
 
 I_MARK_EDGE = 6   # Bold: marks on dotless i stay this far inside the advance of i
@@ -4616,8 +4507,6 @@ def layout_composite(g, P, base_lay):
     by up to P.S * 0.5 (ï ī Ī ĭ keep the width of i and I). Only a mark wider
     than that widens the letter. kern_feature() keeps neighbours clear."""
     bpath, adv, dx = base_lay
-    if P.mono:
-        return mono_fit(g.path(), P, dx)
     lim = -P.S * 0.5
     mb = None
     for p in g.mark_paths:
@@ -4700,23 +4589,20 @@ def build_glyphs(P):
         g.ls = g.rs = "p"
         glyphs[name] = g
     sp = Glyph(P)
-    sp.adv = P.AW if P.mono else P.space
+    sp.adv = P.space
     glyphs["space"] = sp
     nb = Glyph(P)
     nb.adv = sp.adv
     glyphs["uni00A0"] = nb
     nn = Glyph(P)
-    nn.adv = P.AW if P.mono else round(P.space * 0.55)   # narrow no-break space (French)
+    nn.adv = round(P.space * 0.55)   # narrow no-break space (French)
     glyphs["uni202F"] = nn
     nd = Glyph(P)
     w = 420
-    if VAR:
-        box = vcat([rect(40, 0, 40 + w, P.cap), VPath()])
-        inner = rect(40 + 60, 60, 40 + w - 60, P.cap - 60)
-        box.contours.append(_c_reverse(inner.contours[0]))
-        nd.parts = [box]
-    else:
-        nd.parts = [minus(rect(40, 0, 40 + w, P.cap), rect(40 + 60, 60, 40 + w - 60, P.cap - 60))]
+    box = vcat([rect(40, 0, 40 + w, P.cap), VPath()])
+    inner = rect(40 + 60, 60, 40 + w - 60, P.cap - 60)
+    box.contours.append(_c_reverse(inner.contours[0]))
+    nd.parts = [box]
     nd.lref, nd.rref, nd.ls, nd.rs = 0, 40 + w + 40, "z", "z"
     glyphs[".notdef"] = nd
     return glyphs
@@ -4740,12 +4626,12 @@ def unicode_map():
 FIGURES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 MARK_DY = 16    # overhang guard: rows this far apart are compared
 HOOK_DY = 40    # hook guard: rows this far apart are compared, so ink that only meets the hook at a middle weight is seen
-PAIR_GAP = 24   # least ink gap in any kerned pair, measured with 2-unit rows and 12 units of slant
+PAIR_GAP = 24   # least ink gap in any kerned pair, measured with 2-unit rows and 12 units of slant (14 for the class kerns)
 GAP_MARGIN = 8  # added to PAIR_GAP and FLICK_GAP in the guards, for rounding, rasterizing, and the middle weights
 QUOTES = ["quotesingle", "quotedbl", "quoteleft", "quoteright", "quotedblleft", "quotedblright"]
 KERN_PAIRS = [
     (["T", "V", "W", "Y"], list("acdegoqsuvwy") + ["period", "comma", "A"]),
-    (["f"], list("aceo") + ["period"]),
+    (["f"], list("aceo") + ["period", "comma"]),
     (["r"], ["period", "comma"]),
     (["L"], ["T", "V", "W", "Y"] + QUOTES),
     (["A"], ["T", "V", "W", "Y"] + QUOTES),
@@ -4764,6 +4650,14 @@ KERN_PAIRS = [
     (["F"], list("aeo") + ["comma"]),
     (["r"], list("vwy")),
     (["k"], list("oe")),
+    # Pairs of the same kind as the ones above: a capital with an overhang
+    # before the other x-height letters, v w y before the low punctuation,
+    # and a quote mark before the other x-height letters. t is left out
+    # after the quote marks: the apostrophe would come too near its top.
+    (["T", "V", "W", "Y"], list("mnprxz")),
+    (["F"], list("mnpruvwxyz")),
+    (list("vwy"), ["period", "comma"]),
+    (QUOTES, list("mnpruvwxyz")),
     # The hook of j hangs into its left sidebearing, under the letter before
     # it. Letters with descenders are measured too, so the gap guards below
     # keep their ink clear of the hook.
@@ -4821,6 +4715,26 @@ def kern_feature(P, glyphs, lay, refs, cmap_names, track=0, scale=1.0):
                     gp = adv - r[1] + q[0]
                     mg = gp if mg is None else min(mg, gp)
         return mg
+
+    def true_gap(a, b, k, dy_max=PAIR_GAP + GAP_MARGIN):
+        """Least true distance between the ink of a and of b with the kern k:
+        2-unit rows, every pair of rows up to dy_max units apart. Two rows dy
+        apart hold ink that is at least abs(dy) - 2 units apart in height."""
+        for n in (a, b):
+            if n not in fine_cache:
+                fine_cache[n] = ink_rows(lay[n][0], -320, 1150, 2)
+        ra, rb, adv = fine_cache[a], fine_cache[b], lay[a][1]
+        best = float("inf")
+        for y, r in ra.items():
+            if r is None:
+                continue
+            for dy in range(-dy_max, dy_max + 1, 2):
+                q = rb.get(y + dy)
+                if q:
+                    d = math.hypot(max(adv - r[1] + q[0] + k, 0.0), max(abs(dy) - 2, 0))
+                    if d < best:
+                        best = d
+        return best
 
     def measure(a, b, H, Dp):
         ra, rb, adv = rows(a), rows(b), lay[a][1]
@@ -4885,11 +4799,21 @@ def kern_feature(P, glyphs, lay, refs, cmap_names, track=0, scale=1.0):
                         k = min(k, 0)
                         k = int(round(k / 5.0) * 5)
                         if k <= -10:
-                            # Every member pair keeps PAIR_GAP of white.
-                            fg = [fine_gap(a, b) for a in lgrp for b in rgrp]
+                            # Every member pair keeps PAIR_GAP of white. Rows up
+                            # to 14 units apart are compared, so the Bold T bar is
+                            # seen over the top serif of h.
+                            fg = [fine_gap(a, b, 14) for a in lgrp for b in rgrp]
                             fg = [x for x in fg if x is not None]
                             while k < 0 and fg and min(fg) + k < PAIR_GAP + GAP_MARGIN:
                                 k += 5
+                            # Ink that lies more than 14 units up or down is
+                            # measured by its true distance. A pair that comes
+                            # under PAIR_GAP opens until it has PAIR_GAP +
+                            # GAP_MARGIN: at Regular the T bar ends under the
+                            # top serif of h, 22 units below it.
+                            if k < 0 and min(true_gap(a, b, k) for a in lgrp for b in rgrp) < PAIR_GAP:
+                                while k < 0 and min(true_gap(a, b, k) for a in lgrp for b in rgrp) < PAIR_GAP + GAP_MARGIN:
+                                    k += 5
                         key = (tuple(lgrp), tuple(rgrp))
                         if k <= -10 and key not in done:
                             done.add(key)
@@ -5181,6 +5105,28 @@ def _near_flat(pts):
     return n
 
 
+MERGE_LINE = 40.0   # drop_short: a straight line this long keeps its direction through a merge
+MERGE_TILT = 1.0    # drop_short: most that a merge may move the end of such a line across the line
+
+
+def _keeps_lines(pts, i, j, q):
+    """True if the merged point q (it replaces the neighbours pts[i] and
+    pts[j]) leaves every long straight line that ended at one of the two
+    points on its line: q lies within MERGE_TILT of the line."""
+    n = len(pts)
+    for k, step in ((i, -1), (j, 1)):
+        p, o = pts[k], pts[(k + step) % n]
+        if not (p[2] and o[2]):
+            continue
+        dx, dy = p[0] - o[0], p[1] - o[1]
+        ln = math.hypot(dx, dy)
+        if ln < MERGE_LINE:
+            continue
+        if abs((q[0] - o[0]) * dy - (q[1] - o[1]) * dx) / ln > MERGE_TILT:
+            return False
+    return True
+
+
 def drop_short(gl, tol=3.0, dev=1.2, merge=False):
     """Remove segments shorter than tol units (two neighbouring points of a
     contour closer than tol). Such segments come from rounding very short
@@ -5204,8 +5150,8 @@ def drop_short(gl, tol=3.0, dev=1.2, merge=False):
 
     def ok(old, cand, ref, lim=None, corner=40, slack=3.0):
         flat = _tt_flat(cand)
-        worst = max(max(_dist_poly(q, ref) for q in flat[::2]),
-                    max(_dist_poly(q, flat) for q in ref[::2]))
+        worst = max(max(_dist_poly(q, ref) for q in flat),
+                    max(_dist_poly(q, flat) for q in ref))
         if worst >= (lim or dev):
             return False
         # Compare the worst turn at smooth on-curve joins (turns under 40
@@ -5251,7 +5197,7 @@ def drop_short(gl, tol=3.0, dev=1.2, merge=False):
                 # off-curve one), then moving the handle.
                 cands = [pts[:k] + pts[k + 1:] for k in
                          [k for k in (i, j) if pts[k][2]] + [k for k in (i, j) if not pts[k][2]]] + cands
-                merged = []
+                merged, merged_q = [], {}
                 if merge and a[2] and b[2]:
                     # Two on-curve points become one: either point, or the
                     # point half way between them.
@@ -5261,15 +5207,18 @@ def drop_short(gl, tol=3.0, dev=1.2, merge=False):
                         c[i if k == j else j] = q
                         del c[k]
                         merged.append(c)
+                        merged_q[id(c)] = q
                     cands = merged + cands
                 for c in cands:
                     # A merge may move the outline by up to three quarters of
                     # the gap and may leave a corner of 25 degrees or more where
                     # the two points met (the crotch of Y, the tip of a comma),
-                    # but it must not tilt a straight line by a unit or two.
+                    # but it must not tilt a straight line by a unit or two,
+                    # and it must not move the end of a long straight line off
+                    # that line (the side of a stem, the edge of a diagonal).
                     if any(c is m for m in merged):
                         good = ok(pts, c, ref, max(dev, tol * 0.75), corner=25, slack=6.0) and \
-                            _near_flat(c) <= _near_flat(pts)
+                            _near_flat(c) <= _near_flat(pts) and _keeps_lines(pts, i, j, merged_q[id(c)])
                     else:
                         good = ok(pts, c, ref)
                     if good:
@@ -5291,16 +5240,89 @@ def drop_short(gl, tol=3.0, dev=1.2, merge=False):
     return gl
 
 
-def smooth_joins(gl, max_turn=12.0, reach=2, passes=3):
+def join_movers(co, flags, bad, nb):
+    """The off-curve points that may move to smooth the joins in bad (indices
+    of on-curve points). At a join between two curves only the point of the
+    shorter handle moves, and the longer handle stays where it is: a long
+    handle belongs to a long curve, and a long curve is what letters share
+    (the round of o in b d p q, the arch of n in h m r). Where the overlap
+    removal cuts such a curve at a stem, the join next to the cut is then
+    made smooth by the short piece beside the cut, and the shared curve stays
+    the same curve in every letter. Two handles of one length both move. At
+    a join between a line and a curve the one handle moves.
+
+    A point that moves goes the least distance that makes its joins smooth
+    (a turn of SMOOTH_OK degrees or less), not to the smoothest place within
+    reach: the piece beside a cut is often part of a shared shape too (the
+    turn of an exit stroke under the bowl of a and d), and it stays nearest
+    to where the overlap removal put it."""
+    movers = set()
+    for i in bad:
+        offs = [j for j in (nb(i, -1), nb(i, 1)) if not flags[j] & 1]
+        if len(offs) == 2:
+            la, lb = (math.hypot(co[j][0] - co[i][0], co[j][1] - co[i][1]) for j in offs)
+            if abs(la - lb) > 1e-6:
+                offs = [offs[0] if la < lb else offs[1]]
+        movers.update(offs)
+    return sorted(movers)
+
+
+SMOOTH_OK = 0.5    # degrees: a join that turns this much or less is smooth
+
+
+def hook_depth(co, flags, q, nb):
+    """How far, in units, the off-curve point q lies outside its own piece of
+    curve, and the same for an off-curve neighbour of q (their pieces end
+    half way to q). A piece runs from A to B: the on-curve point on each side
+    of its control point, or the point half way to the next off-curve point.
+    The control point belongs between the two, measured along the line from A
+    to B. Before A or past B, the curve leaves A the wrong way and turns
+    back: a hook, a few units long, that shows as a thorn in a corner. 0
+    means no hook.
+
+    The smoothing steps never move a point to a place that makes this
+    larger. A short piece beside a cut then keeps a turn of a degree or two
+    at its join where it cannot be made smooth without a hook."""
+    worst = 0.0
+    for j in (q, nb(q, -1), nb(q, 1)):
+        if flags[j] & 1:
+            continue
+        ia, ib = nb(j, -1), nb(j, 1)
+        Q = co[j]
+        A = co[ia] if flags[ia] & 1 else ((co[ia][0] + Q[0]) / 2, (co[ia][1] + Q[1]) / 2)
+        Bp = co[ib] if flags[ib] & 1 else ((co[ib][0] + Q[0]) / 2, (co[ib][1] + Q[1]) / 2)
+        cx, cy = Bp[0] - A[0], Bp[1] - A[1]
+        ln = math.hypot(cx, cy)
+        if ln < 1e-9:
+            continue
+        d0 = ((Q[0] - A[0]) * cx + (Q[1] - A[1]) * cy) / ln
+        d1 = ((Bp[0] - Q[0]) * cx + (Bp[1] - Q[1]) * cy) / ln
+        worst = max(worst, -d0, -d1)
+    return worst
+
+
+def smooth_joins(gl, max_turn=12.0, reach=2, passes=3, ok=None):
     """Remove the small tangent breaks that rounding to whole font units leaves
     at on-curve points where two curves (or a line and a curve) meet smoothly.
     A turn of up to max_turn degrees at such a point is not a designed corner.
-    Each off-curve point next to such a join moves, within `reach` units, to
+    An off-curve point next to such a join moves, within `reach` units, to
     the whole-unit position that makes the worst turn at its one or two
-    on-curve neighbours smallest. Implied on-curve points between two
-    off-curve points need no fix: they always lie on the line between them."""
+    on-curve neighbours smallest (which point moves: see join_movers()). It
+    never moves to a place that puts a hook in its curve (hook_depth()).
+    Over all passes a point ends no more than `reach` units, on each axis,
+    from where it started: the passes do not add up, so no point walks
+    away from the curve it was drawn on.
+    ok: a join that turns this many degrees or less is smooth enough and is
+    left alone (default: SMOOTH_OK, and a join under 0.3 degrees is not
+    touched). The static files pass a larger value: after the overlap
+    removal a point may stand alone at the end of a mark, and chasing a
+    turn of a degree there moves that point and bends the end.
+    Implied on-curve points between two off-curve points need no fix: they
+    always lie on the line between them."""
     if gl.numberOfContours <= 0:
         return gl
+    smooth_ok = SMOOTH_OK if ok is None else ok   # a turn this small costs nothing
+    touch = 0.3 if ok is None else ok             # a join that turns less is left alone
     _drop_doubles(gl)
     co, flags = gl.coordinates, gl.flags
 
@@ -5325,223 +5347,33 @@ def smooth_joins(gl, max_turn=12.0, reach=2, passes=3):
                 t = turn(co[ia], co[i], co[ib])
                 if t <= max_turn:
                     smooth.add(i)
-                    if t >= 0.3:
+                    if t >= touch:
                         bad.add(i)
         joins = smooth   # a move must keep every smooth neighbour smooth
-        movers = sorted({j for i in bad for j in (nb(i, -1), nb(i, 1)) if not flags[j] & 1})
+        movers = join_movers(co, flags, bad, nb)
+        home = {q: tuple(co[q]) for q in movers}
         for _ in range(passes):
             for q in movers:
                 owners = [i for i in (nb(q, -1), nb(q, 1)) if i in joins]
-                cost = lambda: max(turn(co[nb(i, -1)], co[i], co[nb(i, 1)]) for i in owners)
+                cost = lambda: max(smooth_ok, max(turn(co[nb(i, -1)], co[i], co[nb(i, 1)]) for i in owners))
                 x0, y0 = co[q]
                 best = (cost(), 0.0, (x0, y0))
+                hook0 = hook_depth(co, flags, q, nb)
                 for dx in range(-reach, reach + 1):
                     for dy in range(-reach, reach + 1):
                         if dx == dy == 0:
                             continue
                         co[q] = (x0 + dx, y0 + dy)
+                        if max(abs(co[q][0] - home[q][0]), abs(co[q][1] - home[q][1])) > reach:
+                            continue
+                        if hook_depth(co, flags, q, nb) > hook0 + 1e-9:
+                            continue
                         key = (cost(), math.hypot(dx, dy), co[q])
                         if key[:2] < best[:2]:
                             best = key
                 co[q] = best[2]
         start = end + 1
     return gl
-
-
-SLIVER_AREA = 20.0   # static Even build: contours smaller than this (square units) are slivers
-
-
-def drop_slivers(gl, min_area=SLIVER_AREA):
-    """Remove contours smaller than min_area square units: slivers that the
-    union leaves where two outlines nearly touch (a counter edge and the
-    start of an ogonek)."""
-    from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
-    if gl.numberOfContours <= 1:
-        return gl
-    co, fl, ends = list(gl.coordinates), list(gl.flags), list(gl.endPtsOfContours)
-    kc, kf, ke, start = [], [], [], 0
-    for end in ends:
-        pts = co[start:end + 1]
-        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) / 2
-        if abs(area) >= min_area:
-            kc += pts
-            kf += fl[start:end + 1]
-            ke.append(len(kc) - 1)
-        start = end + 1
-    if len(ke) != len(ends):
-        gl.coordinates = GlyphCoordinates(kc)
-        gl.flags = bytearray(kf)
-        gl.endPtsOfContours = ke
-        gl.numberOfContours = len(ke)
-    return gl
-
-
-def build_font(set_name, weight, mono, outdir, report=None, spaced=False):
-    if mono and spaced:
-        raise SystemExit("Spaced is a proportional family: mono and spaced cannot both be set")
-    P = params(set_name, weight, mono)
-    family = f"{FAMILY} {set_name}" + (" Even" if mono else "") + (" Spaced" if spaced else "")
-    ps_family = family.replace(" ", "")
-    glyphs = build_glyphs(P)
-    order = [".notdef", "space", "uni00A0"] + [n for n in glyphs if n not in (".notdef", "space", "uni00A0")]
-    cmap = unicode_map()
-    refs = spacing_refs(glyphs, P)
-
-    lay = {}
-    for name in order:
-        g = glyphs[name]
-        if getattr(g, "base", None) is None:
-            lay[name] = layout(g, P, refs)
-    if P.bold:
-        # Bold: the marks on dotless i (ï ĭ ī î ǐ ...) are drawn narrow enough
-        # to stay inside the advance of i, I_MARK_EDGE units from each edge.
-        _, adv_i, dx_i = lay["dotlessi"]
-        ax_i = anchor_x(glyphs["dotlessi"]) + dx_i
-        maxw = 2 * (min(ax_i, adv_i - ax_i) - I_MARK_EDGE)
-        for name, cp, base_ch, marks in composite_specs():
-            if base_ch == "i" and any(m in TOP_MARKS for m in marks):
-                glyphs[name] = make_composite(glyphs, name, base_ch, marks, P, maxw)
-    for name in order:
-        g = glyphs[name]
-        if getattr(g, "base", None) is not None:
-            lay[name] = layout_composite(g, P, lay[g.base])
-    if spaced:
-        lay = apply_track(glyphs, lay)
-
-    if mono:
-        bad = []
-        for name in order:
-            path, adv, dx = lay[name]
-            b = bounds(path)
-            if b is None or glyphs[name].zero:
-                continue
-            if b[0] < 20 or b[2] > adv - 20:
-                bad.append("%s(%d..%d of %d)" % (name, b[0], b[2], adv))
-        if bad:
-            raise SystemExit(f"{family}: ink closer than 20 units to the advance edge: " + " ".join(bad))
-
-    ttglyphs, advances, anchors = {}, {}, {}
-    for name in order:
-        g = glyphs[name]
-        path, adv, dx = lay[name]
-        pen = TTGlyphPen(None)
-        path.draw(Cu2QuPen(pen, 1.0, reverse_direction=True))
-        ttglyphs[name] = drop_slivers(drop_short(smooth_joins(pen.glyph())))
-        advances[name] = adv
-        if g.band and not g.zero:
-            caps = g.band == "c"
-            base = glyphs[g.base] if getattr(g, "base", None) else g
-            if getattr(g, "stack_top", None):
-                ty = g.stack_top + P.mark_gap * 0.42 - P.mark_gap
-            else:
-                ty = top_y(base, P) - (P.mark_gap * 0.2 if caps else 0)
-            an = {"top": (round(anchor_x(g) + dx), round(ty))}
-            bx = g.bx if g.bx is not None else anchor_x(g)
-            an["bottom"] = (round(bx + dx), 0)
-            if getattr(g, "base", None) is None:
-                an["ogonek"] = (round(ogonek_x(name, g, P) + dx), 0)
-            anchors[name] = an
-
-    # No-break space carries mark anchors, so a combining mark shown alone
-    # (U+00A0 + mark, as in the demo's character list) sits over its center.
-    nb = advances["uni00A0"] // 2
-    anchors["uni00A0"] = {"top": (nb, P.xh), "bottom": (nb, 0), "ogonek": (nb, 0)}
-    dc = advances["uni25CC"] // 2
-    anchors["uni25CC"] = {"top": (dc, P.xh), "bottom": (dc, 0), "ogonek": (dc, 0)}
-
-    fb = FontBuilder(1000, isTTF=True)
-    fb.setupGlyphOrder(order)
-    fb.setupCharacterMap(cmap)
-    fb.setupGlyf(ttglyphs)
-    glyf = fb.font["glyf"]
-    metrics = {}
-    for name in order:
-        gl = glyf[name]
-        gl.recalcBounds(glyf)
-        lsb = gl.xMin if gl.numberOfContours else 0
-        metrics[name] = (advances[name], lsb)
-    fb.setupHorizontalMetrics(metrics)
-
-    ymax = max(glyf[n].yMax for n in order if glyf[n].numberOfContours)
-    ymin = min(glyf[n].yMin for n in order if glyf[n].numberOfContours)
-    asc, desc = STACK_LIMIT, -300
-    if ymax > asc:
-        tall = [n for n in order if glyf[n].numberOfContours and glyf[n].yMax > asc]
-        raise SystemExit(f"{family}: glyphs above the ascender {asc}: {tall}")
-    fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
-    bold = weight == "Bold"
-    style = weight
-    fb.setupNameTable({
-        "copyright": COPYRIGHT,
-        "familyName": family,
-        "styleName": style,
-        "uniqueFontIdentifier": f"{VERSION};{ps_family}-{style}",
-        "fullName": f"{family} {style}",
-        "version": f"Version {VERSION}",
-        "psName": f"{ps_family}-{style}",
-        "description": "Early-literacy serif with letterforms drawn from vertical manuscript handwriting.",
-        "manufacturer": f"The {FAMILY} Project Authors",
-        "vendorURL": REPO_URL,
-        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
-        "licenseInfoURL": "https://openfontlicense.org",
-    }, mac=False)   # Windows names only: Mac platform names are obsolete
-    strike = round(P.sb * 0.8)
-    fb.setupOS2(
-        version=4, usWeightClass=700 if bold else 400, fsType=0,
-        fsSelection=(0x20 if bold else 0x40) | 0x80, achVendID="    ",
-        sTypoAscender=asc, sTypoDescender=desc, sTypoLineGap=0,
-        usWinAscent=max(asc, ymax), usWinDescent=max(-desc, -ymin),
-        sxHeight=P.xh, sCapHeight=P.cap, usDefaultChar=0, usBreakChar=32,
-        ySubscriptXSize=650, ySubscriptYSize=600, ySubscriptXOffset=0, ySubscriptYOffset=75,
-        ySuperscriptXSize=650, ySuperscriptYSize=600, ySuperscriptXOffset=0, ySuperscriptYOffset=350,
-        yStrikeoutSize=strike, yStrikeoutPosition=round(_math_y(P) + strike / 2),
-        usMaxContext=2,
-    )
-    os2 = fb.font["OS/2"]
-    os2.panose.bFamilyType = 2
-    if mono:
-        os2.panose.bProportion = 9
-    # One underline thickness per family (Regular's), as Google Fonts asks.
-    fb.setupPost(isFixedPitch=1 if mono else 0, underlinePosition=-110,
-                 underlineThickness=round(params(set_name, "Regular", mono).sh * 0.8))
-    fb.font["head"].macStyle = 1 if bold else 0
-    # Bit 3: round ppem to an integer (the fonts are hinted with ttfautohint).
-    fb.font["head"].flags |= 1 << 3
-    fb.font["head"].fontRevision = float(VERSION)
-
-    marks = [comb_name(c) for c in ALL_MARKS]
-    bases = [n for n in order if n not in marks and (glyf[n].numberOfContours or n == "uni00A0")]
-    kern, rules, guard = ("", [], [])
-    if not mono:
-        kern, rules, guard = kern_feature(P, glyphs, lay, refs, set(cmap.values()),
-                                          track=SPACED_TRACK if spaced else 0,
-                                          scale=SPACED_KERN if spaced else 1.0)
-    fb.addOpenTypeFeatures(make_fea(P, glyphs, lay, anchors, marks, bases, kern))
-    # meta: the fonts are designed for, and support, Latin script.
-    meta = newTable("meta")
-    meta.data = {"dlng": "Latn", "slng": "Latn"}
-    fb.font["meta"] = meta
-    gasp = newTable("gasp")
-    gasp.version = 1
-    gasp.gaspRange = {0xFFFF: 0x000F}
-    fb.font["gasp"] = gasp
-    os2.recalcUnicodeRanges(fb.font)
-    os2.recalcCodePageRanges(fb.font)
-    os2.recalcAvgCharWidth(fb.font)
-    os2.usMaxContext = maxCtxFont(fb.font)
-
-    os.makedirs(os.path.join(outdir, "ttf"), exist_ok=True)
-    os.makedirs(os.path.join(outdir, "webfonts"), exist_ok=True)
-    ttf = os.path.join(outdir, "ttf", f"{ps_family}-{style}.ttf")
-    fb.save(ttf)
-    hinted = autohint(ttf)
-    f = TTFont(ttf)
-    f.flavor = "woff2"
-    f.save(os.path.join(outdir, "webfonts", f"{ps_family}-{style}.woff2"))
-    if report is not None:
-        report[f"{ps_family}-{style}"] = dict(glyphs=len(order), kern_rules=len(rules),
-                                               q_guard=len(guard), hinted=hinted)
-    return ttf
 
 
 def autohint(path):
@@ -5560,8 +5392,6 @@ def autohint(path):
     return True
 
 
-# Static families built here: the Even fonts, one Regular each.
-FAMILIES = [("Infant", "Regular", True), ("Primary", "Regular", True)]
 # Variable families (sources/variable.py): Infant and Primary, wght 400 to 700,
 # each with a Spaced family. Their static Regular and Bold files are
 # instances of the variable fonts.
@@ -5609,17 +5439,14 @@ def write_charset(ttf, html):
 
 if __name__ == "__main__":
     out = os.path.join(ROOT, "fonts")
-    report = {}
-    for s, w, m in FAMILIES:
-        print(build_font(s, w, m, out, report))
     # Infant, Primary, and their Spaced families: variable fonts and their
     # static Regular and Bold instances.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import variable
-    report.update(variable.build_all(VARIABLE_SETS))
+    report = variable.build_all(VARIABLE_SETS)
     n = write_charset(os.path.join(out, "ttf", f"{FAMILY}Infant-Regular.ttf"), os.path.join(ROOT, "demo", "index.html"))
     # The demo page loads its own copy of the web fonts it uses: the variable
-    # fonts and the Even fonts.
+    # fonts.
     import shutil
     demo_fonts = os.path.join(ROOT, "demo", "fonts")
     os.makedirs(demo_fonts, exist_ok=True)
@@ -5627,7 +5454,7 @@ if __name__ == "__main__":
         if fn.endswith(".woff2"):
             os.remove(os.path.join(demo_fonts, fn))
     for fn in sorted(os.listdir(os.path.join(out, "webfonts"))):
-        if fn.endswith(".woff2") and ("[wght]" in fn or "Even" in fn):
+        if fn.endswith(".woff2") and "[wght]" in fn:
             shutil.copy(os.path.join(out, "webfonts", fn), demo_fonts)
     shutil.copy(os.path.join(ROOT, "OFL.txt"), demo_fonts)
     for d in ("ttf", "webfonts", "variable"):

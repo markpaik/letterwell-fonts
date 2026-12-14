@@ -135,31 +135,25 @@
     </contour>
     <contour>
       <point x="364.95" y="890.57" type="line" smooth="yes"/>
-      <point x="360.69" y="886.39"/>
-      <point x="358.28" y="880.0"/>
-      <point x="358.28" y="874.71" type="curve" smooth="yes"/>
-      <point x="358.28" y="861.77"/>
-      <point x="367.38" y="852.51"/>
-      <point x="380.48" y="852.51" type="curve" smooth="yes"/>
-      <point x="383.08" y="852.51"/>
-      <point x="387.31" y="853.31"/>
+      <point x="359.87" y="885.59"/>
+      <point x="357.48" y="878.49"/>
+      <point x="358.52" y="871.45" type="curve" smooth="yes"/>
+      <point x="359.57" y="864.42"/>
+      <point x="363.91" y="858.31"/>
+      <point x="370.22" y="855.03" type="curve" smooth="yes"/>
+      <point x="376.52" y="851.74"/>
+      <point x="384.02" y="851.67"/>
       <point x="390.38" y="854.84" type="curve" smooth="yes"/>
-      <point x="453.29" y="886.17" type="line" smooth="yes"/>
-      <point x="463.8" y="891.41"/>
-      <point x="473.95" y="896.46"/>
-      <point x="484.84" y="901.88" type="curve" smooth="yes"/>
-      <point x="497.66" y="908.27"/>
-      <point x="506.37" y="922.62"/>
-      <point x="506.37" y="936.66" type="curve" smooth="yes"/>
-      <point x="506.37" y="958.81"/>
-      <point x="490.22" y="975.51"/>
-      <point x="467.52" y="975.51" type="curve" smooth="yes"/>
-      <point x="458.6" y="975.51"/>
-      <point x="446.55" y="970.51"/>
+      <point x="484.84" y="901.88" type="line" smooth="yes"/>
+      <point x="498.57" y="908.72"/>
+      <point x="506.99" y="923.0"/>
+      <point x="506.33" y="938.32" type="curve" smooth="yes"/>
+      <point x="505.67" y="953.65"/>
+      <point x="496.06" y="967.15"/>
+      <point x="481.8" y="972.79" type="curve" smooth="yes"/>
+      <point x="467.53" y="978.43"/>
+      <point x="451.29" y="975.14"/>
       <point x="440.33" y="964.41" type="curve" smooth="yes"/>
-      <point x="428.02" y="952.35"/>
-      <point x="417.78" y="942.33"/>
-      <point x="406.51" y="931.28" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

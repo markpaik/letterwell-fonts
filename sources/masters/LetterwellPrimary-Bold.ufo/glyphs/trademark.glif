@@ -10,36 +10,36 @@
       <point x="41" y="700" type="line"/>
     </contour>
     <contour>
-      <point x="136.3" y="420.0" type="line"/>
-      <point x="211.7" y="420.0" type="line"/>
-      <point x="211.7" y="700.0" type="line"/>
-      <point x="136.3" y="700.0" type="line"/>
+      <point x="136.18" y="420.0" type="line"/>
+      <point x="211.82" y="420.0" type="line"/>
+      <point x="211.82" y="700.0" type="line"/>
+      <point x="136.18" y="700.0" type="line"/>
     </contour>
     <contour>
       <point x="368.6" y="420.0" type="line"/>
-      <point x="443.99" y="420.0" type="line"/>
-      <point x="443.99" y="700.0" type="line"/>
+      <point x="444.24" y="420.0" type="line"/>
+      <point x="444.24" y="700.0" type="line"/>
       <point x="368.6" y="700.0" type="line"/>
     </contour>
     <contour>
-      <point x="634.81" y="420.0" type="line"/>
+      <point x="634.56" y="420.0" type="line"/>
       <point x="710.2" y="420.0" type="line"/>
       <point x="710.2" y="700.0" type="line"/>
-      <point x="634.81" y="700.0" type="line"/>
+      <point x="634.56" y="700.0" type="line"/>
     </contour>
     <contour>
-      <point x="448.23" y="700.0" type="line"/>
+      <point x="448.49" y="700.0" type="line"/>
       <point x="368.6" y="700.0" type="line"/>
-      <point x="368.6" y="693.04" type="line"/>
-      <point x="511.11" y="459.2" type="line"/>
-      <point x="594.99" y="459.2" type="line"/>
+      <point x="368.6" y="693.03" type="line"/>
+      <point x="510.97" y="459.2" type="line"/>
+      <point x="595.1" y="459.2" type="line"/>
     </contour>
     <contour>
-      <point x="710.2" y="693.04" type="line"/>
+      <point x="710.2" y="693.03" type="line"/>
       <point x="710.2" y="700.0" type="line"/>
-      <point x="630.57" y="700.0" type="line"/>
-      <point x="483.81" y="459.2" type="line"/>
-      <point x="567.69" y="459.2" type="line"/>
+      <point x="630.31" y="700.0" type="line"/>
+      <point x="483.7" y="459.2" type="line"/>
+      <point x="567.83" y="459.2" type="line"/>
     </contour>
   </outline>
 </glyph>

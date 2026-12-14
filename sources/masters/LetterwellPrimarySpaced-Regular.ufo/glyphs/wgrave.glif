@@ -67,31 +67,25 @@
     </contour>
     <contour>
       <point x="454.88" y="548.81" type="line" smooth="yes"/>
-      <point x="458.48" y="545.71"/>
-      <point x="463.32" y="544.0"/>
-      <point x="467.82" y="544.0" type="curve" smooth="yes"/>
-      <point x="479.01" y="544.0"/>
-      <point x="487.62" y="552.6"/>
-      <point x="487.62" y="563.8" type="curve" smooth="yes"/>
-      <point x="487.62" y="567.73"/>
-      <point x="486.29" y="572.07"/>
+      <point x="459.83" y="544.54"/>
+      <point x="466.57" y="542.99"/>
+      <point x="472.89" y="544.66" type="curve" smooth="yes"/>
+      <point x="479.21" y="546.33"/>
+      <point x="484.29" y="551.02"/>
+      <point x="486.48" y="557.18" type="curve" smooth="yes"/>
+      <point x="488.67" y="563.34"/>
+      <point x="487.67" y="570.18"/>
       <point x="483.82" y="575.46" type="curve" smooth="yes"/>
-      <point x="418.89" y="664.57" type="line" smooth="yes"/>
-      <point x="415.2" y="669.63"/>
-      <point x="411.59" y="674.59"/>
-      <point x="407.82" y="679.76" type="curve" smooth="yes"/>
-      <point x="401.38" y="688.6"/>
-      <point x="390.62" y="694.0"/>
-      <point x="379.82" y="694.0" type="curve" smooth="yes"/>
-      <point x="360.41" y="694.0"/>
-      <point x="345.17" y="679.94"/>
-      <point x="345.17" y="659.35" type="curve" smooth="yes"/>
-      <point x="345.17" y="650.73"/>
-      <point x="350.97" y="638.48"/>
+      <point x="407.82" y="679.76" type="line" smooth="yes"/>
+      <point x="399.97" y="690.53"/>
+      <point x="386.64" y="695.84"/>
+      <point x="373.53" y="693.42" type="curve" smooth="yes"/>
+      <point x="360.42" y="691.01"/>
+      <point x="349.86" y="681.28"/>
+      <point x="346.38" y="668.42" type="curve" smooth="yes"/>
+      <point x="342.89" y="655.55"/>
+      <point x="347.09" y="641.83"/>
       <point x="357.18" y="633.12" type="curve" smooth="yes"/>
-      <point x="367.49" y="624.22"/>
-      <point x="374.96" y="617.78"/>
-      <point x="383.85" y="610.11" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

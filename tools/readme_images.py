@@ -83,18 +83,16 @@ def save(im, name):
 
 
 def specimen():
-    """The six families, each with its name and a classroom sentence."""
+    """The four families, each with its name and a classroom sentence."""
     W = 1600
     sample = "Sam has a big red map. I l 1  b d p q  6 + 3 = 9"
-    # One size for every row: the widest row (Even) fits the page.
+    # One size for every row: the widest row (Spaced) fits the page.
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     widest = max(probe.textlength(sample, font=font(fn, 46)) / SCALE for fn, *_ in [
-        ("LetterwellInfantEven-Regular",), ("LetterwellPrimarySpaced-Regular",), ("LetterwellInfantSpaced-Regular",)])
+        ("LetterwellPrimarySpaced-Regular",), ("LetterwellInfantSpaced-Regular",)])
     size = int(46 * min(1.0, (W - 80) / widest))
     fams = [("LetterwellInfant-Regular", "Letterwell Infant", "PreK and kindergarten"),
             ("LetterwellPrimary-Regular", "Letterwell Primary", "Grades 1 and 2"),
-            ("LetterwellInfantEven-Regular", "Letterwell Infant Even", "One width for every character"),
-            ("LetterwellPrimaryEven-Regular", "Letterwell Primary Even", "One width for every character"),
             ("LetterwellInfantSpaced-Regular", "Letterwell Infant Spaced", "More room between letters"),
             ("LetterwellPrimarySpaced-Regular", "Letterwell Primary Spaced", "More room between letters")]
     head = 130
@@ -183,11 +181,10 @@ def features():
 
 
 def families():
-    """The same words in Infant, Infant Even, and Infant Spaced."""
+    """The same words in Infant and Infant Spaced."""
     s, size = SCALE, 72
     W = 1000
     sets = [("LetterwellInfant-Regular", "Infant: measured spacing"),
-            ("LetterwellInfantEven-Regular", "Infant Even: every character the same width"),
             ("LetterwellInfantSpaced-Regular", "Infant Spaced: more room between letters and words")]
     H = 20 + 130 * len(sets)
     im = Image.new("RGB", (W * s, H * s), BG)

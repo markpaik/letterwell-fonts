@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Dcaron" format="2">
-  <advance width="760"/>
+  <advance width="759"/>
   <unicode hex="010E"/>
   <anchor x="396" y="0" name="bottom"/>
   <anchor x="396" y="841" name="top"/>

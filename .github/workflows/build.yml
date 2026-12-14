@@ -22,6 +22,8 @@ jobs:
         run: |
           python tools/instances.py build/instances
           python tools/check_rules.py build/instances
+      - name: Check that letters share their arch, round, and turn exactly
+        run: python tools/overlay_check.py
       - name: Check that the masters interpolate
         run: |
           for d in sources/masters/*.designspace; do

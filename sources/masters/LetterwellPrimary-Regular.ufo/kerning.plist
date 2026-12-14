@@ -7,7 +7,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -53,7 +53,7 @@
       <key>idieresis</key>
       <integer>30</integer>
       <key>imacron</key>
-      <integer>35</integer>
+      <integer>30</integer>
     </dict>
     <key>Cacute</key>
     <dict>
@@ -62,7 +62,7 @@
       <key>idieresis</key>
       <integer>30</integer>
       <key>imacron</key>
-      <integer>35</integer>
+      <integer>30</integer>
     </dict>
     <key>Ccaron</key>
     <dict>
@@ -71,7 +71,7 @@
       <key>idieresis</key>
       <integer>30</integer>
       <key>imacron</key>
-      <integer>35</integer>
+      <integer>30</integer>
     </dict>
     <key>Ccedilla</key>
     <dict>
@@ -80,11 +80,11 @@
       <key>idieresis</key>
       <integer>30</integer>
       <key>imacron</key>
-      <integer>35</integer>
+      <integer>30</integer>
       <key>j</key>
-      <integer>15</integer>
+      <integer>10</integer>
       <key>uni0237</key>
-      <integer>15</integer>
+      <integer>10</integer>
     </dict>
     <key>Cdotaccent</key>
     <dict>
@@ -93,14 +93,14 @@
       <key>idieresis</key>
       <integer>30</integer>
       <key>imacron</key>
-      <integer>35</integer>
+      <integer>30</integer>
     </dict>
     <key>E</key>
     <dict>
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -111,7 +111,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -122,7 +122,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -133,7 +133,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -144,7 +144,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -155,7 +155,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -166,7 +166,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -177,7 +177,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -188,7 +188,7 @@
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>uni01D0</key>
@@ -203,11 +203,11 @@
       <key>bracketright</key>
       <integer>10</integer>
       <key>cedilla</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>ibreve</key>
       <integer>20</integer>
       <key>idieresis</key>
-      <integer>25</integer>
+      <integer>30</integer>
       <key>imacron</key>
       <integer>30</integer>
       <key>iogonek</key>
@@ -219,7 +219,7 @@
       <key>slash</key>
       <integer>30</integer>
       <key>underscore</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>uni01D0</key>
       <integer>15</integer>
       <key>uni0237</key>
@@ -244,27 +244,25 @@
     <key>I</key>
     <dict>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
     <key>Iacute</key>
     <dict>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
     <key>Ibreve</key>
     <dict>
-      <key>Ibreve</key>
-      <integer>5</integer>
       <key>Idieresis</key>
       <integer>10</integer>
       <key>Imacron</key>
       <integer>35</integer>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
@@ -273,7 +271,7 @@
       <key>Imacron</key>
       <integer>25</integer>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
@@ -288,21 +286,21 @@
       <key>backslash</key>
       <integer>5</integer>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
     <key>Idotaccent</key>
     <dict>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
     <key>Igrave</key>
     <dict>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
@@ -331,7 +329,7 @@
       <key>hbar</key>
       <integer>30</integer>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>k</key>
       <integer>30</integer>
       <key>l</key>
@@ -356,7 +354,7 @@
     <key>Iogonek</key>
     <dict>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>j</key>
       <integer>130</integer>
       <key>uni01D0</key>
@@ -407,15 +405,17 @@
     </dict>
     <key>P</key>
     <dict>
+      <key>idieresis</key>
+      <integer>5</integer>
       <key>imacron</key>
       <integer>15</integer>
     </dict>
     <key>Q</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>65</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>65</integer>
     </dict>
     <key>T</key>
     <dict>
@@ -717,6 +717,8 @@
       <integer>25</integer>
       <key>hbar</key>
       <integer>25</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -887,7 +889,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -901,6 +903,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -951,13 +955,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>aacute</key>
     <dict>
@@ -1086,6 +1090,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -1257,7 +1263,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -1271,6 +1277,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -1321,13 +1329,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>abreve</key>
     <dict>
@@ -1456,6 +1464,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -1627,7 +1637,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -1641,6 +1651,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -1691,13 +1703,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>acircumflex</key>
     <dict>
@@ -1826,6 +1838,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -1997,7 +2011,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -2011,6 +2025,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -2061,18 +2077,18 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>acute</key>
     <dict>
       <key>ibreve</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>uni01D0</key>
       <integer>5</integer>
     </dict>
@@ -2203,6 +2219,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -2374,7 +2392,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -2388,6 +2406,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -2438,13 +2458,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>agrave</key>
     <dict>
@@ -2573,6 +2593,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -2744,7 +2766,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -2758,6 +2780,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -2808,13 +2832,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>amacron</key>
     <dict>
@@ -2943,6 +2967,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -3114,7 +3140,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -3128,6 +3154,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -3178,13 +3206,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>aogonek</key>
     <dict>
@@ -3196,9 +3224,9 @@
     <key>aogonek.ss01</key>
     <dict>
       <key>j</key>
-      <integer>120</integer>
+      <integer>125</integer>
       <key>uni0237</key>
-      <integer>120</integer>
+      <integer>125</integer>
     </dict>
     <key>aring</key>
     <dict>
@@ -3327,6 +3355,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -3498,7 +3528,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -3512,6 +3542,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -3562,13 +3594,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>asterisk</key>
     <dict>
@@ -3704,6 +3736,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -3875,7 +3909,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -3889,6 +3923,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -3939,13 +3975,13 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>backslash</key>
     <dict>
@@ -4006,23 +4042,18 @@
     <key>breve</key>
     <dict>
       <key>ibreve</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>idieresis</key>
       <integer>10</integer>
       <key>imacron</key>
       <integer>10</integer>
     </dict>
-    <key>ccaron</key>
-    <dict>
-      <key>uni01D0</key>
-      <integer>5</integer>
-    </dict>
     <key>ccedilla</key>
     <dict>
       <key>j</key>
-      <integer>110</integer>
+      <integer>75</integer>
       <key>uni0237</key>
-      <integer>110</integer>
+      <integer>75</integer>
     </dict>
     <key>cedilla</key>
     <dict>
@@ -4173,6 +4204,8 @@
       <integer>25</integer>
       <key>hbar</key>
       <integer>25</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -4255,39 +4288,39 @@
       <key>Atilde</key>
       <integer>20</integer>
       <key>B</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>D</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Dcaron</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Dcroat</key>
-      <integer>15</integer>
+      <integer>20</integer>
       <key>E</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Eacute</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Ebreve</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Ecaron</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Ecircumflex</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Edieresis</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Edotaccent</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Egrave</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Emacron</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Eogonek</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Eth</key>
-      <integer>15</integer>
+      <integer>20</integer>
       <key>F</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>H</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Hbar</key>
       <integer>20</integer>
       <key>I</key>
@@ -4309,39 +4342,39 @@
       <key>Iogonek</key>
       <integer>40</integer>
       <key>K</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>L</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Lacute</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Lcaron</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Lslash</key>
-      <integer>15</integer>
+      <integer>20</integer>
       <key>M</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>N</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Nacute</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Ncaron</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Ntilde</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>P</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>R</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Racute</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>Rcaron</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>T</key>
       <integer>40</integer>
       <key>Tcaron</key>
       <integer>40</integer>
       <key>Thorn</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>U</key>
       <integer>40</integer>
       <key>Uacute</key>
@@ -4387,17 +4420,17 @@
       <key>Ygrave</key>
       <integer>40</integer>
       <key>Z</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>Zacute</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>Zcaron</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>Zdotaccent</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>b</key>
-      <integer>45</integer>
+      <integer>50</integer>
       <key>backslash</key>
-      <integer>45</integer>
+      <integer>50</integer>
       <key>braceright</key>
       <integer>25</integer>
       <key>bracketleft</key>
@@ -4417,7 +4450,7 @@
       <key>germandbls</key>
       <integer>25</integer>
       <key>grave</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>h</key>
       <integer>45</integer>
       <key>hbar</key>
@@ -4431,7 +4464,9 @@
       <key>igrave</key>
       <integer>25</integer>
       <key>imacron</key>
-      <integer>45</integer>
+      <integer>50</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>45</integer>
       <key>l</key>
@@ -4467,19 +4502,19 @@
       <key>rcaron</key>
       <integer>20</integer>
       <key>thorn</key>
-      <integer>45</integer>
+      <integer>50</integer>
       <key>trademark</key>
       <integer>25</integer>
       <key>uni0136</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>uni0137</key>
       <integer>45</integer>
       <key>uni013B</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>uni013C</key>
       <integer>35</integer>
       <key>uni0145</key>
-      <integer>20</integer>
+      <integer>25</integer>
       <key>uni0146</key>
       <integer>20</integer>
       <key>uni01CD</key>
@@ -4645,6 +4680,8 @@
       <integer>10</integer>
       <key>imacron</key>
       <integer>10</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -4840,13 +4877,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -4854,6 +4891,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -4876,7 +4915,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -4922,13 +4961,13 @@
     <key>eth</key>
     <dict>
       <key>ibreve</key>
-      <integer>20</integer>
+      <integer>15</integer>
       <key>icircumflex</key>
-      <integer>25</integer>
+      <integer>15</integer>
       <key>idieresis</key>
-      <integer>40</integer>
+      <integer>35</integer>
       <key>imacron</key>
-      <integer>40</integer>
+      <integer>35</integer>
     </dict>
     <key>exclam</key>
     <dict>
@@ -4947,7 +4986,9 @@
     <key>f</key>
     <dict>
       <key>Imacron</key>
-      <integer>30</integer>
+      <integer>35</integer>
+      <key>uni01D0</key>
+      <integer>5</integer>
     </dict>
     <key>g</key>
     <dict>
@@ -5090,13 +5131,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -5104,6 +5145,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -5126,7 +5169,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -5275,13 +5318,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -5289,6 +5332,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -5311,7 +5356,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -5467,13 +5512,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -5481,6 +5526,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -5503,7 +5550,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -5666,6 +5713,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -5860,6 +5909,8 @@
       <integer>40</integer>
       <key>imacron</key>
       <integer>45</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -6055,6 +6106,8 @@
       <integer>40</integer>
       <key>imacron</key>
       <integer>45</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -6249,9 +6302,11 @@
       <key>icircumflex</key>
       <integer>40</integer>
       <key>idieresis</key>
-      <integer>55</integer>
+      <integer>60</integer>
       <key>imacron</key>
-      <integer>55</integer>
+      <integer>60</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -6440,6 +6495,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -6635,9 +6692,11 @@
       <key>icircumflex</key>
       <integer>45</integer>
       <key>idieresis</key>
-      <integer>55</integer>
+      <integer>60</integer>
       <key>imacron</key>
-      <integer>55</integer>
+      <integer>60</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -6848,13 +6907,13 @@
       <key>Ygrave</key>
       <integer>40</integer>
       <key>Z</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>Zacute</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>Zcaron</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>Zdotaccent</key>
-      <integer>30</integer>
+      <integer>35</integer>
       <key>b</key>
       <integer>50</integer>
       <key>backslash</key>
@@ -6901,8 +6960,6 @@
       <integer>25</integer>
       <key>quotesingle</key>
       <integer>25</integer>
-      <key>rcaron</key>
-      <integer>10</integer>
       <key>thorn</key>
       <integer>50</integer>
       <key>trademark</key>
@@ -7047,13 +7104,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -7061,6 +7118,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -7083,7 +7142,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -7243,13 +7302,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -7257,6 +7316,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -7279,7 +7340,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -7428,13 +7489,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -7442,6 +7503,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -7464,7 +7527,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -7613,13 +7676,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -7627,6 +7690,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -7649,7 +7714,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -7798,13 +7863,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -7812,6 +7877,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -7834,7 +7901,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -7924,9 +7991,9 @@
     <key>parenright</key>
     <dict>
       <key>j</key>
-      <integer>40</integer>
+      <integer>35</integer>
       <key>uni0237</key>
-      <integer>40</integer>
+      <integer>35</integer>
     </dict>
     <key>public.kern1.A</key>
     <dict>
@@ -8025,13 +8092,13 @@
     <key>public.kern1.C</key>
     <dict>
       <key>public.kern2.A</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.Aacute</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.a</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>public.kern2.aacute</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>public.kern2.c</key>
       <integer>-45</integer>
       <key>public.kern2.cacute</key>
@@ -8048,13 +8115,13 @@
     <key>public.kern1.Cacute</key>
     <dict>
       <key>public.kern2.A</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.Aacute</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
       <key>public.kern2.a</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>public.kern2.aacute</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>public.kern2.c</key>
       <integer>-45</integer>
       <key>public.kern2.cacute</key>
@@ -8084,12 +8151,44 @@
       <integer>-45</integer>
       <key>public.kern2.eacute</key>
       <integer>-45</integer>
+      <key>public.kern2.m</key>
+      <integer>-45</integer>
+      <key>public.kern2.n</key>
+      <integer>-45</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-45</integer>
       <key>public.kern2.o</key>
       <integer>-45</integer>
       <key>public.kern2.oacute</key>
       <integer>-45</integer>
+      <key>public.kern2.p</key>
+      <integer>-45</integer>
       <key>public.kern2.period</key>
       <integer>-100</integer>
+      <key>public.kern2.r</key>
+      <integer>-45</integer>
+      <key>public.kern2.racute</key>
+      <integer>-45</integer>
+      <key>public.kern2.u</key>
+      <integer>-45</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-45</integer>
+      <key>public.kern2.v</key>
+      <integer>-50</integer>
+      <key>public.kern2.w</key>
+      <integer>-50</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-50</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
+      <key>public.kern2.y</key>
+      <integer>-50</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-50</integer>
+      <key>public.kern2.z</key>
+      <integer>-55</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-55</integer>
     </dict>
     <key>public.kern1.G</key>
     <dict>
@@ -8237,14 +8336,26 @@
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
       <key>public.kern2.h</key>
+      <integer>-25</integer>
+      <key>public.kern2.m</key>
+      <integer>-55</integer>
+      <key>public.kern2.n</key>
+      <integer>-55</integer>
+      <key>public.kern2.ntilde</key>
       <integer>-55</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-55</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
+      <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-55</integer>
+      <key>public.kern2.racute</key>
       <integer>-55</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
@@ -8260,9 +8371,15 @@
       <integer>-55</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
       <key>public.kern2.y</key>
       <integer>-55</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-55</integer>
+      <key>public.kern2.zacute</key>
       <integer>-55</integer>
     </dict>
     <key>public.kern1.Tcaron</key>
@@ -8292,14 +8409,26 @@
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
       <key>public.kern2.h</key>
+      <integer>-25</integer>
+      <key>public.kern2.m</key>
+      <integer>-55</integer>
+      <key>public.kern2.n</key>
+      <integer>-55</integer>
+      <key>public.kern2.ntilde</key>
       <integer>-55</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-55</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
+      <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-55</integer>
+      <key>public.kern2.racute</key>
       <integer>-55</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
@@ -8315,9 +8444,15 @@
       <integer>-55</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
       <key>public.kern2.y</key>
       <integer>-55</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-55</integer>
+      <key>public.kern2.zacute</key>
       <integer>-55</integer>
     </dict>
     <key>public.kern1.U</key>
@@ -8360,14 +8495,26 @@
       <integer>-55</integer>
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
+      <key>public.kern2.m</key>
+      <integer>-50</integer>
+      <key>public.kern2.n</key>
+      <integer>-50</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-50</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-50</integer>
       <key>public.kern2.period</key>
       <integer>-100</integer>
       <key>public.kern2.q</key>
       <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-50</integer>
+      <key>public.kern2.racute</key>
+      <integer>-50</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
       <key>public.kern2.sacute</key>
@@ -8382,9 +8529,15 @@
       <integer>-50</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-50</integer>
+      <key>public.kern2.x</key>
+      <integer>-50</integer>
       <key>public.kern2.y</key>
       <integer>-50</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-50</integer>
+      <key>public.kern2.z</key>
+      <integer>-50</integer>
+      <key>public.kern2.zacute</key>
       <integer>-50</integer>
     </dict>
     <key>public.kern1.W</key>
@@ -8413,14 +8566,26 @@
       <integer>-55</integer>
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
+      <key>public.kern2.m</key>
+      <integer>-45</integer>
+      <key>public.kern2.n</key>
+      <integer>-45</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-45</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-45</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
       <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-45</integer>
+      <key>public.kern2.racute</key>
+      <integer>-45</integer>
       <key>public.kern2.s</key>
       <integer>-45</integer>
       <key>public.kern2.sacute</key>
@@ -8430,14 +8595,20 @@
       <key>public.kern2.uacute</key>
       <integer>-45</integer>
       <key>public.kern2.v</key>
-      <integer>-45</integer>
+      <integer>-50</integer>
       <key>public.kern2.w</key>
       <integer>-45</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-45</integer>
+      <key>public.kern2.x</key>
+      <integer>-50</integer>
       <key>public.kern2.y</key>
-      <integer>-45</integer>
+      <integer>-50</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-50</integer>
+      <key>public.kern2.z</key>
+      <integer>-45</integer>
+      <key>public.kern2.zacute</key>
       <integer>-45</integer>
     </dict>
     <key>public.kern1.Wcircumflex</key>
@@ -8466,14 +8637,26 @@
       <integer>-55</integer>
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
+      <key>public.kern2.m</key>
+      <integer>-45</integer>
+      <key>public.kern2.n</key>
+      <integer>-45</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-45</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-45</integer>
       <key>public.kern2.period</key>
       <integer>-95</integer>
       <key>public.kern2.q</key>
       <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-45</integer>
+      <key>public.kern2.racute</key>
+      <integer>-45</integer>
       <key>public.kern2.s</key>
       <integer>-45</integer>
       <key>public.kern2.sacute</key>
@@ -8483,14 +8666,20 @@
       <key>public.kern2.uacute</key>
       <integer>-45</integer>
       <key>public.kern2.v</key>
-      <integer>-45</integer>
+      <integer>-50</integer>
       <key>public.kern2.w</key>
       <integer>-45</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-45</integer>
+      <key>public.kern2.x</key>
+      <integer>-50</integer>
       <key>public.kern2.y</key>
-      <integer>-45</integer>
+      <integer>-50</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-50</integer>
+      <key>public.kern2.z</key>
+      <integer>-45</integer>
+      <key>public.kern2.zacute</key>
       <integer>-45</integer>
     </dict>
     <key>public.kern1.Y</key>
@@ -8519,13 +8708,25 @@
       <integer>-55</integer>
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
+      <key>public.kern2.m</key>
+      <integer>-55</integer>
+      <key>public.kern2.n</key>
+      <integer>-55</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-55</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-55</integer>
       <key>public.kern2.period</key>
       <integer>-100</integer>
       <key>public.kern2.q</key>
+      <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-55</integer>
+      <key>public.kern2.racute</key>
       <integer>-55</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
@@ -8541,9 +8742,15 @@
       <integer>-55</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
       <key>public.kern2.y</key>
       <integer>-55</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-55</integer>
+      <key>public.kern2.zacute</key>
       <integer>-55</integer>
     </dict>
     <key>public.kern1.Ydieresis</key>
@@ -8572,13 +8779,25 @@
       <integer>-55</integer>
       <key>public.kern2.gbreve</key>
       <integer>-55</integer>
+      <key>public.kern2.m</key>
+      <integer>-55</integer>
+      <key>public.kern2.n</key>
+      <integer>-55</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-55</integer>
       <key>public.kern2.o</key>
       <integer>-55</integer>
       <key>public.kern2.oacute</key>
       <integer>-55</integer>
+      <key>public.kern2.p</key>
+      <integer>-55</integer>
       <key>public.kern2.period</key>
       <integer>-100</integer>
       <key>public.kern2.q</key>
+      <integer>-55</integer>
+      <key>public.kern2.r</key>
+      <integer>-55</integer>
+      <key>public.kern2.racute</key>
       <integer>-55</integer>
       <key>public.kern2.s</key>
       <integer>-55</integer>
@@ -8594,9 +8813,15 @@
       <integer>-55</integer>
       <key>public.kern2.wcircumflex</key>
       <integer>-55</integer>
+      <key>public.kern2.x</key>
+      <integer>-55</integer>
       <key>public.kern2.y</key>
       <integer>-55</integer>
       <key>public.kern2.ydieresis</key>
+      <integer>-55</integer>
+      <key>public.kern2.z</key>
+      <integer>-55</integer>
+      <key>public.kern2.zacute</key>
       <integer>-55</integer>
     </dict>
     <key>public.kern1.b</key>
@@ -8607,12 +8832,12 @@
     <key>public.kern1.cacute</key>
     <dict>
       <key>public.kern2.j</key>
-      <integer>-10</integer>
+      <integer>-15</integer>
     </dict>
     <key>public.kern1.d</key>
     <dict>
       <key>public.kern2.question</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
     </dict>
     <key>public.kern1.f</key>
     <dict>
@@ -8623,6 +8848,8 @@
       <key>public.kern2.c</key>
       <integer>-50</integer>
       <key>public.kern2.cacute</key>
+      <integer>-50</integer>
+      <key>public.kern2.comma</key>
       <integer>-50</integer>
       <key>public.kern2.e</key>
       <integer>-50</integer>
@@ -8658,7 +8885,7 @@
     <key>public.kern1.l</key>
     <dict>
       <key>public.kern2.question</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
     </dict>
     <key>public.kern1.lacute</key>
     <dict>
@@ -8693,16 +8920,48 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-40</integer>
+      <key>public.kern2.n</key>
+      <integer>-40</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-40</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-40</integer>
       <key>public.kern2.q</key>
       <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-40</integer>
+      <key>public.kern2.racute</key>
+      <integer>-40</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
       <integer>-60</integer>
+      <key>public.kern2.u</key>
+      <integer>-35</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-35</integer>
+      <key>public.kern2.v</key>
+      <integer>-35</integer>
+      <key>public.kern2.w</key>
+      <integer>-35</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-35</integer>
+      <key>public.kern2.x</key>
+      <integer>-35</integer>
+      <key>public.kern2.y</key>
+      <integer>-35</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-35</integer>
+      <key>public.kern2.z</key>
+      <integer>-50</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.quotedblleft</key>
     <dict>
@@ -8732,15 +8991,47 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-55</integer>
+      <key>public.kern2.n</key>
+      <integer>-55</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-55</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-55</integer>
       <key>public.kern2.q</key>
       <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-55</integer>
+      <key>public.kern2.racute</key>
+      <integer>-55</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
+      <integer>-60</integer>
+      <key>public.kern2.u</key>
+      <integer>-50</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-50</integer>
+      <key>public.kern2.v</key>
+      <integer>-50</integer>
+      <key>public.kern2.w</key>
+      <integer>-50</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-50</integer>
+      <key>public.kern2.x</key>
+      <integer>-50</integer>
+      <key>public.kern2.y</key>
+      <integer>-50</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-50</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
       <integer>-60</integer>
     </dict>
     <key>public.kern1.quotedblright</key>
@@ -8771,15 +9062,47 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-60</integer>
+      <key>public.kern2.n</key>
+      <integer>-60</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-60</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-60</integer>
       <key>public.kern2.q</key>
+      <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-60</integer>
+      <key>public.kern2.racute</key>
       <integer>-60</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
+      <integer>-60</integer>
+      <key>public.kern2.u</key>
+      <integer>-60</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-60</integer>
+      <key>public.kern2.v</key>
+      <integer>-60</integer>
+      <key>public.kern2.w</key>
+      <integer>-60</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-60</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
+      <key>public.kern2.y</key>
+      <integer>-60</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-60</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
       <integer>-60</integer>
     </dict>
     <key>public.kern1.quoteleft</key>
@@ -8810,15 +9133,47 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-55</integer>
+      <key>public.kern2.n</key>
+      <integer>-55</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-55</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-50</integer>
       <key>public.kern2.q</key>
       <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-55</integer>
+      <key>public.kern2.racute</key>
+      <integer>-55</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
+      <integer>-60</integer>
+      <key>public.kern2.u</key>
+      <integer>-50</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-50</integer>
+      <key>public.kern2.v</key>
+      <integer>-50</integer>
+      <key>public.kern2.w</key>
+      <integer>-50</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-50</integer>
+      <key>public.kern2.x</key>
+      <integer>-50</integer>
+      <key>public.kern2.y</key>
+      <integer>-50</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-50</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
       <integer>-60</integer>
     </dict>
     <key>public.kern1.quoteright</key>
@@ -8849,15 +9204,47 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-60</integer>
+      <key>public.kern2.n</key>
+      <integer>-60</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-60</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-60</integer>
       <key>public.kern2.q</key>
+      <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-60</integer>
+      <key>public.kern2.racute</key>
       <integer>-60</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
+      <integer>-60</integer>
+      <key>public.kern2.u</key>
+      <integer>-60</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-60</integer>
+      <key>public.kern2.v</key>
+      <integer>-60</integer>
+      <key>public.kern2.w</key>
+      <integer>-60</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-60</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
+      <key>public.kern2.y</key>
+      <integer>-60</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-60</integer>
+      <key>public.kern2.z</key>
+      <integer>-60</integer>
+      <key>public.kern2.zacute</key>
       <integer>-60</integer>
     </dict>
     <key>public.kern1.quotesingle</key>
@@ -8888,16 +9275,48 @@
       <integer>-60</integer>
       <key>public.kern2.gbreve</key>
       <integer>-60</integer>
+      <key>public.kern2.m</key>
+      <integer>-40</integer>
+      <key>public.kern2.n</key>
+      <integer>-40</integer>
+      <key>public.kern2.ntilde</key>
+      <integer>-40</integer>
       <key>public.kern2.o</key>
       <integer>-60</integer>
       <key>public.kern2.oacute</key>
       <integer>-60</integer>
+      <key>public.kern2.p</key>
+      <integer>-40</integer>
       <key>public.kern2.q</key>
       <integer>-60</integer>
+      <key>public.kern2.r</key>
+      <integer>-40</integer>
+      <key>public.kern2.racute</key>
+      <integer>-40</integer>
       <key>public.kern2.s</key>
       <integer>-60</integer>
       <key>public.kern2.sacute</key>
       <integer>-60</integer>
+      <key>public.kern2.u</key>
+      <integer>-35</integer>
+      <key>public.kern2.uacute</key>
+      <integer>-35</integer>
+      <key>public.kern2.v</key>
+      <integer>-35</integer>
+      <key>public.kern2.w</key>
+      <integer>-40</integer>
+      <key>public.kern2.wcircumflex</key>
+      <integer>-40</integer>
+      <key>public.kern2.x</key>
+      <integer>-35</integer>
+      <key>public.kern2.y</key>
+      <integer>-35</integer>
+      <key>public.kern2.ydieresis</key>
+      <integer>-35</integer>
+      <key>public.kern2.z</key>
+      <integer>-50</integer>
+      <key>public.kern2.zacute</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.r</key>
     <dict>
@@ -8910,7 +9329,7 @@
       <key>public.kern2.cacute</key>
       <integer>-50</integer>
       <key>public.kern2.comma</key>
-      <integer>-50</integer>
+      <integer>-55</integer>
       <key>public.kern2.d</key>
       <integer>-50</integer>
       <key>public.kern2.e</key>
@@ -8928,7 +9347,7 @@
       <key>public.kern2.oacute</key>
       <integer>-50</integer>
       <key>public.kern2.period</key>
-      <integer>-50</integer>
+      <integer>-55</integer>
       <key>public.kern2.q</key>
       <integer>-50</integer>
       <key>public.kern2.s</key>
@@ -8957,7 +9376,7 @@
       <key>public.kern2.cacute</key>
       <integer>-50</integer>
       <key>public.kern2.comma</key>
-      <integer>-50</integer>
+      <integer>-55</integer>
       <key>public.kern2.d</key>
       <integer>-50</integer>
       <key>public.kern2.e</key>
@@ -8975,7 +9394,7 @@
       <key>public.kern2.oacute</key>
       <integer>-50</integer>
       <key>public.kern2.period</key>
-      <integer>-50</integer>
+      <integer>-55</integer>
       <key>public.kern2.q</key>
       <integer>-50</integer>
       <key>public.kern2.s</key>
@@ -8995,18 +9414,30 @@
     </dict>
     <key>public.kern1.v</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-55</integer>
       <key>public.kern2.j</key>
       <integer>-10</integer>
+      <key>public.kern2.period</key>
+      <integer>-55</integer>
     </dict>
     <key>public.kern1.w</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-55</integer>
       <key>public.kern2.j</key>
       <integer>-10</integer>
+      <key>public.kern2.period</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.wcircumflex</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-55</integer>
       <key>public.kern2.j</key>
       <integer>-10</integer>
+      <key>public.kern2.period</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.x</key>
     <dict>
@@ -9015,13 +9446,21 @@
     </dict>
     <key>public.kern1.y</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-55</integer>
       <key>public.kern2.j</key>
       <integer>-10</integer>
+      <key>public.kern2.period</key>
+      <integer>-55</integer>
     </dict>
     <key>public.kern1.ydieresis</key>
     <dict>
+      <key>public.kern2.comma</key>
+      <integer>-55</integer>
       <key>public.kern2.j</key>
       <integer>-10</integer>
+      <key>public.kern2.period</key>
+      <integer>-55</integer>
     </dict>
     <key>public.kern1.z</key>
     <dict>
@@ -9036,43 +9475,45 @@
     <key>q</key>
     <dict>
       <key>bar</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>braceright</key>
       <integer>55</integer>
       <key>bracketleft</key>
-      <integer>35</integer>
+      <integer>40</integer>
       <key>bracketright</key>
-      <integer>35</integer>
+      <integer>40</integer>
+      <key>cedilla</key>
+      <integer>5</integer>
       <key>exclamdown</key>
       <integer>50</integer>
       <key>iogonek</key>
-      <integer>15</integer>
+      <integer>25</integer>
       <key>j</key>
-      <integer>205</integer>
+      <integer>210</integer>
       <key>p</key>
       <integer>75</integer>
       <key>parenright</key>
-      <integer>30</integer>
+      <integer>20</integer>
       <key>slash</key>
-      <integer>15</integer>
+      <integer>20</integer>
       <key>thorn</key>
-      <integer>75</integer>
+      <integer>80</integer>
       <key>underscore</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>uni013C</key>
       <integer>5</integer>
       <key>uni0237</key>
-      <integer>205</integer>
+      <integer>210</integer>
       <key>y</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>yacute</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>ycircumflex</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>ydieresis</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>ygrave</key>
-      <integer>5</integer>
+      <integer>10</integer>
     </dict>
     <key>question</key>
     <dict>
@@ -9148,11 +9589,6 @@
       <key>imacron</key>
       <integer>15</integer>
     </dict>
-    <key>rcaron</key>
-    <dict>
-      <key>uni01D0</key>
-      <integer>5</integer>
-    </dict>
     <key>ring</key>
     <dict>
       <key>ibreve</key>
@@ -9195,99 +9631,97 @@
     <key>tcaron</key>
     <dict>
       <key>I</key>
-      <integer>10</integer>
-      <key>Iacute</key>
-      <integer>10</integer>
-      <key>Ibreve</key>
-      <integer>10</integer>
-      <key>Icircumflex</key>
-      <integer>10</integer>
-      <key>Idieresis</key>
-      <integer>10</integer>
-      <key>Idotaccent</key>
-      <integer>10</integer>
-      <key>Igrave</key>
-      <integer>10</integer>
-      <key>Imacron</key>
-      <integer>10</integer>
-      <key>Iogonek</key>
-      <integer>10</integer>
-      <key>T</key>
-      <integer>10</integer>
-      <key>Tcaron</key>
-      <integer>10</integer>
-      <key>U</key>
-      <integer>10</integer>
-      <key>Uacute</key>
-      <integer>10</integer>
-      <key>Ubreve</key>
-      <integer>10</integer>
-      <key>Ucircumflex</key>
-      <integer>10</integer>
-      <key>Udieresis</key>
-      <integer>10</integer>
-      <key>Ugrave</key>
-      <integer>10</integer>
-      <key>Uhungarumlaut</key>
-      <integer>10</integer>
-      <key>Umacron</key>
-      <integer>10</integer>
-      <key>Uogonek</key>
-      <integer>10</integer>
-      <key>Uring</key>
-      <integer>10</integer>
-      <key>V</key>
-      <integer>10</integer>
-      <key>W</key>
-      <integer>10</integer>
-      <key>Wacute</key>
-      <integer>10</integer>
-      <key>Wcircumflex</key>
-      <integer>10</integer>
-      <key>Wdieresis</key>
-      <integer>10</integer>
-      <key>Wgrave</key>
-      <integer>10</integer>
-      <key>X</key>
-      <integer>10</integer>
-      <key>Y</key>
-      <integer>10</integer>
-      <key>Yacute</key>
-      <integer>10</integer>
-      <key>Ycircumflex</key>
-      <integer>10</integer>
-      <key>Ydieresis</key>
-      <integer>10</integer>
-      <key>Ygrave</key>
-      <integer>10</integer>
-      <key>hbar</key>
-      <integer>10</integer>
-      <key>ibreve</key>
-      <integer>50</integer>
-      <key>icircumflex</key>
-      <integer>25</integer>
-      <key>idieresis</key>
-      <integer>55</integer>
-      <key>igrave</key>
       <integer>5</integer>
-      <key>imacron</key>
-      <integer>60</integer>
-      <key>uni01CF</key>
-      <integer>10</integer>
-      <key>uni01D0</key>
+      <key>Iacute</key>
+      <integer>5</integer>
+      <key>Ibreve</key>
+      <integer>5</integer>
+      <key>Icircumflex</key>
+      <integer>5</integer>
+      <key>Idieresis</key>
+      <integer>5</integer>
+      <key>Idotaccent</key>
+      <integer>5</integer>
+      <key>Igrave</key>
+      <integer>5</integer>
+      <key>Imacron</key>
+      <integer>5</integer>
+      <key>Iogonek</key>
+      <integer>5</integer>
+      <key>T</key>
+      <integer>5</integer>
+      <key>Tcaron</key>
+      <integer>5</integer>
+      <key>U</key>
+      <integer>5</integer>
+      <key>Uacute</key>
+      <integer>5</integer>
+      <key>Ubreve</key>
+      <integer>5</integer>
+      <key>Ucircumflex</key>
+      <integer>5</integer>
+      <key>Udieresis</key>
+      <integer>5</integer>
+      <key>Ugrave</key>
+      <integer>5</integer>
+      <key>Uhungarumlaut</key>
+      <integer>5</integer>
+      <key>Umacron</key>
+      <integer>5</integer>
+      <key>Uogonek</key>
+      <integer>5</integer>
+      <key>Uring</key>
+      <integer>5</integer>
+      <key>V</key>
+      <integer>5</integer>
+      <key>W</key>
+      <integer>5</integer>
+      <key>Wacute</key>
+      <integer>5</integer>
+      <key>Wcircumflex</key>
+      <integer>5</integer>
+      <key>Wdieresis</key>
+      <integer>5</integer>
+      <key>Wgrave</key>
+      <integer>5</integer>
+      <key>X</key>
+      <integer>5</integer>
+      <key>Y</key>
+      <integer>5</integer>
+      <key>Yacute</key>
+      <integer>5</integer>
+      <key>Ycircumflex</key>
+      <integer>5</integer>
+      <key>Ydieresis</key>
+      <integer>5</integer>
+      <key>Ygrave</key>
+      <integer>5</integer>
+      <key>hbar</key>
+      <integer>5</integer>
+      <key>ibreve</key>
       <integer>45</integer>
+      <key>icircumflex</key>
+      <integer>20</integer>
+      <key>idieresis</key>
+      <integer>50</integer>
+      <key>imacron</key>
+      <integer>55</integer>
+      <key>uni01CF</key>
+      <integer>5</integer>
+      <key>uni01D0</key>
+      <integer>40</integer>
       <key>uni01D3</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>uni01D5</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>uni01D7</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>uni01D9</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>uni01DB</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>uni021A</key>
-      <integer>10</integer>
+      <integer>5</integer>
     </dict>
     <key>tilde</key>
     <dict>
@@ -9420,13 +9854,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -9434,6 +9868,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -9456,7 +9892,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -9605,13 +10041,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -9619,6 +10055,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -9641,7 +10079,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -9790,13 +10228,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -9804,6 +10242,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -9826,7 +10266,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -9975,13 +10415,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -9989,6 +10429,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -10011,7 +10453,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -10160,13 +10602,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -10174,6 +10616,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -10196,7 +10640,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -10345,13 +10789,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -10359,6 +10803,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -10381,7 +10827,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -10530,13 +10976,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -10544,6 +10990,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -10566,7 +11014,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -10715,13 +11163,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -10729,6 +11177,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -10751,7 +11201,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -10813,9 +11263,7 @@
     <key>uni0137</key>
     <dict>
       <key>j</key>
-      <integer>5</integer>
-      <key>uni0237</key>
-      <integer>5</integer>
+      <integer>0</integer>
     </dict>
     <key>uni013B</key>
     <dict>
@@ -10949,13 +11397,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -10963,6 +11411,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -10985,7 +11435,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -11148,6 +11598,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -11319,7 +11771,7 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>5</integer>
+      <integer>10</integer>
       <key>colon</key>
       <integer>5</integer>
       <key>ellipsis</key>
@@ -11333,6 +11785,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -11383,18 +11837,18 @@
       <key>x</key>
       <integer>25</integer>
       <key>z</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zacute</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zcaron</key>
-      <integer>10</integer>
+      <integer>15</integer>
       <key>zdotaccent</key>
-      <integer>10</integer>
+      <integer>15</integer>
     </dict>
     <key>uni01CF</key>
     <dict>
       <key>ibreve</key>
-      <integer>25</integer>
+      <integer>20</integer>
       <key>uni01D0</key>
       <integer>15</integer>
     </dict>
@@ -11532,6 +11986,8 @@
       <integer>5</integer>
       <key>imacron</key>
       <integer>5</integer>
+      <key>iogonek</key>
+      <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
       <key>l</key>
@@ -11709,13 +12165,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -11723,6 +12179,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -11745,7 +12203,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -11899,13 +12357,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -11913,6 +12371,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -11935,7 +12395,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -12089,13 +12549,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -12103,6 +12563,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -12125,7 +12587,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -12279,13 +12741,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -12293,6 +12755,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -12315,7 +12779,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -12469,13 +12933,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -12483,6 +12947,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -12505,7 +12971,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>
@@ -12562,9 +13028,9 @@
     <key>uni021B</key>
     <dict>
       <key>j</key>
-      <integer>70</integer>
+      <integer>60</integer>
       <key>uni0237</key>
-      <integer>70</integer>
+      <integer>60</integer>
     </dict>
     <key>uni0237</key>
     <dict>
@@ -12700,13 +13166,13 @@
       <key>Zdotaccent</key>
       <integer>15</integer>
       <key>bracketleft</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>colon</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>ellipsis</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>exclam</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>f</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -12714,6 +13180,8 @@
       <key>h</key>
       <integer>25</integer>
       <key>hbar</key>
+      <integer>25</integer>
+      <key>iogonek</key>
       <integer>25</integer>
       <key>k</key>
       <integer>25</integer>
@@ -12736,7 +13204,7 @@
       <key>ntilde</key>
       <integer>20</integer>
       <key>period</key>
-      <integer>10</integer>
+      <integer>5</integer>
       <key>r</key>
       <integer>20</integer>
       <key>racute</key>

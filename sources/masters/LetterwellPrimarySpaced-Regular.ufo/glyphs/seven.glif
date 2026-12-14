@@ -5,8 +5,8 @@
   <outline>
     <contour>
       <point x="128.0" y="634.0" type="line"/>
-      <point x="512.8" y="634.0" type="line"/>
-      <point x="512.8" y="700.0" type="line"/>
+      <point x="513.0" y="634.0" type="line"/>
+      <point x="513.0" y="700.0" type="line"/>
       <point x="128" y="700" type="line"/>
     </contour>
     <contour>
@@ -28,11 +28,11 @@
       <point x="130.24" y="606.4"/>
     </contour>
     <contour>
-      <point x="512.8" y="634.0" type="line"/>
-      <point x="512.8" y="700.0" type="line"/>
-      <point x="455.83" y="700.0" type="line"/>
-      <point x="203.04" y="0.0" type="line"/>
-      <point x="283.84" y="0.0" type="line"/>
+      <point x="513.0" y="634.0" type="line"/>
+      <point x="513.0" y="700.0" type="line"/>
+      <point x="456.04" y="700.0" type="line"/>
+      <point x="203.1" y="0.0" type="line"/>
+      <point x="283.9" y="0.0" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -2,7 +2,7 @@
 
   python3 -I tools/dist.py version
       Print the font version (head.fontRevision of the Infant Regular static
-      file), for example 1.000.
+      file), for example 1.100.
 
   python3 -I tools/dist.py stage [COMPANIONS_DIR]
       Write build/dist/Letterwell-<version>/ with the static TTFs, the variable
@@ -68,8 +68,8 @@ def stage(companions):
 
     static = sorted(glob.glob(os.path.join(ROOT, "fonts", "ttf", "*.ttf")))
     variable = sorted(glob.glob(os.path.join(ROOT, "fonts", "variable", "*.ttf")))
-    if len(static) != 10 or len(variable) != 4:
-        sys.exit(f"expected 10 static and 4 variable TTFs, found {len(static)} and {len(variable)}")
+    if len(static) != 8 or len(variable) != 4:
+        sys.exit(f"expected 8 static and 4 variable TTFs, found {len(static)} and {len(variable)}")
     for p in static:
         copy(p, os.path.join(out, "static"))
     for p in variable:

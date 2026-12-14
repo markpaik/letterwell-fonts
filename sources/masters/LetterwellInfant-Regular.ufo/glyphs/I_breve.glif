@@ -3,7 +3,7 @@
   <advance width="304"/>
   <unicode hex="012C"/>
   <anchor x="152" y="0" name="bottom"/>
-  <anchor x="152" y="805" name="top"/>
+  <anchor x="152" y="808" name="top"/>
   <outline>
     <contour>
       <point x="109.4" y="0.0" type="line"/>
@@ -84,20 +84,20 @@
       <point x="194.4" y="76.6" type="line"/>
     </contour>
     <contour>
-      <point x="21.81" y="833.59" type="line"/>
-      <point x="32.99" y="785.94"/>
-      <point x="88.05" y="751.2"/>
+      <point x="22.51" y="830.85" type="line"/>
+      <point x="35.17" y="784.48"/>
+      <point x="89.45" y="751.2"/>
       <point x="152.4" y="751.2" type="curve" smooth="yes"/>
-      <point x="216.75" y="751.2"/>
-      <point x="271.81" y="785.94"/>
-      <point x="282.99" y="833.59" type="curve"/>
-      <point x="222.01" y="842.58" type="line"/>
-      <point x="216.05" y="819.69"/>
-      <point x="186.7" y="803.0"/>
+      <point x="215.35" y="751.2"/>
+      <point x="269.63" y="784.48"/>
+      <point x="282.29" y="830.85" type="curve"/>
+      <point x="222.6" y="845.34" type="line"/>
+      <point x="218.44" y="821.2"/>
+      <point x="188.26" y="803.0"/>
       <point x="152.4" y="803.0" type="curve" smooth="yes"/>
-      <point x="118.1" y="803.0"/>
-      <point x="88.75" y="819.69"/>
-      <point x="82.79" y="842.58" type="curve"/>
+      <point x="116.54" y="803.0"/>
+      <point x="86.36" y="821.2"/>
+      <point x="82.2" y="845.34" type="curve"/>
     </contour>
   </outline>
 </glyph>

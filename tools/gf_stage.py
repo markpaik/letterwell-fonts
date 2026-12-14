@@ -2,8 +2,8 @@
 repository, so fontbakery can run every check that needs METADATA.pb, the
 description, and the article.
 
-Only Letterwell Infant and Letterwell Primary go to Google Fonts. The Even
-and Spaced families stay in this repository.
+Only Letterwell Infant and Letterwell Primary go to Google Fonts. The Spaced
+families stay in this repository.
 
 Usage:
   python tools/gf_stage.py OUT_DIR

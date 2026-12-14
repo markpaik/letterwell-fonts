@@ -1,9 +1,10 @@
 # Build the Letterwell fonts and check them.
-#   make            build the fonts (Even static, the four variable families and
-#                   their static Regular and Bold), the stylesheet, and the demo copies
+#   make            build the fonts (the four variable families and their static
+#                   Regular and Bold), the stylesheet, and the demo copies
 #   make check      check the fixed rules in the static files and in the variable
-#                   fonts at 400, 500, 600, 700, the GF Latin Core coverage, and
-#                   the masters with fontTools' interpolation check
+#                   fonts at 400, 500, 600, 700, the GF Latin Core coverage, the
+#                   shapes that letters share (tools/overlay_check.py), and the
+#                   masters with fontTools' interpolation check
 #   make images     redraw the README and documentation images
 #   make gf-stage   stage the two Google Fonts families in build/gf/
 #   make dist       fetch the full companion fonts, then write the manual-install
@@ -27,6 +28,7 @@ check:
 	$(PYTHON) tools/check_rules.py
 	$(PYTHON) tools/instances.py build/instances
 	$(PYTHON) tools/check_rules.py build/instances
+	$(PYTHON) tools/overlay_check.py
 	for d in $(DESIGNSPACES); do $(PYTHON) -m fontTools.varLib.interpolatable $$d || exit 1; done
 
 images:

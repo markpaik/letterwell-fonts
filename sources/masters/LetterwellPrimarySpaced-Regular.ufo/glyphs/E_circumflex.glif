@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ecircumflex" format="2">
-  <advance width="645"/>
+  <advance width="644"/>
   <unicode hex="00CA"/>
   <anchor x="352" y="0" name="bottom"/>
   <anchor x="352" y="839" name="top"/>

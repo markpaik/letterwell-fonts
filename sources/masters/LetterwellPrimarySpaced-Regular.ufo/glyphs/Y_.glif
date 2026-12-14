@@ -9,14 +9,16 @@
     <contour>
       <point x="208.28" y="700.0" type="line"/>
       <point x="121.34" y="700.0" type="line"/>
-      <point x="376.53" y="294.0" type="line"/>
-      <point x="463.47" y="294.0" type="line"/>
+      <point x="380.0" y="288.49" type="line"/>
+      <point x="460.0" y="288.49" type="line"/>
+      <point x="460.0" y="299.51" type="line"/>
     </contour>
     <contour>
       <point x="718.66" y="700.0" type="line"/>
       <point x="631.72" y="700.0" type="line"/>
-      <point x="376.53" y="294.0" type="line"/>
-      <point x="463.47" y="294.0" type="line"/>
+      <point x="380.0" y="299.51" type="line"/>
+      <point x="380.0" y="288.49" type="line"/>
+      <point x="460.0" y="288.49" type="line"/>
     </contour>
     <contour>
       <point x="380.0" y="0.0" type="line"/>

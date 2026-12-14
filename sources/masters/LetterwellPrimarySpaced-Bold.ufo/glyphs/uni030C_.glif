@@ -5,18 +5,18 @@
   <anchor x="0" y="658" name="top"/>
   <outline>
     <contour>
-      <point x="-152.79" y="672.28" type="line"/>
-      <point x="-26.77" y="544.0" type="line"/>
-      <point x="78.33" y="544.0" type="line"/>
-      <point x="-70.25" y="695.24" type="line"/>
-      <point x="-152.79" y="695.24" type="line"/>
+      <point x="-153.35" y="672.27" type="line"/>
+      <point x="-26.85" y="544.0" type="line"/>
+      <point x="78.76" y="544.0" type="line"/>
+      <point x="-70.46" y="695.32" type="line"/>
+      <point x="-153.35" y="695.32" type="line"/>
     </contour>
     <contour>
-      <point x="70.25" y="695.24" type="line"/>
-      <point x="-78.33" y="544.0" type="line"/>
-      <point x="26.77" y="544.0" type="line"/>
-      <point x="152.79" y="672.28" type="line"/>
-      <point x="152.79" y="695.24" type="line"/>
+      <point x="70.46" y="695.32" type="line"/>
+      <point x="-78.76" y="544.0" type="line"/>
+      <point x="26.85" y="544.0" type="line"/>
+      <point x="153.35" y="672.27" type="line"/>
+      <point x="153.35" y="695.32" type="line"/>
     </contour>
   </outline>
 </glyph>

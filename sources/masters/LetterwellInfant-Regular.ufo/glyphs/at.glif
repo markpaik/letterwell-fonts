@@ -64,12 +64,12 @@
       <point x="42.0" y="61.6"/>
       <point x="211.24" y="-115.45"/>
       <point x="420.0" y="-115.45" type="curve" smooth="yes"/>
-      <point x="527.13" y="-115.45"/>
-      <point x="629.23" y="-67.89"/>
-      <point x="700.91" y="15.39" type="curve"/>
-      <point x="649.78" y="57.48" type="line"/>
-      <point x="591.14" y="-12.56"/>
-      <point x="507.63" y="-52.55"/>
+      <point x="526.95" y="-115.45"/>
+      <point x="628.9" y="-68.05"/>
+      <point x="700.57" y="15.0" type="curve"/>
+      <point x="650.11" y="57.88" type="line"/>
+      <point x="591.47" y="-12.4"/>
+      <point x="507.8" y="-52.55"/>
       <point x="420.0" y="-52.55" type="curve" smooth="yes"/>
       <point x="249.23" y="-52.55"/>
       <point x="110.8" y="96.34"/>

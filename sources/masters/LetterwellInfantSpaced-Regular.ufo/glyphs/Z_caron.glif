@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Zcaron" format="2">
-  <advance width="731"/>
+  <advance width="729"/>
   <unicode hex="017D"/>
   <anchor x="365" y="0" name="bottom"/>
   <anchor x="365" y="841" name="top"/>
